@@ -25,6 +25,17 @@
   },
   "ebooks": [
     {
+      "id": "ganna26sol",
+      "title": "UPSSSC गन्ना पर्यवेक्षक 2026 - हल प्रश्नपत्र (FREE)",
+      "sub": "29 Nov 2026 असली परीक्षा · 100 प्रश्न उत्तर सहित · Hindi + English · Powered by Aditya Kumar (Gold Medalist)",
+      "pages": 21,
+      "price": 0,
+      "file": "papers/UPSSSC_Sugarcane_Supervisor_2026_29Nov_Paper_Solution.pdf",
+      "cover": "गन्ना 2026<br>हल पेपर",
+      "series": "ganna10",
+      "kind": "paper"
+    },
+    {
       "id": "bookmwq5t74e",
       "title": "Fast Revision Sugarcane Supervisor",
       "sub": "13 subjects · Mind maps + concept diagrams · English + Hindi · Latest FRP/SAP/MSP",
