@@ -80,6 +80,10 @@ def main():
         b = p.chromium.launch(channel='chrome')
         pg = b.new_page()
         for x in DATA['exams']:
+            if x.get('custom_pdf'):  # hand-made PDF already in syllabus/ (e.g. FCI analysis): index only, do not re-render
+                index.append({k: x.get(k, '') for k in ('id', 'title', 'hi', 'body', 'region', 'year', 'posts', 'advt', 'official', 'match', 'verified')}
+                             | {'pdf': 'syllabus/%s.pdf' % x['id'], 'sections': [s['name'] for s in x['sections']], 'updated': x.get('updated', today)})
+                continue
             pg.set_content(page(x, today), wait_until='load')
             pg.evaluate('document.fonts.ready')
             out = SYL / (x['id'] + '.pdf')
