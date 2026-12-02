@@ -1,5 +1,5 @@
 /* Agrikranti service worker - app ko offline bhi chalata hai */
-var CACHE = 'agrikranti-v175';
+var CACHE = 'agrikranti-v176';
 var CORE = ['./', 'index.html', 'tests.js', 'tests-ganna.js', 'tests-fso.js', 'tests-icar.js', 'tests-iffco.js', 'tests-iffco-mains.js', 'tests-ugcevs.js', 'tests-nrs.js', 'manifest.webmanifest', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/upi-qr.png', 'akcrypto.js', 'img/aditya.jpg'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
@@ -53,9 +53,28 @@ function notifySeries(list, banners) {
     });
   }).catch(function () {});
 }
+/* Khaas suchna (content.json 'push'): har phone par ek hi baar, 'until' date tak */
+function pushUrl(go) {
+  go = go || ''; var m;
+  if ((m = go.match(/^(buy|book):([\w-]+)/))) return './?go=book&b=' + m[2];
+  if ((m = go.match(/^tests:([\w-]+)/))) return './?go=tests&s=' + m[1];
+  if (/^(ebooks|updates|semester|syllabus)$/.test(go)) return './?go=' + go;
+  return './';
+}
+function notifyPush(p) {
+  if (!p || !p.id || !p.title) return Promise.resolve();
+  if (p.until && new Date(Date.now() + 19800000).toISOString().slice(0, 10) > p.until) return Promise.resolve();
+  return metaGet('/__push_seen').then(function (raw) {
+    var seen = []; try { seen = JSON.parse(raw) || []; } catch (e) {}
+    if (seen.indexOf(p.id) >= 0) return;
+    var opt = { body: p.body || '', icon: 'icons/notif-icon.png', badge: 'icons/badge-72.png', tag: 'ak-push-' + p.id, renotify: true, data: { url: pushUrl(p.go) } };
+    if (p.img) opt.image = p.img;
+    return self.registration.showNotification(p.title, opt).then(function () { seen.push(p.id); return metaSet('/__push_seen', JSON.stringify(seen.slice(-50))); });
+  }).catch(function () {});
+}
 function checkSeries() {
   return fetch(CONTENT_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
-    .then(function (c) { return notifySeries(c && c.series, c && c.banners); }).catch(function () {});
+    .then(function (c) { return Promise.all([notifySeries(c && c.series, c && c.banners), notifyPush(c && c.push)]); }).catch(function () {});
 }
 self.addEventListener('periodicsync', function (e) {
   if (e.tag === 'ak-jobs') e.waitUntil(Promise.all([checkJobs(), checkSeries()]));
@@ -65,6 +84,7 @@ self.addEventListener('message', function (e) {
   if (!e.data) return;
   if (e.data.type === 'jobs-seen') e.waitUntil(metaSet('/__jobs_last', e.data.ts));
   else if (e.data.type === 'series-list') e.waitUntil(notifySeries(e.data.series, e.data.banners));
+  else if (e.data.type === 'push') e.waitUntil(notifyPush(e.data.push));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close(); var url = (e.notification.data && e.notification.data.url) || './';

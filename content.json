@@ -311,5 +311,13 @@
    "pages": 166,
    "sub": "Semester-wise course distribution, credit hours, सभी courses का detailed theory + practical syllabus"
   }
- ]
+ ],
+ "push": {
+  "id": "nrs-offer-7dec",
+  "title": "⏰ Nem Raj Sunda Test Series: Offer सिर्फ 7 दिसंबर तक!",
+  "body": "45 Tests · 4000 MCQ · Hindi + English हल। ₹299 की जगह सिर्फ ₹149 (50% OFF)। Test 01 FREE। अभी खरीदें 👉",
+  "img": "img/banner-nrs-buy.jpg",
+  "go": "buy:nrsts",
+  "until": "2026-12-07"
+ }
 }
