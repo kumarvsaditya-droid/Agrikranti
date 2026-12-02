@@ -1,6 +1,6 @@
 {
- "updated": "16-11-2026",
- "count": 6,
+ "updated": "02-12-2026",
+ "count": 7,
  "items": [
   {
    "id": "upsssc-ganna-paryavekshak",
@@ -128,6 +128,28 @@
     "Phase 2 Paper 1: Descriptive English"
    ],
    "updated": "13-11-2026"
+  },
+  {
+   "id": "fci-ag3-technical",
+   "title": "FCI AG-III (Technical) 2027 - Complete Syllabus + Analysis",
+   "hi": "भारतीय खाद्य निगम सहायक ग्रेड-III (तकनीकी) - संपूर्ण सिलेबस और विश्लेषण",
+   "body": "Food Corporation of India (FCI)",
+   "region": "Central",
+   "year": "2027",
+   "posts": "2022 में AG-III (Technical) 1,406 (North 611) · नया notification प्रतीक्षित",
+   "advt": "अंतिम आधिकारिक विज्ञापन: Advt. No. 01/2022-FCI Category III पर आधारित",
+   "official": "https://fci.gov.in",
+   "match": "(FCI|food\\s+corporation\\s+of\\s+india|भारतीय\\s*खाद्य\\s*निगम).{0,60}(AG[\\s-]*(III|3)|assistant\\s+grade|category[\\s-]*(III|3)|technical)|AG[\\s-]*(III|3)\\s*\\(?\\s*technical",
+   "verified": "official",
+   "pdf": "syllabus/fci-ag3-technical.pdf",
+   "sections": [
+    "Phase I (Qualifying): English, Reasoning, Numerical, GS",
+    "Phase II Paper I: English, Reasoning, Numerical, GS + Computer",
+    "Paper II Group A: Agriculture + Botany + Zoology",
+    "Paper II Group B: Agriculture + Chemistry + Physics",
+    "Syllabus Analysis + Myths vs Facts + Cut-off + 9-Month Plan"
+   ],
+   "updated": "02-12-2026"
   }
  ]
 }

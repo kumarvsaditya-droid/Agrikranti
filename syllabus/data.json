@@ -853,6 +853,39 @@
      ]
     }
    ]
+  },
+  {
+   "id": "fci-ag3-technical",
+   "title": "FCI AG-III (Technical) 2027 - Complete Syllabus + Analysis",
+   "hi": "भारतीय खाद्य निगम सहायक ग्रेड-III (तकनीकी) - संपूर्ण सिलेबस और विश्लेषण",
+   "body": "Food Corporation of India (FCI)",
+   "region": "Central",
+   "year": "2027",
+   "posts": "2022 में AG-III (Technical) 1,406 (North 611) · नया notification प्रतीक्षित",
+   "advt": "अंतिम आधिकारिक विज्ञापन: Advt. No. 01/2022-FCI Category III पर आधारित",
+   "official": "https://fci.gov.in",
+   "eligibility": "B.Sc. (Ag.) / B.Sc. Botany, Zoology, Biotech, Biochem, Microbiology, Food Science / B.Tech Food Sci., Agri Engg., Biotech",
+   "match": "(FCI|food\\s+corporation\\s+of\\s+india|भारतीय\\s*खाद्य\\s*निगम).{0,60}(AG[\\s-]*(III|3)|assistant\\s+grade|category[\\s-]*(III|3)|technical)|AG[\\s-]*(III|3)\\s*\\(?\\s*technical",
+   "verified": "official",
+   "custom_pdf": true,
+   "updated": "02-12-2026",
+   "sections": [
+    {
+     "name": "Phase I (Qualifying): English, Reasoning, Numerical, GS"
+    },
+    {
+     "name": "Phase II Paper I: English, Reasoning, Numerical, GS + Computer"
+    },
+    {
+     "name": "Paper II Group A: Agriculture + Botany + Zoology"
+    },
+    {
+     "name": "Paper II Group B: Agriculture + Chemistry + Physics"
+    },
+    {
+     "name": "Syllabus Analysis + Myths vs Facts + Cut-off + 9-Month Plan"
+    }
+   ]
   }
  ]
 }
