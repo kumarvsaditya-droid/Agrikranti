@@ -361,7 +361,7 @@ function trackOpen(){
 window.addEventListener('appinstalled',function(){ if(!get('inst',0)){ set('inst',1); hit('installs'); } });
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(a) hit('pdf-opens'); });
 
-var SERIES=[{id:'ugc-evs',name:'UGC NET Environmental Science (089) - Dec 2026'},{id:'iffco-agt',name:'IFFCO AGT 2026 Shift Papers'},{id:'iffco-mains',name:'IFFCO AGT 2026 Mains Mock Test (₹99)'},{id:'ganna10',name:'Sugarcane Supervisor - 10 Model Papers'},{id:'sugarcane',name:'Sugarcane Supervisor Test Series'},{id:'icar-t3t4',name:'ICAR T-3/T-4 Full Mock'},{id:'bihar-fso',name:'Bihar FSO Test Series'}];
+var SERIES=[{"id":"nrs-sunda","name":"Nem Raj Sunda Complete Book Test Series (Launch Offer ₹149)"},{"id":"ugc-evs","name":"UGC NET Environmental Science (089) - Dec 2026"},{"id":"iffco-agt","name":"IFFCO AGT 2026 Shift Papers"},{"id":"iffco-mains","name":"IFFCO AGT 2026 Mains Mock Test (₹99)"},{"id":"ganna10","name":"Sugarcane Supervisor - 10 Model Papers"},{"id":"sugarcane","name":"Sugarcane Supervisor Test Series"},{"id":"icar-t3t4","name":"ICAR T-3/T-4 Full Mock"},{"id":"bihar-fso","name":"Bihar FSO Test Series"}];
 /* ================= helpers ================= */
 var app = document.getElementById('app');
 function safeUrl(u){ u=String(u==null?'':u).trim(); return /^https?:\/\//i.test(u)?u:'#'; }
@@ -421,7 +421,7 @@ var CATS=[{id:'comp',name:'Entrance Exam',ic:'🎯',sub:'Bihar FSO + Sugarcane S
 function curCat(){ var c=get('cat','comp'); return CATS.filter(function(x){return x.id===c;})[0]||CATS[0]; }
 var SV={menu:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg>',
  bell:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>'};
-function topbar(extra){ var c=curCat(), n=(NOTICE?1:0)+jobsNew(); if(n>9) n='9+';
+function topbar(extra){ var c=curCat(), n=(NOTICE?1:0)+jobsNew()+seriesNew().length; if(n>9) n='9+';
   return '<header class="topbar tb2"><div class="in"><button class="hb" data-menu="1" aria-label="Menu">'+SV.menu+'</button><button class="catbtn" data-cat="1"><img src="icons/logo.png" alt=""><span>'+esc(c.name)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9l6 6 6-6z"/></svg></button><div class="sp"></div>'+(extra||'')+'<button class="bell" data-upd="1" aria-label="सूचनाएँ">'+SV.bell+(n?'<i>'+n+'</i>':'')+'</button></div></header>'; }
 document.addEventListener('click',function(e){ if(!e.target.closest) return; var t=e.target.closest('[data-share]'); if(t){ e.preventDefault(); shareApp(); return; }
   if(e.target.closest('[data-menu]')){ openDrawer(); return; } if(e.target.closest('[data-cat]')){ go('cats'); return; } if(e.target.closest('[data-upd]')){ go('updates'); return; }
@@ -469,6 +469,7 @@ function go(view, arg){
   if(!profile()) return loginPage();
   window.scrollTo(0,0);
   if(view!=='quiz') setNav(true);
+  if(view==='tests' && typeof arg==='string') seriesMarkSeen(arg);
   var f=document.getElementById('fab'); if(f) f.hidden=(view==='quiz'||view==='ask'||view==='register');
   ({home:home, tests:tests, ebooks:ebooks, semester:semester, ask:askAI, cats:catsPage, updates:updatesPage, syllabus:syllabusPage, nf:nfPage, links:linksPage, results:results, profile:profilePage, register:register, quiz:startQuiz, review:review, leaderboard:leaderboard, admin:adminLogin}[view]||home)(arg);
 }
@@ -615,7 +616,7 @@ function home(){
   /* Home par pinned cards / notice nahi; sirf banner slider. Saare test 'Test Series' tab mein */
   var sl=bannerSlides();
   h+='<div class="banner"><div class="slides" id="slides">'+sl.join('')+'</div><div class="dots2" id="dots2">'+sl.map(function(x,i){ return '<b class="'+(i?'':'on')+'"></b>'; }).join('')+'</div></div>';
-  h+='<div id="jobsHome"></div><div class="tiles">'+tilesFor(cat)+'</div>';
+  h+='<div id="seriesHome"></div><div id="jobsHome"></div><div class="tiles">'+tilesFor(cat)+'</div>';
   var prog=get('progress',null);
   if(prog && testById(prog.testId)){
     h+='<div class="card"><b>अधूरा टेस्ट: '+esc(shortTitle(testById(prog.testId)))+'</b><p class="muted small" style="margin:4px 0 10px">जहाँ छोड़ा था वहीं से जारी रखें।</p><div class="row"><button class="btn gold" id="resume">जारी रखें</button><button class="btn ghost" id="discard">छोड़ दें</button></div></div>';
@@ -702,11 +703,11 @@ var JOBS=null, JOBS_URLS=['https://raw.githubusercontent.com/kumarvsaditya-droid
 function jobsSeen(){ var v=+get('jobsSeen',0); if(!v){ v=Math.floor(Date.now()/1000)-5*86400; set('jobsSeen',v); } return v; }
 function jobsNew(){ if(!JOBS||!JOBS.items) return 0; var s=jobsSeen(); return JOBS.items.filter(function(x){ return x.ts>s; }).length; }
 function jobsDate(ts){ var d=new Date(ts*1000); return ('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear(); }
-function refreshBell(){ var n=(NOTICE?1:0)+jobsNew();
+function refreshBell(){ var n=(NOTICE?1:0)+jobsNew()+seriesNew().length;
   document.querySelectorAll('.bell').forEach(function(b){ var i=b.querySelector('i'); if(n){ if(!i){ i=document.createElement('i'); b.appendChild(i); } i.textContent=n>9?'9+':n; } else if(i) i.remove(); });
-  try{ var j=jobsNew(); if(navigator.setAppBadge){ j?navigator.setAppBadge(j):navigator.clearAppBadge(); } }catch(e){}
+  try{ var j=jobsNew()+seriesNew().length; if(navigator.setAppBadge){ j?navigator.setAppBadge(j):navigator.clearAppBadge(); } }catch(e){}
   fillJobsHome(); }
-function fillJobsHome(){ var el=document.getElementById('jobsHome'); if(!el) return; var n=jobsNew(); if(!n){ el.innerHTML=''; return; }
+function fillJobsHome(){ fillSeriesHome(); var el=document.getElementById('jobsHome'); if(!el) return; var n=jobsNew(); if(!n){ el.innerHTML=''; return; }
   var s=jobsSeen(), un=JOBS.items.filter(function(x){ return x.ts>s && x.uni; }), pri=JOBS.items.filter(function(x){ return x.ts>s && x.region && !x.uni; }), top=pri[0]||un[0]||JOBS.items.filter(function(x){ return x.ts>s; })[0];
   el.innerHTML='<div class="card" data-goto="updates" style="cursor:pointer;border-color:#e53935;background:linear-gradient(135deg,#3a0d0d,#1a1410);padding:12px 14px"><b style="color:#ff6b6b">🔔 '+n+' नई Agriculture Job Alert'+(pri.length?' · ⭐ '+pri.length+' UP/Bihar':'')+(un.length?' · 🎓 '+un.length+' University':'')+'</b><div class="small" style="margin-top:4px;line-height:1.35">'+esc(top.title)+'</div>'+(top.d&&top.d.summary?'<div class="small" style="margin-top:3px;line-height:1.35;color:#e8cfcf">📰 '+esc(top.d.summary)+'</div>':'')+'<div class="muted small" style="margin-top:4px">सभी देखें →</div></div>'; }
 function loadJobs(){ var i=0, bust='?t='+Math.floor(Date.now()/600000);
@@ -825,13 +826,29 @@ function drawJobs(){ var el=document.getElementById('jobList'); if(!el) return;
   el.querySelectorAll('[data-jp]').forEach(function(b){ b.onclick=function(){ var id=b.getAttribute('data-jp'), x=JOBS.items.filter(function(y){ return y.id===id; })[0]; if(x) jobShare(x,b); }; });
   el.querySelectorAll('[data-sylgo]').forEach(function(b){ b.onclick=function(){ go('syllabus',b.getAttribute('data-sylgo')); }; });
   setTimeout(function(){ set('jobsSeen',Math.floor(Date.now()/1000)); refreshBell(); try{ navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage({type:'jobs-seen',ts:Math.floor(Date.now()/1000)}); }catch(e){} },1500); }
-function notifCard(){ if(!('Notification' in window)||!('serviceWorker' in navigator)) return ''; if(Notification.permission==='granted') return '<div class="card small" style="padding:10px 14px">🔔 Job Alert notification <b style="color:#8EE05A">चालू है</b> - नई खबर आने पर फ़ोन पर सूचना आएगी (App install होना चाहिए)।</div>';
+/* ===== New Test Series alert: content.json 'series' me naya id aate hi sabhi students ko suchna =====
+   App khulte hi: Home par card + bell count + phone notification. App band ho to: sw.js periodic sync (installed app). */
+function seriesSeenList(){ var v=get('seriesSeen',null); if(!Array.isArray(v)){ v=SERIES.map(function(x){ return x.id; }); set('seriesSeen',v); } return v; }
+function seriesNew(){ if(!SERIES||!SERIES.length) return []; var s=seriesSeenList(); return SERIES.filter(function(x){ return x&&x.id&&s.indexOf(x.id)<0; }); }
+function seriesMarkSeen(id){ var s=seriesSeenList(); var ids=id?[id]:SERIES.map(function(x){ return x.id; }); var ch=false; ids.forEach(function(i){ if(s.indexOf(i)<0){ s.push(i); ch=true; } }); if(ch){ set('seriesSeen',s); setTimeout(refreshBell,50); } }
+function akSyncReg(reg){ if(!reg||!reg.periodicSync) return; reg.periodicSync.register('ak-jobs',{minInterval:4*3600*1000}).catch(function(){}); reg.periodicSync.register('ak-series',{minInterval:3*3600*1000}).catch(function(){}); }
+function seriesToSW(){ try{ if(!('serviceWorker' in navigator)) return; navigator.serviceWorker.ready.then(function(reg){ var w=reg.active||navigator.serviceWorker.controller; if(w) w.postMessage({type:'series-list',series:SERIES,banners:window.BANNERS||[]}); if(window.Notification&&Notification.permission==='granted') akSyncReg(reg); }); }catch(e){} }
+function notifAsk(){ if(!('Notification' in window)||!('serviceWorker' in navigator)||Notification.permission!=='default') return false; var t=+get('notifLater',0); return !t||Date.now()-t>3*86400000; }
+function fillSeriesHome(){ var el=document.getElementById('seriesHome'); if(!el) return; var nw=seriesNew(), h='';
+  nw.slice(0,3).forEach(function(x){ var b=(typeof seriesBanner==='function')?seriesBanner(x.id):null;
+    h+='<div class="card" data-sn="'+esc(x.id)+'" style="cursor:pointer;border-color:var(--gold);background:linear-gradient(135deg,#2a2205,#14200f);padding:12px 14px">'+(b&&b.img?'<img src="'+esc(b.img)+'" alt="" style="width:100%;border-radius:10px;margin-bottom:8px;display:block">':'')+'<b style="color:var(--gold)">🆕 नई Test Series Launch!</b><div style="margin-top:4px;font-weight:700;line-height:1.35">'+esc(x.name)+'</div><div class="muted small" style="margin-top:4px">अभी टेस्ट देखें →</div></div>'; });
+  if(notifAsk()) h+='<div class="card" style="border-color:var(--gold);padding:12px 14px"><b>🔔 नई Test Series की सूचना फ़ोन पर पाएँ</b><div class="muted small" style="margin:4px 0 8px">कोई भी नई Test Series launch होते ही (और नई Job Alert पर) आपके फ़ोन पर notification आएगा।</div><div class="row"><button class="btn gold" id="snOn">Notification चालू करें</button><button class="btn ghost" id="snLater">बाद में</button></div></div>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-sn]').forEach(function(c){ c.onclick=function(){ var id=c.getAttribute('data-sn'); seriesMarkSeen(id); set('series',id); go('tests',id); }; });
+  var on=document.getElementById('snOn'); if(on) on.onclick=function(){ enableNotif(function(){ if(CURV==='home') home(); }); };
+  var lt=document.getElementById('snLater'); if(lt) lt.onclick=function(){ set('notifLater',Date.now()); fillSeriesHome(); }; }
+function notifCard(){ if(!('Notification' in window)||!('serviceWorker' in navigator)) return ''; if(Notification.permission==='granted') return '<div class="card small" style="padding:10px 14px">🔔 Notification <b style="color:#8EE05A">चालू है</b> - नई Test Series launch या नई Job Alert आने पर फ़ोन पर सूचना आएगी (App install होना चाहिए)।</div>';
   if(Notification.permission==='denied') return '<div class="card small muted">🔕 Notification बंद हैं। चालू करने के लिए: फ़ोन Settings → Apps → Agrikranti/Chrome → Notifications → Allow।</div>';
-  return '<div class="card" style="border-color:var(--gold)"><b>🔔 नई Job Alert फ़ोन पर पाएँ</b><div class="muted small" style="margin:4px 0 8px">UP / Bihar agriculture भर्ती और DDU, BRD PG, आजमगढ़ जैसी University के प्रवेश, परीक्षा, Result की खबर आते ही सूचना।</div><button class="btn gold" id="notifOn">Notification चालू करें</button></div>'; }
-function enableNotif(){ Notification.requestPermission().then(function(p){ if(p!=='granted') return updatesPage();
-  navigator.serviceWorker.ready.then(function(reg){ if(reg.periodicSync) reg.periodicSync.register('ak-jobs',{minInterval:4*3600*1000}).catch(function(){});
-    reg.showNotification('Agrikranti Job Alerts चालू ✅',{body:'UP / Bihar agriculture की नई नौकरी की खबर आते ही बताएँगे।',icon:'icons/notif-icon.png',badge:'icons/badge-72.png',image:'img/job-alert.jpg',tag:'ak-jobs-on'});
-    try{ reg.active&&reg.active.postMessage({type:'jobs-seen',ts:Math.floor(Date.now()/1000)}); }catch(e){} updatesPage(); }); }); }
+  return '<div class="card" style="border-color:var(--gold)"><b>🔔 नई Test Series और Job Alert फ़ोन पर पाएँ</b><div class="muted small" style="margin:4px 0 8px">नई Test Series launch होते ही सूचना + UP / Bihar agriculture भर्ती और DDU, BRD PG, आजमगढ़ जैसी University के प्रवेश, परीक्षा, Result की खबर आते ही सूचना।</div><button class="btn gold" id="notifOn">Notification चालू करें</button></div>'; }
+function enableNotif(after){ Notification.requestPermission().then(function(p){ if(p!=='granted') return (after||updatesPage)();
+  navigator.serviceWorker.ready.then(function(reg){ akSyncReg(reg); seriesToSW();
+    reg.showNotification('Agrikranti Notification चालू ✅',{body:'नई Test Series launch होते ही और UP / Bihar agriculture की नई नौकरी की खबर आते ही बताएँगे।',icon:'icons/notif-icon.png',badge:'icons/badge-72.png',image:'img/job-alert.jpg',tag:'ak-jobs-on'});
+    try{ reg.active&&reg.active.postMessage({type:'jobs-seen',ts:Math.floor(Date.now()/1000)}); }catch(e){} (after||updatesPage)(); }); }); }
 function updatesPage(){
   activeTab('');
   var h=topbar()+'<main class="page"><h2 class="sec">Exam <span>Updates</span></h2>';
@@ -1719,7 +1736,7 @@ if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navig
 /* start */
 /* Play Store (TWA) mode: Google Play policy ke kaaran app ke andar paid eBook / payment nahi dikhte */
 var IS_TWA=false; try{ localStorage.removeItem('ak_twa'); }catch(e){} /* App Play Store par nahi hai: installed app (Chrome) mein bhi sab paid books dikhein */
-loadContent().then(function(){ setTimeout(processUnlockLink,800); setTimeout(function(){ adminFreeAll('',true); },600); loadPacks().then(function(){ if(CURV==='tests') tests(); }); if(autoPay()){ setTimeout(retryPending,2500); setTimeout(function(){ syncMine(false); },4000); } regUser(false); if(IS_TWA){ EBOOKS=EBOOKS.filter(function(b){ return !b.price || b.twa; }); } trackOpen(); if(!profile()) return loginPage(); if(location.hash==='#admin' && CONFIG.backendUrl) go('admin'); else if(deepTest()){} else if(deepBook()){} else if(/[?&]go=updates/.test(location.search)||location.hash==='#updates') go('updates'); else if(/[?&]go=tests/.test(location.search)){ var gs=(location.search.match(/[?&]s=([\w-]+)/)||[])[1]; if(gs) set('series',gs); go('tests',gs); } else if(/[?&]go=nf/.test(location.search)) go('nf',(location.search.match(/[?&]t=(syl|notes)/)||[])[1]); else if(/[?&]go=syllabus/.test(location.search)||/^#syllabus/.test(location.hash)) go('syllabus',(location.search.match(/[?&]s=([\w-]+)/)||location.hash.match(/#syllabus-([\w-]+)/)||[])[1]); else go('home'); sessionCheck(); loadSyl(); loadJobs(); setInterval(loadJobs,15*60*1000); });
+loadContent().then(function(){ seriesSeenList(); seriesToSW(); setTimeout(processUnlockLink,800); setTimeout(function(){ adminFreeAll('',true); },600); loadPacks().then(function(){ if(CURV==='tests') tests(); }); if(autoPay()){ setTimeout(retryPending,2500); setTimeout(function(){ syncMine(false); },4000); } regUser(false); if(IS_TWA){ EBOOKS=EBOOKS.filter(function(b){ return !b.price || b.twa; }); } trackOpen(); if(!profile()) return loginPage(); if(location.hash==='#admin' && CONFIG.backendUrl) go('admin'); else if(deepTest()){} else if(deepBook()){} else if(/[?&]go=updates/.test(location.search)||location.hash==='#updates') go('updates'); else if(/[?&]go=tests/.test(location.search)){ var gs=(location.search.match(/[?&]s=([\w-]+)/)||[])[1]; if(gs) set('series',gs); go('tests',gs); } else if(/[?&]go=nf/.test(location.search)) go('nf',(location.search.match(/[?&]t=(syl|notes)/)||[])[1]); else if(/[?&]go=syllabus/.test(location.search)||/^#syllabus/.test(location.hash)) go('syllabus',(location.search.match(/[?&]s=([\w-]+)/)||location.hash.match(/#syllabus-([\w-]+)/)||[])[1]); else go('home'); sessionCheck(); loadSyl(); loadJobs(); setInterval(loadJobs,15*60*1000); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) sessionCheck(); });
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* Agrikranti service worker - app ko offline bhi chalata hai */
-var CACHE = 'agrikranti-v174';
+var CACHE = 'agrikranti-v175';
 var CORE = ['./', 'index.html', 'tests.js', 'tests-ganna.js', 'tests-fso.js', 'tests-icar.js', 'tests-iffco.js', 'tests-iffco-mains.js', 'tests-ugcevs.js', 'tests-nrs.js', 'manifest.webmanifest', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/upi-qr.png', 'akcrypto.js', 'img/aditya.jpg'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
@@ -34,8 +34,38 @@ function checkJobs() {
     });
   }).catch(function () {});
 }
-self.addEventListener('periodicsync', function (e) { if (e.tag === 'ak-jobs') e.waitUntil(checkJobs()); });
-self.addEventListener('message', function (e) { if (e.data && e.data.type === 'jobs-seen') e.waitUntil(metaSet('/__jobs_last', e.data.ts)); });
+/* ===== Nayi Test Series launch: content.json ke 'series' me naya id = sabhi students ko notification ===== */
+var CONTENT_URL = 'https://raw.githubusercontent.com/kumarvsaditya-droid/Agrikranti/main/content.json';
+function notifySeries(list, banners) {
+  list = (list || []).filter(function (x) { return x && x.id; });
+  if (!list.length) return Promise.resolve();
+  var ids = list.map(function (x) { return x.id; });
+  return metaGet('/__series_seen').then(function (raw) {
+    var seen = null; try { seen = JSON.parse(raw); } catch (e) {}
+    if (!Array.isArray(seen)) return metaSet('/__series_seen', JSON.stringify(ids));   // pehli baar: sirf yaad rakho
+    var fresh = list.filter(function (x) { return seen.indexOf(x.id) < 0; });
+    if (!fresh.length) return;
+    return metaSet('/__series_seen', JSON.stringify(seen.concat(fresh.map(function (x) { return x.id; })))).then(function () {
+      var top = fresh[0], bn = (banners || []).filter(function (b) { return b && b.img && b.go === 'tests:' + top.id; })[0];
+      var opt = { body: top.name + (fresh.length > 1 ? '  (+' + (fresh.length - 1) + ' और)' : '') + '\nअभी App खोलें और टेस्ट दें 👉', icon: 'icons/notif-icon.png', badge: 'icons/badge-72.png', tag: 'ak-series', renotify: true, data: { url: './?go=tests&s=' + encodeURIComponent(top.id) } };
+      if (bn) opt.image = bn.img;
+      return self.registration.showNotification('🆕 नई Test Series Launch!', opt);
+    });
+  }).catch(function () {});
+}
+function checkSeries() {
+  return fetch(CONTENT_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (c) { return notifySeries(c && c.series, c && c.banners); }).catch(function () {});
+}
+self.addEventListener('periodicsync', function (e) {
+  if (e.tag === 'ak-jobs') e.waitUntil(Promise.all([checkJobs(), checkSeries()]));
+  else if (e.tag === 'ak-series') e.waitUntil(checkSeries());
+});
+self.addEventListener('message', function (e) {
+  if (!e.data) return;
+  if (e.data.type === 'jobs-seen') e.waitUntil(metaSet('/__jobs_last', e.data.ts));
+  else if (e.data.type === 'series-list') e.waitUntil(notifySeries(e.data.series, e.data.banners));
+});
 self.addEventListener('notificationclick', function (e) {
   e.notification.close(); var url = (e.notification.data && e.notification.data.url) || './';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
