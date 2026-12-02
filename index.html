@@ -338,6 +338,7 @@ function applyContent(c){
   window.LIC=c.licenses||{}; window.BPASS=c.bookPass||{};
   window.PAY_MW=c.payMasterW||''; window.BOOK_KW=c.bookKeys||{}; window.PAID_IDS=(c.ebooks||[]).filter(function(b){return b&&b.price;}).map(function(b){return b.id;});
   if(c.series&&c.series.length) SERIES=c.series;
+  window.PUSH=c.push||null;
 }
 function loadContent(){
   var done=false;
@@ -421,7 +422,7 @@ var CATS=[{id:'comp',name:'Entrance Exam',ic:'🎯',sub:'Bihar FSO + Sugarcane S
 function curCat(){ var c=get('cat','comp'); return CATS.filter(function(x){return x.id===c;})[0]||CATS[0]; }
 var SV={menu:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg>',
  bell:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>'};
-function topbar(extra){ var c=curCat(), n=(NOTICE?1:0)+jobsNew()+seriesNew().length; if(n>9) n='9+';
+function topbar(extra){ var c=curCat(), n=(NOTICE?1:0)+jobsNew()+seriesNew().length+(pushNew()?1:0); if(n>9) n='9+';
   return '<header class="topbar tb2"><div class="in"><button class="hb" data-menu="1" aria-label="Menu">'+SV.menu+'</button><button class="catbtn" data-cat="1"><img src="icons/logo.png" alt=""><span>'+esc(c.name)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9l6 6 6-6z"/></svg></button><div class="sp"></div>'+(extra||'')+'<button class="bell" data-upd="1" aria-label="सूचनाएँ">'+SV.bell+(n?'<i>'+n+'</i>':'')+'</button></div></header>'; }
 document.addEventListener('click',function(e){ if(!e.target.closest) return; var t=e.target.closest('[data-share]'); if(t){ e.preventDefault(); shareApp(); return; }
   if(e.target.closest('[data-menu]')){ openDrawer(); return; } if(e.target.closest('[data-cat]')){ go('cats'); return; } if(e.target.closest('[data-upd]')){ go('updates'); return; }
@@ -703,7 +704,7 @@ var JOBS=null, JOBS_URLS=['https://raw.githubusercontent.com/kumarvsaditya-droid
 function jobsSeen(){ var v=+get('jobsSeen',0); if(!v){ v=Math.floor(Date.now()/1000)-5*86400; set('jobsSeen',v); } return v; }
 function jobsNew(){ if(!JOBS||!JOBS.items) return 0; var s=jobsSeen(); return JOBS.items.filter(function(x){ return x.ts>s; }).length; }
 function jobsDate(ts){ var d=new Date(ts*1000); return ('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear(); }
-function refreshBell(){ var n=(NOTICE?1:0)+jobsNew()+seriesNew().length;
+function refreshBell(){ var n=(NOTICE?1:0)+jobsNew()+seriesNew().length+(pushNew()?1:0);
   document.querySelectorAll('.bell').forEach(function(b){ var i=b.querySelector('i'); if(n){ if(!i){ i=document.createElement('i'); b.appendChild(i); } i.textContent=n>9?'9+':n; } else if(i) i.remove(); });
   try{ var j=jobsNew()+seriesNew().length; if(navigator.setAppBadge){ j?navigator.setAppBadge(j):navigator.clearAppBadge(); } }catch(e){}
   fillJobsHome(); }
@@ -832,13 +833,20 @@ function seriesSeenList(){ var v=get('seriesSeen',null); if(!Array.isArray(v)){ 
 function seriesNew(){ if(!SERIES||!SERIES.length) return []; var s=seriesSeenList(); return SERIES.filter(function(x){ return x&&x.id&&s.indexOf(x.id)<0; }); }
 function seriesMarkSeen(id){ var s=seriesSeenList(); var ids=id?[id]:SERIES.map(function(x){ return x.id; }); var ch=false; ids.forEach(function(i){ if(s.indexOf(i)<0){ s.push(i); ch=true; } }); if(ch){ set('seriesSeen',s); setTimeout(refreshBell,50); } }
 function akSyncReg(reg){ if(!reg||!reg.periodicSync) return; reg.periodicSync.register('ak-jobs',{minInterval:4*3600*1000}).catch(function(){}); reg.periodicSync.register('ak-series',{minInterval:3*3600*1000}).catch(function(){}); }
-function seriesToSW(){ try{ if(!('serviceWorker' in navigator)) return; navigator.serviceWorker.ready.then(function(reg){ var w=reg.active||navigator.serviceWorker.controller; if(w) w.postMessage({type:'series-list',series:SERIES,banners:window.BANNERS||[]}); if(window.Notification&&Notification.permission==='granted') akSyncReg(reg); }); }catch(e){} }
+function seriesToSW(){ try{ if(!('serviceWorker' in navigator)) return; navigator.serviceWorker.ready.then(function(reg){ var w=reg.active||navigator.serviceWorker.controller; if(w) w.postMessage({type:'series-list',series:SERIES,banners:window.BANNERS||[]}); var pc=pushCur(); if(pc) w.postMessage({type:'push',push:pc}); if(window.Notification&&Notification.permission==='granted') akSyncReg(reg); }); }catch(e){} }
 function notifAsk(){ if(!('Notification' in window)||!('serviceWorker' in navigator)||Notification.permission!=='default') return false; var t=+get('notifLater',0); return !t||Date.now()-t>3*86400000; }
-function fillSeriesHome(){ var el=document.getElementById('seriesHome'); if(!el) return; var nw=seriesNew(), h='';
+/* Khaas suchna (content.json 'push'): har student ko ek baar phone notification + Home card, 'until' date tak */
+function istToday(){ return new Date(Date.now()+19800000).toISOString().slice(0,10); }
+function pushCur(){ var p=window.PUSH; if(!p||!p.id||!p.title) return null; if(p.until && istToday()>p.until) return null; return p; }
+function pushNew(){ var p=pushCur(); return !!(p && get('pushSeen',[]).indexOf(p.id)<0); }
+function pushSeen(){ var p=pushCur(); if(!p) return; var s=get('pushSeen',[]); if(s.indexOf(p.id)<0){ s.push(p.id); set('pushSeen',s); } setTimeout(refreshBell,50); }
+function fillSeriesHome(){ var el=document.getElementById('seriesHome'); if(!el) return; var nw=seriesNew(), h='', pp=pushNew()?pushCur():null;
+  if(pp) h+='<div class="card" id="pushCard" style="padding:0;overflow:hidden;border-color:#e53935;position:relative"><button id="pushX" aria-label="बंद करें" style="position:absolute;top:6px;right:6px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:28px;height:28px;font-size:16px;cursor:pointer">✕</button><div '+(pp.go?'data-goto="'+esc(pp.go)+'" ':'')+'style="cursor:pointer">'+(pp.img?'<img src="'+esc(pp.img)+'" alt="" style="display:block;width:100%;height:auto">':'')+'<div style="padding:10px 14px 12px"><b style="color:#ff6b6b">'+esc(pp.title)+'</b>'+(pp.body?'<div class="small" style="margin-top:4px;line-height:1.4">'+esc(pp.body)+'</div>':'')+(pp.go?'<button class="btn gold" style="margin-top:8px;width:100%">अभी देखें →</button>':'')+'</div></div></div>';
   nw.slice(0,3).forEach(function(x){ var b=(typeof seriesBanner==='function')?seriesBanner(x.id):null;
     h+='<div class="card" data-sn="'+esc(x.id)+'" style="cursor:pointer;border-color:var(--gold);background:linear-gradient(135deg,#2a2205,#14200f);padding:12px 14px">'+(b&&b.img?'<img src="'+esc(b.img)+'" alt="" style="width:100%;border-radius:10px;margin-bottom:8px;display:block">':'')+'<b style="color:var(--gold)">🆕 नई Test Series Launch!</b><div style="margin-top:4px;font-weight:700;line-height:1.35">'+esc(x.name)+'</div><div class="muted small" style="margin-top:4px">अभी टेस्ट देखें →</div></div>'; });
   if(notifAsk()) h+='<div class="card" style="border-color:var(--gold);padding:12px 14px"><b>🔔 नई Test Series की सूचना फ़ोन पर पाएँ</b><div class="muted small" style="margin:4px 0 8px">कोई भी नई Test Series launch होते ही (और नई Job Alert पर) आपके फ़ोन पर notification आएगा।</div><div class="row"><button class="btn gold" id="snOn">Notification चालू करें</button><button class="btn ghost" id="snLater">बाद में</button></div></div>';
   el.innerHTML=h;
+  var pc=document.getElementById('pushCard'); if(pc){ pc.addEventListener('click',function(){ pushSeen(); }); document.getElementById('pushX').onclick=function(e){ e.stopPropagation(); pushSeen(); fillSeriesHome(); }; }
   el.querySelectorAll('[data-sn]').forEach(function(c){ c.onclick=function(){ var id=c.getAttribute('data-sn'); seriesMarkSeen(id); set('series',id); go('tests',id); }; });
   var on=document.getElementById('snOn'); if(on) on.onclick=function(){ enableNotif(function(){ if(CURV==='home') home(); }); };
   var lt=document.getElementById('snLater'); if(lt) lt.onclick=function(){ set('notifLater',Date.now()); fillSeriesHome(); }; }
