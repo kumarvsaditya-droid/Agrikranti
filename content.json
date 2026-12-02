@@ -25,6 +25,17 @@
  },
  "ebooks": [
   {
+   "id": "fcits",
+   "kind": "tests",
+   "title": "FCI AG-III (Technical) Agriculture Master Test Series - 10 Full Mock (Phase I + Phase II)",
+   "sub": "Launch Offer: ₹249 की Series सिर्फ ₹149 (8 दिसंबर 2026 तक) · Mock 01-02 आज से Live, 03-10 रोज़ 1 (9 दिसंबर तक) · 5 Phase I + 5 Phase II (Paper I + Paper II) · Agriculture, Botany, Zoology, Computer, Storage + MSP · Hindi + English · हर विकल्प का हल · स्वतंत्र तैयारी मंच, FCI से संबद्ध नहीं · Powered by Aditya Kumar (Gold Medalist)",
+   "pages": 0,
+   "price": 149,
+   "cover": "FCI<br>AG-III",
+   "mrp": 249,
+   "offerTill": "2026-12-08"
+  },
+  {
    "id": "ganna26sol",
    "title": "UPSSSC गन्ना पर्यवेक्षक 2026 - हल प्रश्नपत्र (FREE)",
    "sub": "29 Nov 2026 असली परीक्षा · 100 प्रश्न उत्तर सहित · Hindi + English · Powered by Aditya Kumar (Gold Medalist)",
@@ -199,6 +210,10 @@
  },
  "series": [
   {
+   "id": "fci-ag3",
+   "name": "FCI AG-III (Technical) Master Test Series (Launch Offer ₹149)"
+  },
+  {
    "id": "nrs-sunda",
    "name": "Nem Raj Sunda Complete Book Test Series (Launch Offer ₹149)"
   },
@@ -232,6 +247,11 @@
   }
  ],
  "banners": [
+  {
+   "img": "img/banner-fci-ag3.jpg",
+   "go": "tests:fci-ag3",
+   "new": true
+  },
   {
    "img": "img/banner-nrs-buy.jpg",
    "go": "buy:nrsts",
