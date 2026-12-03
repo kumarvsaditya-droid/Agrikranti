@@ -315,6 +315,9 @@ body.ntam{background:#f2f4f7}
 .nta .instsol,.nta .instsol *{color:#222}
 .nta .solbox{background:#eef4fb;border:1px solid #cfe0f2}.nta .expbox{background:#fff8e6;border:1px solid #f0d58a}
 .nta .instsol.ok .vh{color:#2e9e46!important}.nta .instsol.bad .vh{color:#d9342b!important}
+.nta .qno{align-items:center;flex-wrap:wrap}.nta .qno .qn{font-weight:800;font-size:15px;color:#111}
+.nta .vin{margin-left:auto;font-size:12px;color:#444;font-weight:600;display:flex;align-items:center;gap:4px}
+.nta .vin select{font-size:13px;padding:3px 4px;border:1px solid #9bb7d4;border-radius:3px;background:#fff;color:#111}
 @media(min-width:880px){.nta .wrap{flex-direction:row;align-items:flex-start}.nta .main{flex:1;min-width:0}.nta .side{width:330px;position:sticky;top:120px}}
 </style>
 </head>
@@ -1101,12 +1104,26 @@ function save(){ set('progress',{testId:S.test.id,answers:S.answers,marks:S.mark
 function remaining(){ return TD(S.test)*60-(Date.now()-S.start)/1000; }
 function hms(t){ t=Math.max(0,Math.round(t)); var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60; return ('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2); }
 function tick(){ var r=remaining(), el=document.getElementById('tm'); if(el){ el.textContent=hms(r); el.classList.toggle('low',r<300);} if(r<=0){ clearInterval(S.timer); submit(true);} }
+function qLang(){ return get('qlang','both'); }
+function lnL(s){ return /[ऀ-ॿ]/.test(s)?'hi':(/[A-Za-z]/.test(s)?'en':'n'); }
+function pickQ(t,m){ if(m==='both'||!t) return t; var L=String(t).split('\n'), g=L.map(lnL), idx=[];
+  g.forEach(function(x,i){ if(x!=='n') idx.push(i); }); if(!idx.length) return t;
+  var hasH=g.indexOf('hi')>=0, hasE=g.indexOf('en')>=0; if(!hasH||!hasE) return t;
+  var first=g[idx[0]], cut;
+  if(first==='hi'){ cut=g.lastIndexOf('hi')+1; for(var j=cut;j<L.length;j++){ if(g[j]==='hi') return t; } }
+  else { cut=g.indexOf('hi'); for(var k=cut;k<L.length;k++){ if(g[k]==='en'&&k>cut) { /* mixed order */ } } }
+  var A=L.slice(0,cut).join('\n'), B=L.slice(cut).join('\n'), hiP=first==='hi'?A:B, enP=first==='hi'?B:A;
+  return (m==='hi'?hiP:enP)||t; }
+function pickO(t,m){ if(m==='both'||!t) return t; var s=String(t), i=s.lastIndexOf(' / ');
+  while(i>0){ var a=s.slice(0,i), b=s.slice(i+3); if(/[ऀ-ॿ]/.test(a)&&!/[ऀ-ॿ]/.test(b)&&/[A-Za-z0-9]/.test(b)) return m==='hi'?a:b; i=s.lastIndexOf(' / ',i-1); }
+  return t; }
 function qStat(qq){ var a=S.answers[qq]!==undefined&&S.answers[qq]!==null, m=!!S.marks[qq]; if(a&&m) return 'am'; if(m) return 'mr'; if(a) return 'an'; return S.vis[qq]?'na':'nv'; }
 function ntaGo(k){ S.cur=k; S.pend=undefined; S.pendQ=-1; save(); renderQ(); window.scrollTo(0,0); }
 function renderQ(){
   document.body.classList.add('ntam');
   var n=S.order.length, qi=S.order[S.cur], q=S.test.questions[qi], p=profile()||{};
   S.vis[qi]=1;
+  var QL=qLang();
   var IM=instOf(S.test), AN=S.answers[qi]!==undefined&&S.answers[qi]!==null, LK=IM&&AN;
   var selv=(S.pendQ===qi&&S.pend!==undefined)?S.pend:(AN?Number(S.answers[qi]):undefined);
   var SC=(S.test.secs&&S.test.fixed)?S.test.secs:null, cs=0, from=0, to=n;
@@ -1114,8 +1131,8 @@ function renderQ(){
   var h='<div class="nta"><div class="nh"><div class="nh1"><img src="icons/logo.png" alt=""><div class="bt">AGRIKRANTI 1928<small>Excellence in Assessment</small></div><div class="qp">'+esc(shortTitle(S.test))+'</div></div>'
     +'<div class="nh2"><span class="cand">['+esc(p.name||'Candidate')+']</span><span class="rt">Remaining Time: <b id="tm">'+hms(remaining())+'</b></span></div>';
   if(SC) h+='<div class="tabs">'+SC.map(function(x,k){ return '<button class="'+(k===cs?'on':'')+'" data-sec="'+x.f+'">'+esc(x.n)+'</button>'; }).join('')+'</div>';
-  h+='</div><div class="wrap"><div class="main"><div class="qbox"><div class="qno">Question No. '+(S.cur+1)+'<span>+'+TM(S.test)+(TN(S.test)?' / -'+TN(S.test):'')+'</span></div><div class="qtext">'+fmt(q.q)+'</div><div class="opts">';
-  S.optOrder[qi].forEach(function(oi,k){ var cl=LK?(oi===q.a?' ok':(Number(S.answers[qi])===oi?' bad':'')):(selv===oi?' sel':''); h+='<button class="opt'+cl+'" data-o="'+oi+'"><i></i><span><b>'+'ABCDE'[k]+'.</b> '+fmt(q.o[oi])+'</span></button>'; });
+  h+='</div><div class="wrap"><div class="main"><div class="qbox"><div class="qno"><span class="qn">Question No. '+(S.cur+1)+'</span><label class="vin">View in <select id="qlang"><option value="both"'+(QL==='both'?' selected':'')+'>हिंदी + English</option><option value="hi"'+(QL==='hi'?' selected':'')+'>हिंदी</option><option value="en"'+(QL==='en'?' selected':'')+'>English</option></select></label><span>+'+TM(S.test)+(TN(S.test)?' / -'+TN(S.test):'')+'</span></div><div class="qtext">'+fmt(pickQ(q.q,QL))+'</div><div class="opts">';
+  S.optOrder[qi].forEach(function(oi,k){ var cl=LK?(oi===q.a?' ok':(Number(S.answers[qi])===oi?' bad':'')):(selv===oi?' sel':''); h+='<button class="opt'+cl+'" data-o="'+oi+'"><i></i><span><b>'+'ABCDE'[k]+'.</b> '+fmt(pickO(q.o[oi],QL))+'</span></button>'; });
   h+='</div>';
   if(!IM&&S.pendQ===qi&&S.pend!==undefined&&Number(S.answers[qi])!==S.pend) h+='<div class="hint">उत्तर सेव करने के लिए "Save & Next" या "Save & Mark For Review" दबाएँ।</div>';
   if(LK){ var okk=Number(S.answers[qi])===q.a, ck='ABCDE'[S.optOrder[qi].indexOf(q.a)];
@@ -1142,6 +1159,7 @@ function renderQ(){
   document.getElementById('pv').onclick=function(){ if(S.cur>0) ntaGo(S.cur-1); };
   document.getElementById('nx').onclick=function(){ if(S.cur<n-1) ntaGo(S.cur+1); };
   document.getElementById('sub').onclick=confirmSubmit;
+  var ql=document.getElementById('qlang'); if(ql) ql.onchange=function(){ set('qlang',ql.value); renderQ(); };
   save();
 }
 function confirmSubmit(){
