@@ -25,6 +25,15 @@
  },
  "ebooks": [
   {
+   "id": "ccijce",
+   "kind": "tests",
+   "title": "CCI Junior Commercial Executive (JCE) 2027 - 10 Full Length Mock Test Series",
+   "sub": "₹99 में पूरी Series · 10 Full Mock × 120 प्रश्न = 1200 प्रश्न · असली CCI JCE 2025 पैटर्न (English 15, Reasoning 15, Quant 15, GK 15, Agri + Cotton 60) · -0.25 · 120 मिनट · Close options वाले concept-trap प्रश्न · Hindi + English हल · स्वतंत्र तैयारी मंच, CCI से संबद्ध नहीं · Powered by Aditya Kumar (Gold Medalist)",
+   "pages": 0,
+   "price": 99,
+   "cover": "CCI<br>JCE 2027"
+  },
+  {
    "id": "fcits",
    "kind": "tests",
    "title": "FCI AG-III (Technical) Agriculture Master Test Series - 10 Full Mock (Phase I + Phase II)",
@@ -229,6 +238,10 @@
   "bookmwq5t74e": {}
  },
  "series": [
+  {
+   "id": "cci-jce",
+   "name": "CCI JCE 2027 Full Mock Test Series (₹99)"
+  },
   {
    "id": "fci-ag3",
    "name": "FCI AG-III (Technical) Master Test Series (Launch Offer ₹149)"
