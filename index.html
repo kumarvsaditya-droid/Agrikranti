@@ -245,6 +245,7 @@ sup{font-size:.7em}
 .rpage{position:relative;flex:none;background:#fff;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.4);overflow:hidden}
 .rpage canvas.rink{position:absolute;left:0;top:0}
 .reader.inkon .rpage canvas.rink{pointer-events:auto;touch-action:none;cursor:crosshair}
+.reader.inkon.inkscroll .rpage canvas.rink{pointer-events:none;touch-action:auto;cursor:grab}
 #rpen.on{background:var(--green);color:#0e1410}
 .rtools{display:none;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;background:#141c16;border:1px solid var(--line);border-radius:16px;padding:7px 8px;gap:6px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.55);max-width:96%;overflow-x:auto}
 .reader.inkon .rtools{display:flex}
@@ -1468,7 +1469,7 @@ function rtoast(ov,m){ var t=document.createElement('div'); t.textContent=m; t.s
 function readerOpen(title,encUrl,keyP,wm,onBadKey){
   var p=profile()||{}; wm=wm===false?'':(wm||((p.name?p.name+' · ':'')+(p.mobile||'')));
   var ov=document.createElement('div'); ov.className='reader';
-  ov.innerHTML='<div class="rbar"><button class="iconbtn" id="rx">✕ बंद करें</button><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</b><span class="muted small" id="rp"></span><button class="iconbtn" id="rzo" title="Zoom कम करें" style="min-width:36px;font-size:18px">−</button><button class="iconbtn" id="rzi" title="Zoom बढ़ाएँ" style="min-width:36px;font-size:18px">+</button><button class="iconbtn" id="rpen" title="Pen से PDF पर लिखें">✏️</button><button class="iconbtn" id="rrot" title="Landscape / Portrait">↻</button></div><div class="rtools" id="rtools"><button class="dot on" data-pc="#e53935" style="--c:#e53935" title="लाल"></button><button class="dot" data-pc="#1e63d6" style="--c:#1e63d6" title="नीला"></button><button class="dot" data-pc="#1b9e3a" style="--c:#1b9e3a" title="हरा"></button><button class="dot" data-pc="#111111" style="--c:#111" title="काला"></button><button data-pt="hl" title="Highlighter">🖍</button><button data-pt="er" title="Eraser - मिटाएँ">🧽</button><button data-pt="un" title="Undo">↶</button><button data-pt="cl" title="इस पेज की लिखावट साफ़ करें">🗑</button><button data-pt="dn" title="Pen बंद करें">✓ बंद</button></div><div class="rbody" id="rb"><div class="card muted" style="margin:16px">Book खुल रही है... (पहली बार थोड़ा समय लगेगा)</div></div>';
+  ov.innerHTML='<div class="rbar"><button class="iconbtn" id="rx">✕ बंद करें</button><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</b><span class="muted small" id="rp"></span><button class="iconbtn" id="rzo" title="Zoom कम करें" style="min-width:36px;font-size:18px">−</button><button class="iconbtn" id="rzi" title="Zoom बढ़ाएँ" style="min-width:36px;font-size:18px">+</button><button class="iconbtn" id="rpen" title="Pen से PDF पर लिखें">✏️</button><button class="iconbtn" id="rrot" title="Landscape / Portrait">↻</button></div><div class="rtools" id="rtools"><button class="dot on" data-pc="#e53935" style="--c:#e53935" title="लाल"></button><button class="dot" data-pc="#1e63d6" style="--c:#1e63d6" title="नीला"></button><button class="dot" data-pc="#1b9e3a" style="--c:#1b9e3a" title="हरा"></button><button class="dot" data-pc="#111111" style="--c:#111" title="काला"></button><button data-pt="hl" title="Highlighter">🖍</button><button data-pt="er" title="Eraser - मिटाएँ">🧽</button><button data-pt="sc" title="Scroll - 1 उँगली से पेज ऊपर / नीचे करें">✋</button><button data-pt="un" title="Undo">↶</button><button data-pt="cl" title="इस पेज की लिखावट साफ़ करें">🗑</button><button data-pt="dn" title="Pen बंद करें">✓ बंद</button></div><div class="rbody" id="rb"><div class="card muted" style="margin:16px">Book खुल रही है... (पहली बार थोड़ा समय लगेगा)</div></div>';
   document.body.appendChild(ov); document.body.style.overflow='hidden';
   var stop=function(e){ e.preventDefault(); return false; };
   ov.addEventListener('contextmenu',stop); ov.addEventListener('dragstart',stop); ov.addEventListener('selectstart',stop);
@@ -1498,22 +1499,22 @@ function readerOpen(title,encUrl,keyP,wm,onBadKey){
   var inkAdd=function(n,box,cw,ch){ var r=Math.min(window.devicePixelRatio||1,2,4096/cw,4096/ch), ic=document.createElement('canvas'); ic.className='rink'; ic.width=Math.round(cw*r); ic.height=Math.round(ch*r); ic.style.width=cw+'px'; ic.style.height=ch+'px'; ic.dataset.p=n; box.appendChild(ic); inkPaint(ic); };
   var inkRepaint=function(n){ var ic=ov.querySelector('canvas.rink[data-p="'+n+'"]'); if(ic) inkPaint(ic); };
   var penBtn=ov.querySelector('#rpen'), tools=ov.querySelector('#rtools');
-  var setPen=function(on){ PEN.on=on; ov.classList.toggle('inkon',on); penBtn.classList.toggle('on',on); if(on) rtoast(ov,'✏️ Pen चालू - उँगली / mouse से लिखें। Scroll: 2 उँगली से, या "✓ बंद" दबाएँ'); };
+  var setPen=function(on){ PEN.on=on; ov.classList.toggle('inkon',on); penBtn.classList.toggle('on',on); if(on) rtoast(ov,'✏️ Pen चालू - उँगली / mouse से लिखें। Scroll के लिए ✋ Scroll चुनें या 2 उँगली चलाएँ'); };
   penBtn.onclick=function(){ setPen(!PEN.on); };
   var markTool=function(){ tools.querySelectorAll('button').forEach(function(b){ var pc=b.getAttribute('data-pc'), pt=b.getAttribute('data-pt'); b.classList.toggle('on', pc?(PEN.mode==='pen'&&PEN.c===pc):(pt===PEN.mode)); }); };
   var curPage=function(rb){ var mid=rb.scrollTop+rb.clientHeight/2, k=rb.children; for(var i=0;i<k.length;i++){ if(k[i].offsetTop+k[i].offsetHeight>=mid) return +k[i].dataset.p||1; } return 1; };
   tools.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var pc=b.getAttribute('data-pc'), pt=b.getAttribute('data-pt'), rb=ov.querySelector('#rb');
     if(pc){ PEN.c=pc; PEN.mode='pen'; }
-    else if(pt==='hl'||pt==='er'){ PEN.mode=PEN.mode===pt?'pen':pt; }
+    else if(pt==='hl'||pt==='er'||pt==='sc'){ PEN.mode=PEN.mode===pt?'pen':pt; if(PEN.mode==='sc') rtoast(ov,'✋ Scroll चालू - 1 उँगली से पेज ऊपर / नीचे करें। लिखने के लिए कोई रंग चुनें'); }
     else if(pt==='un'){ var hs=HIST.pop(); if(!hs){ rtoast(ov,'Undo के लिए कुछ नहीं'); return; } if(hs.prev.length) INK[hs.n]=hs.prev; else delete INK[hs.n]; saveInk(); inkRepaint(hs.n); }
     else if(pt==='cl'){ var n=curPage(rb); if(!(INK[n]||[]).length){ rtoast(ov,'Page '+n+' पर कोई लिखावट नहीं'); return; } if(!confirm('Page '+n+' की सारी लिखावट मिटाएँ?')) return; HIST.push({n:n,prev:INK[n].slice()}); delete INK[n]; saveInk(); inkRepaint(n); }
     else if(pt==='dn'){ setPen(false); }
-    markTool(); };
+    ov.classList.toggle('inkscroll',PEN.mode==='sc'); markTool(); };
   var ptrs={}, cur=null, curIc=null, pan=false, erDone=false;
   var inkPos=function(e,ic){ var b=ic.getBoundingClientRect(); return [Math.round((e.clientX-b.left)/b.width*1e4)/1e4,Math.round((e.clientY-b.top)/b.width*1e4)/1e4]; };
   var inkErase=function(q,ic){ var n=ic.dataset.p, arr=INK[n]||[], rr=14/ic.getBoundingClientRect().width, keep=arr.filter(function(s){ for(var i=0;i<s.p.length;i+=2){ var dx=s.p[i]-q[0], dy=s.p[i+1]-q[1]; if(dx*dx+dy*dy<rr*rr) return false; } return true; });
     if(keep.length!==arr.length){ if(!erDone){ HIST.push({n:n,prev:arr.slice()}); erDone=true; } if(keep.length) INK[n]=keep; else delete INK[n]; inkPaint(ic); } };
-  ov.addEventListener('pointerdown',function(e){ if(!PEN.on) return; ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+  ov.addEventListener('pointerdown',function(e){ if(!PEN.on||PEN.mode==='sc') return; ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
     if(Object.keys(ptrs).length>=2){ if(cur&&curIc){ cur=null; inkPaint(curIc); } pan=true; return; }
     var ic=e.target.closest&&e.target.closest('canvas.rink'); if(!ic) return; e.preventDefault(); try{ ic.setPointerCapture(e.pointerId); }catch(_){}
     curIc=ic; var q=inkPos(e,ic);
