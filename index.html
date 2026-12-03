@@ -215,6 +215,9 @@ sup{font-size:.7em}
 .dots2{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:5px}
 .dots2 b{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);transition:.2s}
 .dots2 b.on{width:16px;background:var(--gold)}
+.nta .bmk{border:1px solid #c9a227;background:#fff8e1;color:#7a5a00;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.nta .bmk.on{background:#f2b705;color:#111;border-color:#f2b705}
+.bmk2{margin-left:auto;margin-right:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.bmk2.on{background:var(--gold);color:#111}
+.aktoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2a20;color:#fff;border:1px solid var(--gold);padding:10px 16px;border-radius:12px;z-index:9999;font-size:14px;font-weight:700;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{border:0;border-radius:12px;min-height:76px;padding:12px;display:flex;align-items:center;gap:12px;color:#fff;font:inherit;font-weight:800;font-size:15px;text-align:left;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .tile svg{width:34px;height:34px;flex:none;opacity:.95}
@@ -540,7 +543,7 @@ function go(view, arg){
   if(view!=='quiz') setNav(true);
   if(view==='tests' && typeof arg==='string') seriesMarkSeen(arg);
   var f=document.getElementById('fab'); if(f) f.hidden=(view==='quiz'||view==='ask'||view==='register');
-  ({home:home, tests:tests, ebooks:ebooks, semester:semester, ask:askAI, cats:catsPage, updates:updatesPage, syllabus:syllabusPage, nf:nfPage, links:linksPage, results:results, profile:profilePage, register:register, quiz:startQuiz, review:review, leaderboard:leaderboard, admin:adminLogin}[view]||home)(arg);
+  ({home:home, tests:tests, ebooks:ebooks, semester:semester, ask:askAI, saved:savedPage, cats:catsPage, updates:updatesPage, syllabus:syllabusPage, nf:nfPage, links:linksPage, results:results, profile:profilePage, register:register, quiz:startQuiz, review:review, leaderboard:leaderboard, admin:adminLogin}[view]||home)(arg);
 }
 
 /* Android back button: pehle khula popup band, phir Home, phir app band */
@@ -570,7 +573,7 @@ document.querySelectorAll('.nav button').forEach(function(b){ b.onclick=function
 /* ===== Login / Logout ===== */
 function devId(){ var d=get('dev',''); if(!d){ d=Date.now().toString(36)+Math.random().toString(36).slice(2,10); set('dev',d); } return d; }
 function hasServer(){ return !!(CONFIG.payUrl && CONFIG.otpLogin); }
-var USER_KEYS=['attempts','unlocked','progress','aichat'];
+var USER_KEYS=['attempts','unlocked','progress','aichat','saved'];
 function logout(msg){
   var p=profile(); if(p){ var st={}; USER_KEYS.forEach(function(k){ st[k]=get(k,null); }); set('u_'+p.mobile,st); }
   USER_KEYS.forEach(del); del('profile'); del('sess'); loginPage(msg);
@@ -650,11 +653,12 @@ var TI_SVG={
  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
  sem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>',
+ bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4.5L6 21z"/><path d="M9.5 9.5l1.8 1.8 3.4-3.6"/></svg>',
  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'};
 function tilesFor(cat){
-  var T={tests:['Test Series','test','tests'],ebooks:['E-Books','book','ebooks'],sem:['Semester Papers','sem','semester'],pyq:['Previous Year Paper','pdf','semester'],ai:['Ask AI','ai','ask'],res:['My Results','res','results'],upd:['Exam Updates','upd','updates'],syl:['Free Syllabus','pdf','syllabus'],nf:['Natural Farming','sem','nf'],links:['Links','link','links'],share:['Share App','share','share'],prof:['My Profile','user','profile']};
-  var order=cat==='nf'?['nf','syl','ai','ebooks','upd','tests','res','links','share','prof']:cat==='sem'?['sem','pyq','syl','nf','ai','ebooks','tests','upd','res','share']:['tests','syl','ebooks','ai','upd','res','sem','nf','share','prof'];
-  return order.slice(0,10).map(function(k,i){ var t=T[k]; return '<button class="tile t'+(i%8+1)+'" data-goto="'+t[2]+'">'+TI_SVG[t[1]]+'<span>'+t[0]+(k==='syl'?'<small style="display:block;font-size:11px;font-weight:700;color:#ffe08a">FREE PDF · Share करें</small>':'')+'</span></button>'; }).join('');
+  var T={tests:['Test Series','test','tests'],ebooks:['E-Books','book','ebooks'],sem:['Semester Papers','sem','semester'],pyq:['Previous Year Paper','pdf','semester'],ai:['Ask AI','ai','ask'],res:['My Results','res','results'],upd:['Exam Updates','upd','updates'],saved:['Saved Questions','bm','saved'],syl:['Free Syllabus','pdf','syllabus'],nf:['Natural Farming','sem','nf'],links:['Links','link','links'],share:['Share App','share','share'],prof:['My Profile','user','profile']};
+  var order=cat==='nf'?['nf','saved','syl','ai','ebooks','upd','tests','res','links','share','prof']:cat==='sem'?['sem','saved','pyq','syl','nf','ai','ebooks','tests','upd','res','share']:['tests','saved','syl','ebooks','ai','upd','res','sem','nf','share','prof'];
+  return order.slice(0,10).map(function(k,i){ var t=T[k]; return '<button class="tile t'+(i%8+1)+'" data-goto="'+t[2]+'">'+TI_SVG[t[1]]+'<span>'+t[0]+(k==='saved'?'<small style="display:block;font-size:11px;font-weight:700;color:#ffe08a">'+savedList().length+' प्रश्न · Revision</small>':'')+(k==='syl'?'<small style="display:block;font-size:11px;font-weight:700;color:#ffe08a">FREE PDF · Share करें</small>':'')+'</span></button>'; }).join('');
 }
 function bannerSlides(){
   var sl=[];
@@ -1081,11 +1085,49 @@ function register(testId){
 function rules(t){
   var p=profile();
   var h=topbar()+'<main class="page"><div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="row"><div class="tnum">'+t.id.replace(/^[A-Z]+/,'')+'</div><div style="flex:1;min-width:0"><b>'+esc(topicOf(t))+'</b><div class="muted small">'+esc(p.name)+' · '+esc(p.mobile)+'</div></div></div>'
-    +'<ul class="rules"><li>'+t.questions.length+' प्रश्न, कुल '+maxMarks(t)+' अंक, समय '+TD(t)+' मिनट।</li><li>हर सही उत्तर पर '+TM(t)+' अंक'+(TN(t)?', गलत पर -'+TN(t):', गलत पर कोई कटौती नहीं')+'।</li>'+(instOf(t)?'<li><b>नया पैटर्न:</b> विकल्प चुनते ही सही उत्तर, छोटी व्याख्या और उससे जुड़े परीक्षा-उपयोगी तथ्य वहीं दिख जाएँगे। एक बार चुना उत्तर बदला नहीं जा सकेगा।</li>':'')+(t.fixed?'<li>प्रश्न असली परीक्षा की तरह विषय-क्रम में आएँगे।</li>':'<li>प्रश्न और विकल्प हर बार अलग क्रम में आएँगे।</li>')+'<li>समय पूरा होते ही टेस्ट अपने आप submit होगा। बीच में ऐप बंद हो जाए तो वहीं से जारी रख सकते हैं।</li></ul>'
+    +'<ul class="rules"><li>'+t.questions.length+' प्रश्न, कुल '+maxMarks(t)+' अंक, समय '+TD(t)+' मिनट।</li><li>हर सही उत्तर पर '+TM(t)+' अंक'+(TN(t)?', गलत पर -'+TN(t):', गलत पर कोई कटौती नहीं')+'।</li>'+'<li>टेस्ट के दौरान उत्तर नहीं दिखेगा। Submit करने के बाद हर प्रश्न का सही उत्तर और पूरी व्याख्या मिलेगी।</li><li>किसी भी प्रश्न को 🔖 icon से save करें, बाद में Home पर "Saved Questions" में revision करें।</li>'+(t.fixed?'<li>प्रश्न असली परीक्षा की तरह विषय-क्रम में आएँगे।</li>':'<li>प्रश्न और विकल्प हर बार अलग क्रम में आएँगे।</li>')+'<li>समय पूरा होते ही टेस्ट अपने आप submit होगा। बीच में ऐप बंद हो जाए तो वहीं से जारी रख सकते हैं।</li></ul>'
     +'<button class="btn gold block" id="go">टेस्ट शुरू करें</button><button class="btn ghost block" id="bk">वापस</button></div></main>';
   app.innerHTML=h;
   document.getElementById('go').onclick=function(){ go('quiz',{testId:t.id}); };
   document.getElementById('bk').onclick=function(){ go('tests'); };
+}
+
+/* ================= Saved Questions (revision) ================= */
+function savedList(){ var L=get('saved',[]); return Array.isArray(L)?L:[]; }
+function isSaved(tid,qi){ return savedList().some(function(x){ return x.t===tid&&x.i===qi; }); }
+function toggleSaved(t,qi){ var L=savedList(), k=-1; L.forEach(function(x,j){ if(x.t===t.id&&x.i===qi) k=j; });
+  if(k>=0){ L.splice(k,1); set('saved',L); return false; }
+  var q=t.questions[qi]; L.unshift({t:t.id,i:qi,title:shortTitle(t),at:Date.now(),q:{q:q.q,o:q.o,a:q.a,e:q.e||'',x:q.x||'',f:q.f||[],s:q.s||''}}); if(L.length>500) L=L.slice(0,500); set('saved',L); return true; }
+function savedQ(x){ var t=testById(x.t), q=t&&t.questions[x.i]; return (q&&q.q===x.q.q)?q:x.q; }
+function toast(m){ var d=document.createElement('div'); d.className='aktoast'; d.textContent=m; document.body.appendChild(d); setTimeout(function(){ d.remove(); },2200); }
+function savedCard(x,j,open){ var q=savedQ(x);
+  var h='<div class="card svq" data-sj="'+j+'"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><span class="chip">'+esc(x.title||'')+' · Q'+(x.i+1)+'</span><button class="iconbtn" data-unsave="'+j+'" aria-label="हटाएँ">🗑 हटाएँ</button></div><div class="qtext" style="margin:8px 0">'+fmt(q.q)+'</div>';
+  if(!open) return h+'<button class="btn ghost block" data-sopen="'+j+'">उत्तर और व्याख्या देखें</button></div>';
+  h+='<div class="sopts">'; q.o.forEach(function(o,k){ h+='<div class="sopt '+(k===q.a?'ok':'')+'"><b>'+'ABCDE'[k]+'</b><span>'+fmt(o)+'</span>'+(k===q.a?'<em>सही उत्तर</em>':'')+'</div>'; }); h+='</div>';
+  if(q.e) h+='<div class="solbox"><b>📘 विस्तृत व्याख्या</b><div>'+fmt(q.e)+'</div></div>';
+  h+=factBox(q);
+  return h+'<button class="btn ghost block" data-sclose="'+j+'" style="margin-top:8px">उत्तर छुपाएँ</button></div>'; }
+function savedPage(){
+  activeTab('home'); var L=savedList(), OPEN={};
+  function draw(){ L=savedList();
+    var h=topbar()+'<main class="page"><h2 class="sec">Saved <span>Questions</span></h2>';
+    if(!L.length) h+='<div class="card"><b>अभी कोई प्रश्न save नहीं है।</b><p class="muted small" style="margin:6px 0 0">टेस्ट देते समय या रिज़ल्ट में हल देखते समय 🔖 <b>Save</b> दबाएँ। वो प्रश्न यहाँ revision के लिए मिल जाएगा।</p></div>';
+    else { h+='<p class="muted small" style="margin:0">कुल '+L.length+' प्रश्न। पहले खुद उत्तर सोचें, फिर "उत्तर देखें" दबाएँ।</p><div class="row"><button class="btn gold" id="sopenall">सभी के उत्तर खोलें</button><button class="btn ghost" id="sclr">सब हटाएँ</button></div>';
+      L.forEach(function(x,j){ h+=savedCard(x,j,!!OPEN[j]); }); }
+    h+='<button class="btn ghost block" data-go2="home">← Home</button></main>';
+    app.innerHTML=h; bindCommon();
+    app.querySelectorAll('[data-sopen]').forEach(function(b){ b.onclick=function(){ OPEN[b.getAttribute('data-sopen')]=1; redraw(b); }; });
+    app.querySelectorAll('[data-sclose]').forEach(function(b){ b.onclick=function(){ delete OPEN[b.getAttribute('data-sclose')]; redraw(b); }; });
+    app.querySelectorAll('[data-unsave]').forEach(function(b){ b.onclick=function(){ var j=Number(b.getAttribute('data-unsave')), A=savedList(); A.splice(j,1); set('saved',A); OPEN={}; var y=window.scrollY; draw(); window.scrollTo(0,y); }; });
+    var oa=document.getElementById('sopenall'); if(oa) oa.onclick=function(){ L.forEach(function(x,j){ OPEN[j]=1; }); draw(); };
+    var sc=document.getElementById('sclr'); if(sc) sc.onclick=function(){ if(confirm('सभी saved प्रश्न हटाएँ?')){ set('saved',[]); OPEN={}; draw(); } };
+  }
+  function redraw(b){ var c=b.closest('.svq'), j=Number(c.getAttribute('data-sj')), tmp=document.createElement('div'); tmp.innerHTML=savedCard(L[j],j,!!OPEN[j]); c.replaceWith(tmp.firstChild); bindRow(j); }
+  function bindRow(j){ var c=app.querySelector('[data-sj="'+j+'"]'); if(!c) return;
+    var a=c.querySelector('[data-sopen]'); if(a) a.onclick=function(){ OPEN[j]=1; redraw(a); };
+    var z=c.querySelector('[data-sclose]'); if(z) z.onclick=function(){ delete OPEN[j]; redraw(z); };
+    var u=c.querySelector('[data-unsave]'); if(u) u.onclick=function(){ var A=savedList(); A.splice(j,1); set('saved',A); OPEN={}; var y=window.scrollY; draw(); window.scrollTo(0,y); }; }
+  draw();
 }
 
 /* ================= Quiz ================= */
@@ -1125,14 +1167,14 @@ function renderQ(){
   var n=S.order.length, qi=S.order[S.cur], q=S.test.questions[qi], p=profile()||{};
   S.vis[qi]=1;
   var QL=qLang();
-  var IM=instOf(S.test), AN=S.answers[qi]!==undefined&&S.answers[qi]!==null, LK=IM&&AN;
+  var IM=false, AN=S.answers[qi]!==undefined&&S.answers[qi]!==null, LK=IM&&AN;
   var selv=(S.pendQ===qi&&S.pend!==undefined)?S.pend:(AN?Number(S.answers[qi]):undefined);
   var SC=(S.test.secs&&S.test.fixed)?S.test.secs:null, cs=0, from=0, to=n;
   if(SC){ SC.forEach(function(x,k){ if(S.cur>=x.f) cs=k; }); from=SC[cs].f; to=cs<SC.length-1?SC[cs+1].f:n; }
   var h='<div class="nta"><div class="nh"><div class="nh1"><img src="icons/logo.png" alt=""><div class="bt">AGRIKRANTI 1928<small>Excellence in Assessment</small></div><div class="qp">'+esc(shortTitle(S.test))+'</div></div>'
     +'<div class="nh2"><span class="cand">['+esc(p.name||'Candidate')+']</span><span class="rt">Remaining Time: <b id="tm">'+hms(remaining())+'</b></span></div>';
   if(SC) h+='<div class="tabs">'+SC.map(function(x,k){ return '<button class="'+(k===cs?'on':'')+'" data-sec="'+x.f+'">'+esc(x.n)+'</button>'; }).join('')+'</div>';
-  h+='</div><div class="wrap"><div class="main"><div class="qbox"><div class="qno"><span class="qn">Question No. '+(S.cur+1)+'</span><label class="vin">View in <select id="qlang"><option value="both"'+(QL==='both'?' selected':'')+'>हिंदी + English</option><option value="hi"'+(QL==='hi'?' selected':'')+'>हिंदी</option><option value="en"'+(QL==='en'?' selected':'')+'>English</option></select></label><span>+'+TM(S.test)+(TN(S.test)?' / -'+TN(S.test):'')+'</span></div><div class="qtext">'+fmt(pickQ(q.q,QL))+'</div><div class="opts">';
+  h+='</div><div class="wrap"><div class="main"><div class="qbox"><div class="qno"><span class="qn">Question No. '+(S.cur+1)+'</span><button class="bmk'+(isSaved(S.test.id,qi)?' on':'')+'" id="bmk" aria-label="प्रश्न save करें">'+(isSaved(S.test.id,qi)?'🔖 Saved':'🔖 Save')+'</button><label class="vin">View in <select id="qlang"><option value="both"'+(QL==='both'?' selected':'')+'>हिंदी + English</option><option value="hi"'+(QL==='hi'?' selected':'')+'>हिंदी</option><option value="en"'+(QL==='en'?' selected':'')+'>English</option></select></label><span>+'+TM(S.test)+(TN(S.test)?' / -'+TN(S.test):'')+'</span></div><div class="qtext">'+fmt(pickQ(q.q,QL))+'</div><div class="opts">';
   S.optOrder[qi].forEach(function(oi,k){ var cl=LK?(oi===q.a?' ok':(Number(S.answers[qi])===oi?' bad':'')):(selv===oi?' sel':''); h+='<button class="opt'+cl+'" data-o="'+oi+'"><i></i><span><b>'+'ABCDE'[k]+'.</b> '+fmt(pickO(q.o[oi],QL))+'</span></button>'; });
   h+='</div>';
   if(!IM&&S.pendQ===qi&&S.pend!==undefined&&Number(S.answers[qi])!==S.pend) h+='<div class="hint">उत्तर सेव करने के लिए "Save & Next" या "Save & Mark For Review" दबाएँ।</div>';
@@ -1161,6 +1203,7 @@ function renderQ(){
   document.getElementById('nx').onclick=function(){ if(S.cur<n-1) ntaGo(S.cur+1); };
   document.getElementById('sub').onclick=confirmSubmit;
   var ql=document.getElementById('qlang'); if(ql) ql.onchange=function(){ set('qlang',ql.value); renderQ(); };
+  var bm=document.getElementById('bmk'); if(bm) bm.onclick=function(){ var on=toggleSaved(S.test,qi); bm.classList.toggle('on',on); bm.textContent=on?'🔖 Saved':'🔖 Save'; toast(on?'प्रश्न save हो गया - Home पर Saved Questions में देखें':'Saved से हटा दिया'); };
   save();
 }
 function confirmSubmit(){
@@ -1251,9 +1294,10 @@ function solHTML(t,res,i){
 function openSol(t,res,i,list){
   var o=document.createElement('div'); o.className='overlay solov';
   function draw(){ var pos=list.indexOf(i);
-    o.innerHTML='<div class="card solcard"><div class="row" style="justify-content:space-between"><b>विस्तृत हल</b><button class="iconbtn" id="sx" aria-label="बंद करें">✕</button></div><div class="solbody">'+solHTML(t,res,i)+'</div>'
+    o.innerHTML='<div class="card solcard"><div class="row" style="justify-content:space-between"><b>विस्तृत हल</b><button class="bmk2'+(isSaved(t.id,i)?' on':'')+'" id="sbm">'+(isSaved(t.id,i)?'🔖 Saved':'🔖 Save')+'</button><button class="iconbtn" id="sx" aria-label="बंद करें">✕</button></div><div class="solbody">'+solHTML(t,res,i)+'</div>'
       +'<div class="row" style="margin-top:10px"><button class="btn ghost" id="sp"'+(pos<=0?' disabled':'')+'>← पिछला</button><button class="btn" id="sn"'+(pos>=list.length-1?' disabled':'')+'>अगला →</button></div></div>';
     o.querySelector('#sx').onclick=function(){ o.remove(); };
+    o.querySelector('#sbm').onclick=function(){ var on=toggleSaved(t,i); this.classList.toggle('on',on); this.textContent=on?'🔖 Saved':'🔖 Save'; toast(on?'प्रश्न save हो गया':'Saved से हटा दिया'); };
     o.querySelector('#sp').onclick=function(){ if(pos>0){ i=list[pos-1]; draw(); } };
     o.querySelector('#sn').onclick=function(){ if(pos<list.length-1){ i=list[pos+1]; draw(); } };
   }
