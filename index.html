@@ -1114,7 +1114,7 @@ function renderQ(){
   var h='<div class="nta"><div class="nh"><div class="nh1"><img src="icons/logo.png" alt=""><div class="bt">AGRIKRANTI 1928<small>Excellence in Assessment</small></div><div class="qp">'+esc(shortTitle(S.test))+'</div></div>'
     +'<div class="nh2"><span class="cand">['+esc(p.name||'Candidate')+']</span><span class="rt">Remaining Time: <b id="tm">'+hms(remaining())+'</b></span></div>';
   if(SC) h+='<div class="tabs">'+SC.map(function(x,k){ return '<button class="'+(k===cs?'on':'')+'" data-sec="'+x.f+'">'+esc(x.n)+'</button>'; }).join('')+'</div>';
-  h+='</div><div class="wrap"><div class="main"><div class="qbox"><div class="qno">Question No. '+(S.cur+1)+'<span>+'+TM(S.test)+' / -'+TN(S.test)+'</span></div><div class="qtext">'+fmt(q.q)+'</div><div class="opts">';
+  h+='</div><div class="wrap"><div class="main"><div class="qbox"><div class="qno">Question No. '+(S.cur+1)+'<span>+'+TM(S.test)+(TN(S.test)?' / -'+TN(S.test):'')+'</span></div><div class="qtext">'+fmt(q.q)+'</div><div class="opts">';
   S.optOrder[qi].forEach(function(oi,k){ var cl=LK?(oi===q.a?' ok':(Number(S.answers[qi])===oi?' bad':'')):(selv===oi?' sel':''); h+='<button class="opt'+cl+'" data-o="'+oi+'"><i></i><span><b>'+'ABCDE'[k]+'.</b> '+fmt(q.o[oi])+'</span></button>'; });
   h+='</div>';
   if(!IM&&S.pendQ===qi&&S.pend!==undefined&&Number(S.answers[qi])!==S.pend) h+='<div class="hint">उत्तर सेव करने के लिए "Save & Next" या "Save & Mark For Review" दबाएँ।</div>';
