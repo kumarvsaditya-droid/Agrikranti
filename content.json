@@ -281,7 +281,7 @@
  ],
  "banners": [
   {
-   "img": "img/banner-cci-jce.jpg",
+   "img": "img/banner-cci-jce-v2.jpg",
    "go": "tests:cci-jce",
    "new": true
   },
