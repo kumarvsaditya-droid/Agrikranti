@@ -1321,9 +1321,11 @@ function pdfLibs(){ if(window.jspdf&&window.html2canvas) return Promise.resolve(
   function ld(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=function(){ no(new Error('lib')); }; document.head.appendChild(s); }); }
   PDFLIB_P=Promise.all([ld('lib/jspdf.umd.min.js'),ld('lib/html2canvas.min.js')]).catch(function(e){ PDFLIB_P=null; throw e; }); return PDFLIB_P; }
 function pdfName(t,res){ return ('Agrikranti_'+t.id+'_Solution_'+(res.name||'')).replace(/[^A-Za-z0-9]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,80)+'.pdf'; }
-function pdfCard(t,res){ return '<div class="card" style="background:radial-gradient(120% 140% at 0% 0%,#123a1c 0%,var(--card) 65%);border:1px solid rgba(63,207,94,.35)"><b style="font-size:17px">📄 पूरा टेस्ट PDF में (Test PDF with Solutions)</b>'
-  +'<div class="muted small" style="margin:2px 0 10px">सभी प्रश्न, आपका उत्तर, सही उत्तर और पूरी व्याख्या एक PDF में। Share करें, Save करें या Print निकलवाएँ।</div>'
-  +'<div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-pdf="share">📤 Share</button><button class="btn gold" data-pdf="save">⬇️ Download</button><button class="btn ghost" data-pdf="print">🖨️ Print</button></div>'
+function paidT(t){ return !!(t&&(t.enc||t.pack)); }
+function pdfCard(t,res){ var pd=paidT(t); return '<div class="card" style="background:radial-gradient(120% 140% at 0% 0%,#123a1c 0%,var(--card) 65%);border:1px solid rgba(63,207,94,.35)"><b style="font-size:17px">📄 पूरा टेस्ट PDF में (Test PDF with Solutions)</b>'
+  +'<div class="muted small" style="margin:2px 0 10px">सभी प्रश्न, आपका उत्तर, सही उत्तर और पूरी व्याख्या एक PDF में। '+(pd?'अपने फ़ोन में Save करें या Print निकलवाएँ।':'Share करें, Save करें या Print निकलवाएँ।')+'</div>'
+  +'<div class="grid2" style="grid-template-columns:'+(pd?'1fr 1fr':'1fr 1fr 1fr')+'">'+(pd?'':'<button class="btn" data-pdf="share">📤 Share</button>')+'<button class="btn gold" data-pdf="save">⬇️ Download</button><button class="btn ghost" data-pdf="print">🖨️ Print</button></div>'
+  +(pd?'<div class="small muted" style="margin-top:6px">🔒 यह Paid Test है, इसलिए इसका PDF सिर्फ़ आपके अपने उपयोग के लिए है (Share बंद)।</div>':'')
   +'<div id="pdfmsg" class="small muted" style="margin-top:8px;display:none"></div></div>'; }
 var PDF_CSS='.akp{width:794px;background:#fff;color:#14201a;font-family:Mukta,"Noto Sans Devanagari",sans-serif;font-size:15px;line-height:1.45}'
  +'.akp .pg{width:794px;height:1123px;box-sizing:border-box;padding:34px 40px 50px;position:relative;overflow:hidden;background:#fff}'
@@ -1380,6 +1382,7 @@ function pdfGet(t,res,msg){ var key=res.id+'_'+t.id; if(PDF_CACHE[key]) return P
   return pdfBuild(t,res,function(a,b){ msg('PDF बन रहा है... पेज '+a+' / '+b); }).then(function(bl){ PDF_CACHE[key]=bl; hit('pdf-test'); return bl; }); }
 function b64Of(blob){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(',')[1]||''); }; r.onerror=no; r.readAsDataURL(blob); }); }
 function pdfDo(kind,t,res,btn){
+  if(kind==='share'&&paidT(t)) return;
   var box=document.getElementById('pdfmsg'), all=app.querySelectorAll('[data-pdf]');
   function msg(m){ if(box){ box.style.display=m?'block':'none'; box.textContent=m||''; } }
   all.forEach(function(b){ b.disabled=true; }); msg('PDF बन रहा है, थोड़ा रुकें...');
