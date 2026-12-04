@@ -1239,10 +1239,11 @@ function review(res, fresh){
     +'<div class="stats4"><div class="stat"><b style="color:var(--ok)">'+res.correct+'</b><span>सही</span></div><div class="stat"><b style="color:var(--bad)">'+res.wrong+'</b><span>गलत</span></div><div class="stat"><b style="color:var(--warn)">'+res.skipped+'</b><span>छोड़े</span></div><div class="stat"><b>'+acc+'%</b><span>Accuracy</span></div></div>'
     +'<div class="grid2"><a class="btn" style="text-align:center;text-decoration:none;display:grid;place-items:center" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🌾 Agrikranti '+shortTitle(t)+'\nनाम: '+res.name+'\nअंक: '+res.score+'/'+res.max+' ('+pct+'%)\nसही '+res.correct+' | गलत '+res.wrong+' | छोड़े '+res.skipped+'\nसमय: '+mmss(res.timeTaken)+'\n\nAgrikranti पर टेस्ट दें: '+APP_URL)+'">WhatsApp पर भेजें</a>'
     +(CONFIG.backendUrl?'<button class="btn gold" data-lb="'+t.id+'">Leaderboard</button>':'<button class="btn gold" data-start="'+t.id+'">फिर से दें</button>')+'</div></div>';
+  h+=pdfCard(t,res);
   h+=shareCard();
   h+=analysisHTML(t,res);
   h+='<button class="btn ghost block" data-go2="tests">सभी टेस्ट</button></main>';
-  app.innerHTML=h; bindCommon(); bindAnalysis(t,res);
+  app.innerHTML=h; bindCommon(); bindAnalysis(t,res); bindPdf(t,res);
 }
 /* ===== Result analysis: pie chart, section-wise weak area, coloured question boxes, tap = full solution ===== */
 var SEC_NAMES={COT:'कपास विशेष (Cotton, CCI, MSP)',REAS:'तर्कशक्ति (Reasoning)',BOT:'वनस्पति विज्ञान (Botany)',ZOO:'प्राणी विज्ञान (Zoology)',CA:'समसामयिकी (Current Affairs)',GSC:'सामान्य विज्ञान (General Science)',SOIL:'मृदा विज्ञान',AGRO:'सस्य विज्ञान (Agronomy)',HORT:'उद्यान विज्ञान',PATH:'पादप रोग विज्ञान',ENTO:'कीट विज्ञान',GPB:'आनुवंशिकी व पादप प्रजनन',PHY:'पादप कार्यिकी व जैव रसायन',EXT:'कृषि प्रसार',ECO:'कृषि अर्थशास्त्र व विपणन',AH:'पशुपालन व डेयरी',MET:'कृषि मौसम विज्ञान',CANE:'गन्ना विशेष',FOOD:'खाद्य विज्ञान व पोषण',ENGG:'कृषि अभियंत्रण',GK:'योजनाएँ, संस्थान व सामान्य कृषि',COMP:'कम्प्यूटर ज्ञान',UPGK:'उत्तर प्रदेश सामान्य ज्ञान',GS:'सामान्य ज्ञान (GK)',ENG:'General English',QA:'संख्यात्मक अभियोग्यता (Quant)',GAG:'सामान्य कृषि (General Agriculture)',ECOL:'पारिस्थितिकी, पर्यावरण व जलवायु',AGFOR:'कृषि वानिकी व वन',WEED:'खरपतवार विज्ञान',IRR:'सिंचाई व जल प्रबंधन',GEN:'कोशिका विज्ञान व आनुवंशिकी',SEED:'बीज विज्ञान, IPR व WTO',PNUT:'पादप पोषण व जल संबंध',PP:'पादप संरक्षण (कीट-रोग, IPM)',FSEC:'खाद्य उत्पादन, सुरक्षा व PDS',BIOT:'जैव प्रौद्योगिकी',FMIC:'खाद्य सूक्ष्मजीव, रसायन व सुरक्षा',EV1:'Unit I: पर्यावरण विज्ञान के मूल सिद्धांत',EV2:'Unit II: पर्यावरण रसायन',EV3:'Unit III: पर्यावरण जीवविज्ञान',EV4:'Unit IV: पर्यावरण भू-विज्ञान',EV5:'Unit V: ऊर्जा और पर्यावरण',EV6:'Unit VI: प्रदूषण व नियंत्रण',EV7:'Unit VII: ठोस व खतरनाक अपशिष्ट',EV8:'Unit VIII: EIA, प्रबंधन व कानून',EV9:'Unit IX: सांख्यिकी व मॉडलिंग',EV10:'Unit X: समकालीन पर्यावरणीय मुद्दे',NP1:'Paper I: शिक्षण अभिवृत्ति',NP2:'Paper I: शोध अभिवृत्ति',NP3:'Paper I: बोधगम्यता (Comprehension)',NP4:'Paper I: संप्रेषण',NP5:'Paper I: गणितीय तर्क व अभिवृत्ति',NP6:'Paper I: तार्किक तर्क',NP7:'Paper I: आँकड़ा व्याख्या (DI)',NP8:'Paper I: ICT',NP9:'Paper I: लोग, विकास व पर्यावरण',NP10:'Paper I: उच्च शिक्षा प्रणाली'};
@@ -1312,6 +1313,94 @@ function bindAnalysis(t,res){
   grid.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ openSol(t,res,+b.getAttribute('data-qi'),list()); }; });
   var ab=document.getElementById('allsol'); if(ab) ab.onclick=function(){ var L=list(), w=document.getElementById('sollist'); w.innerHTML=L.map(function(i){ return '<div class="card rv '+stOf(t.questions[i],res,i)+'">'+solHTML(t,res,i)+'</div>'; }).join('') || '<p class="muted">इस filter में कोई प्रश्न नहीं है।</p>'; ab.style.display='none'; };
 }
+
+/* ===== Test PDF: submit ke baad poora test (prashn + sahi uttar + vyakhya) PDF me - Share / Download / Print ===== */
+var PDFLIB_P=null;
+function pdfLibs(){ if(window.jspdf&&window.html2canvas) return Promise.resolve();
+  if(PDFLIB_P) return PDFLIB_P;
+  function ld(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=function(){ no(new Error('lib')); }; document.head.appendChild(s); }); }
+  PDFLIB_P=Promise.all([ld('lib/jspdf.umd.min.js'),ld('lib/html2canvas.min.js')]).catch(function(e){ PDFLIB_P=null; throw e; }); return PDFLIB_P; }
+function pdfName(t,res){ return ('Agrikranti_'+t.id+'_Solution_'+(res.name||'')).replace(/[^A-Za-z0-9]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,80)+'.pdf'; }
+function pdfCard(t,res){ return '<div class="card" style="background:radial-gradient(120% 140% at 0% 0%,#123a1c 0%,var(--card) 65%);border:1px solid rgba(63,207,94,.35)"><b style="font-size:17px">📄 पूरा टेस्ट PDF में (Test PDF with Solutions)</b>'
+  +'<div class="muted small" style="margin:2px 0 10px">सभी प्रश्न, आपका उत्तर, सही उत्तर और पूरी व्याख्या एक PDF में। Share करें, Save करें या Print निकलवाएँ।</div>'
+  +'<div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-pdf="share">📤 Share</button><button class="btn gold" data-pdf="save">⬇️ Download</button><button class="btn ghost" data-pdf="print">🖨️ Print</button></div>'
+  +'<div id="pdfmsg" class="small muted" style="margin-top:8px;display:none"></div></div>'; }
+var PDF_CSS='.akp{width:794px;background:#fff;color:#14201a;font-family:Mukta,"Noto Sans Devanagari",sans-serif;font-size:15px;line-height:1.45}'
+ +'.akp .pg{width:794px;height:1123px;box-sizing:border-box;padding:34px 40px 50px;position:relative;overflow:hidden;background:#fff}'
+ +'.akp .ft{position:absolute;left:40px;right:40px;bottom:16px;border-top:1px solid #cfd8d2;padding-top:5px;font-size:11.5px;color:#5b6b60;display:flex;justify-content:space-between}'
+ +'.akp .hd{background:#0e1410;color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:12px;border-bottom:4px solid #f2b705}'
+ +'.akp .hd .br{font-family:Teko,Mukta,sans-serif;font-size:34px;font-weight:600;line-height:1;color:#3fcf5e;letter-spacing:.5px}.akp .hd .br span{color:#f2b705}'
+ +'.akp .hd .tt{font-size:18px;font-weight:800;margin-top:4px}.akp .hd .mt{font-size:13px;color:#c9d6cd;margin-top:2px}'
+ +'.akp .sm{display:flex;gap:8px;margin:0 0 12px}.akp .sm div{flex:1;border:1px solid #d5ded8;border-radius:10px;padding:6px 8px;text-align:center;font-size:12.5px;color:#4b5a50}.akp .sm b{display:block;font-size:20px;color:#14201a}'
+ +'.akp .q{border:1px solid #d5ded8;border-left:5px solid #9aa79f;border-radius:10px;padding:8px 12px;margin-bottom:8px;break-inside:avoid}'
+ +'.akp .q.ok{border-left-color:#1f9d3a}.akp .q.bad{border-left-color:#d93636}.akp .q.skip{border-left-color:#9aa79f}'
+ +'.akp .qh{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px}.akp .qh .s{padding:1px 8px;border-radius:20px;color:#fff}'
+ +'.akp .qh .s.ok{background:#1f9d3a}.akp .qh .s.bad{background:#d93636}.akp .qh .s.skip{background:#7d8a81}'
+ +'.akp .qt{font-weight:700;font-size:15.5px;margin-bottom:6px}.akp .op{display:flex;gap:8px;padding:1px 8px;border-radius:7px;margin:1px 0;font-size:14.5px}'
+ +'.akp .op b{min-width:18px}.akp .op.ok{background:#e3f6e7;color:#0f6b25;font-weight:700}.akp .op.bad{background:#fde6e6;color:#a82222;text-decoration:line-through}'
+ +'.akp .op em{margin-left:auto;font-style:normal;font-size:12px;white-space:nowrap}'
+ +'.akp .ex{margin-top:5px;background:#f4f8f5;border:1px solid #e0e8e2;border-radius:8px;padding:7px 10px;font-size:14px}.akp .ex b.h{display:block;color:#0e6b2a;margin-bottom:2px}'
+ +'.akp .fx{margin-top:5px;background:#fff8e1;border:1px solid #f1df9a;border-radius:8px;padding:7px 10px;font-size:13.5px}.akp .fx b.h{display:block;color:#8a6500}.akp .fx ul{margin:2px 0 0 18px;padding:0}'
+ +'.akp .sr{margin-top:5px;font-size:12px;color:#5b6b60}'
+ +'.akp .mtab{width:100%;border-collapse:collapse;margin:6px 0;font-size:13.5px;table-layout:fixed}.akp .mtab th,.akp .mtab td{border:1px solid #b9c6bd;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.akp .mtab th{background:#e6efe8;color:#14201a}';
+function pdfQ(t,res,i,n){ var q=t.questions[i], st=stOf(q,res,i), a=res.answers[i], ch=st==='skip'?null:Number(a), tag={ok:'✔ सही',bad:'✘ गलत',skip:'— छोड़ा'}[st];
+  var h='<div class="q '+st+'"><div class="qh"><span>प्रश्न '+n+' · '+esc(SEC_NAMES[secOf(q)]||'')+'</span><span class="s '+st+'">'+tag+'</span></div><div class="qt">'+fmt(q.q)+'</div>';
+  q.o.forEach(function(o,k){ var cl=k===q.a?'ok':(k===ch?'bad':''); h+='<div class="op '+cl+'"><b>'+'ABCDE'[k]+'.</b><span>'+fmt(o)+'</span>'+(k===q.a?'<em>✔ सही उत्तर</em>':(k===ch?'<em>आपका उत्तर</em>':''))+'</div>'; });
+  if(q.e) h+='<div class="ex"><b class="h">📘 व्याख्या (Explanation)</b>'+fmt(q.e)+'</div>';
+  if(instOf(t)){ var L=factsOf(q); if(L.length) h+='<div class="fx"><b class="h">🎯 परीक्षा-उपयोगी तथ्य (Exam Facts)</b><ul>'+L.map(function(f){ return '<li>'+fmt(f)+'</li>'; }).join('')+'</ul></div>'; }
+  else if(q.x) h+='<div class="fx"><b class="h">🎯 संभावित परीक्षा प्रश्न (Expected Question)</b>'+fmt(q.x)+'</div>';
+  if(q.src) h+='<div class="sr">📚 Source: '+esc(q.src)+'</div>';
+  return h+'</div>'; }
+function pdfBuild(t,res,onp){
+  return pdfLibs().then(function(){ return (document.fonts&&document.fonts.ready)||null; }).then(function(){
+    var host=document.createElement('div'); host.style.cssText='position:fixed;left:-10000px;top:0;z-index:-1;pointer-events:none';
+    host.innerHTML='<style>'+PDF_CSS+'</style><div class="akp"></div>'; document.body.appendChild(host);
+    var root=host.querySelector('.akp'), pct=Math.round(res.score/res.max*100), pages=[], cur=null, PH=1123-50;
+    function newPage(){ cur=document.createElement('div'); cur.className='pg'; root.appendChild(cur); pages.push(cur); }
+    function fits(){ var l=cur.lastElementChild; return !l||(l.offsetTop+l.offsetHeight)<=PH; }
+    newPage();
+    cur.insertAdjacentHTML('beforeend','<div class="hd"><div class="br">AGRIKRANTI <span>1928</span></div><div class="tt">'+esc(t.title)+'</div><div class="mt">नाम: '+esc(res.name||'')+' · दिनांक: '+esc(res.when||'')+' · समय: '+mmss(res.timeTaken)+'</div></div>'
+      +'<div class="sm"><div><b>'+res.score+' / '+res.max+'</b>अंक ('+pct+'%)</div><div><b style="color:#1f9d3a">'+res.correct+'</b>सही</div><div><b style="color:#d93636">'+res.wrong+'</b>गलत</div><div><b style="color:#7d8a81">'+res.skipped+'</b>छोड़े</div></div>');
+    t.questions.forEach(function(q,i){ var tmp=document.createElement('div'); tmp.innerHTML=pdfQ(t,res,i,i+1); var b=tmp.firstChild; cur.appendChild(b);
+      if(!fits() && cur.children.length>1){ cur.removeChild(b); newPage(); cur.appendChild(b); }
+      if(!fits()) cur.style.height='auto'; });
+    var N=pages.length; pages.forEach(function(p,k){ p.insertAdjacentHTML('beforeend','<div class="ft"><span>🌾 Agrikranti 1928 · '+esc(APP_URL)+'</span><span>पेज '+(k+1)+' / '+N+'</span></div>'); if(p.style.height==='auto') p.style.minHeight='1123px'; });
+    var pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true}), W=pdf.internal.pageSize.getWidth(), H=pdf.internal.pageSize.getHeight(), first=true, k=0;
+    function step(){ if(k>=pages.length){ host.remove(); return pdf.output('blob'); }
+      var p=pages[k]; onp&&onp(k+1,pages.length);
+      return window.html2canvas(p,{scale:1.45,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:794}).then(function(cv){
+        var ph=Math.round(cv.width*1123/794), y=0;
+        while(y<cv.height){ var h=Math.min(ph,cv.height-y), c2=document.createElement('canvas'); c2.width=cv.width; c2.height=ph; var x=c2.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c2.width,ph); x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+          if(!first) pdf.addPage(); first=false; pdf.addImage(c2.toDataURL('image/jpeg',0.72),'JPEG',0,0,W,H,undefined,'FAST'); y+=ph; }
+        k++; return new Promise(function(r){ setTimeout(r,0); }).then(step); }); }
+    return step().catch(function(e){ host.remove(); throw e; });
+  }); }
+var PDF_CACHE={};
+function pdfGet(t,res,msg){ var key=res.id+'_'+t.id; if(PDF_CACHE[key]) return Promise.resolve(PDF_CACHE[key]);
+  return pdfBuild(t,res,function(a,b){ msg('PDF बन रहा है... पेज '+a+' / '+b); }).then(function(bl){ PDF_CACHE[key]=bl; hit('pdf-test'); return bl; }); }
+function b64Of(blob){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(',')[1]||''); }; r.onerror=no; r.readAsDataURL(blob); }); }
+function pdfDo(kind,t,res,btn){
+  var box=document.getElementById('pdfmsg'), all=app.querySelectorAll('[data-pdf]');
+  function msg(m){ if(box){ box.style.display=m?'block':'none'; box.textContent=m||''; } }
+  all.forEach(function(b){ b.disabled=true; }); msg('PDF बन रहा है, थोड़ा रुकें...');
+  var name=pdfName(t,res), pct=Math.round(res.score/res.max*100), txt='🌾 Agrikranti '+shortTitle(t)+' - पूरा हल (PDF)\nअंक: '+res.score+'/'+res.max+' ('+pct+'%)\n\nAgrikranti पर टेस्ट दें: '+APP_URL;
+  function done(m){ all.forEach(function(b){ b.disabled=false; }); msg(m||''); }
+  function download(bl){ var a=document.createElement('a'), u=URL.createObjectURL(bl); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },60000); }
+  pdfGet(t,res,msg).then(function(bl){
+    var file=null; try{ file=new File([bl],name,{type:'application/pdf'}); }catch(e){}
+    if(window.AKNative&&AKNative.shareFile){ /* Android app: share sheet se WhatsApp, Drive, Files (save) ya Print */
+      return b64Of(bl).then(function(b){ AKNative.shareFile(b,'application/pdf',name,txt); done(kind==='share'?'':'Share सूची से "Files / Drive" चुनकर Save करें, या Print app चुनें।'); }); }
+    if(kind==='share'){
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})) return navigator.share({files:[file],title:name,text:txt}).then(function(){ done(); },function(e){ if(e&&e.name==='AbortError') return done(); download(bl); done('PDF download हो गया। अब File manager से share करें।'); });
+      download(bl); return done('PDF download हो गया। अब File manager / WhatsApp से share करें।'); }
+    if(kind==='print'){
+      var u=URL.createObjectURL(bl), fr=document.createElement('iframe'); fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; fr.src=u; document.body.appendChild(fr);
+      var opened=false; fr.onload=function(){ try{ fr.contentWindow.focus(); fr.contentWindow.print(); opened=true; }catch(e){} if(!opened){ var w=window.open(u,'_blank'); if(!w) download(bl); } setTimeout(function(){ fr.remove(); },120000); };
+      return done('Print खुल रहा है... न खुले तो Download करके PDF से Print करें।'); }
+    download(bl); done('✅ PDF download हो गया: '+name);
+  }).catch(function(){ done('PDF नहीं बन पाया। Internet चालू करके दोबारा कोशिश करें।'); });
+}
+function bindPdf(t,res){ app.querySelectorAll('[data-pdf]').forEach(function(b){ b.onclick=function(){ pdfDo(b.getAttribute('data-pdf'),t,res,b); }; }); }
 
 /* ================= eBooks ================= */
 function unlocked(){ return get('unlocked',{}); }
