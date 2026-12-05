@@ -281,13 +281,13 @@
  ],
  "banners": [
   {
-   "img": "img/banner-cci-jce-v2.jpg",
-   "go": "tests:cci-jce",
+   "img": "img/banner-fci-ag3.jpg",
+   "go": "tests:fci-ag3",
    "new": true
   },
   {
-   "img": "img/banner-fci-ag3.jpg",
-   "go": "tests:fci-ag3",
+   "img": "img/banner-cci-jce-v2.jpg",
+   "go": "tests:cci-jce",
    "new": true
   },
   {
