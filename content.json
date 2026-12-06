@@ -327,12 +327,12 @@
    "go": "tests:iffco-mains"
   },
   {
-   "img": "img/banner-iffco2.jpg",
-   "go": "tests:iffco-agt"
-  },
-  {
    "img": "img/banners/b1796529215491.jpg",
    "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
+  },
+  {
+   "img": "img/banner-iffco2.jpg",
+   "go": "tests:iffco-agt"
   },
   {
    "img": "img/banner-ganna.jpg",
