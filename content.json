@@ -315,12 +315,12 @@
    "go": "updates"
   },
   {
-   "img": "img/banner-ganna-book.jpg",
-   "go": "book:bookmwq5t74e"
-  },
-  {
    "img": "img/banners/b1796529215491.jpg",
    "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
+  },
+  {
+   "img": "img/banner-ganna-book.jpg",
+   "go": "book:bookmwq5t74e"
   },
   {
    "img": "img/banner-ugc-evs.jpg",
