@@ -347,12 +347,12 @@
    "go": "tests:bihar-fso"
   },
   {
-   "img": "img/banner-diwali.jpg",
-   "link": "https://youtube.com/@agrikranti1928?si=Qw-0KZ0QuNSLlvgG"
-  },
-  {
    "img": "img/banners/b1796529215491.jpg",
    "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
+  },
+  {
+   "img": "img/banner-diwali.jpg",
+   "link": "https://youtube.com/@agrikranti1928?si=Qw-0KZ0QuNSLlvgG"
   },
   {
    "img": "img/banner-chhath.jpg",
