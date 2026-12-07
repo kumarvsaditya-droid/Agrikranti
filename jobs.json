@@ -1,5 +1,5 @@
 {
- "updated": 1796602586,
+ "updated": 1796632486,
  "count": 151,
  "items": [
   {
@@ -608,7 +608,7 @@
    "title": "Bihar Krishi Bharti 2026: कृषि विभाग में 147 पदों पर भर्ती, योग्यता और Exam Pattern देखें",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1qcm02eU40eHY1dTVBUGs1THc0MmpTUDFyYlBNTG1CR01RVnB5UWk3Ti15NVBzRUtPYzdZNmtfQVJRUnpGLTktR3BzQ0JFeWdxWXRoMnl0UEZBa3BuNmp3dzhPYVlLVWctUF9CNG92dw?oc=5",
    "source": "PW",
-   "ts": 1795872852,
+   "ts": 1795852800,
    "tag": "Notification",
    "region": "Bihar",
    "uni": "",
@@ -954,18 +954,6 @@
    "dv": 2
   },
   {
-   "id": "3344ec415f",
-   "title": "BPSC Agriculture Department Recruitment 2026 Notification Out For 147 Posts, Apply Online",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNklubHM0dzhHTUJ1LWFWQnRjZXZzeUNXdjFWRTZwMjNGcWpEbGVsNF9MSlE0bzRoc3hwYnNyaVBvU0F3QzdYOHNoTUJIbWpKQVVQdmVMMkdqWEtjTWtBWmFOa1d0TlBZaEtfVmkwd2tZakQ1YjZyWkREZnNqdEphbGUyNWMtWXVXSlZhRkwweVo?oc=5",
-   "source": "Adda247",
-   "ts": 1795680000,
-   "tag": "Notification",
-   "region": "Bihar",
-   "uni": "",
-   "added": 1795714143,
-   "dtry": 3
-  },
-  {
    "id": "2f2e90f8cb",
    "title": "UPSSSC Cane Supervisor Admit Card 2026 Out, Download Hall Ticket at upsssc.gov.in",
    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5TeDRNc3NMQU5lcXdNZTJzYlF6a05ONTVheGFjZG40ekpwcldBZU02RFZUakxZSWpSbnNRc2R3OGJXbkoxaU1UZ3JBRU9RR2lCZDJmMENnRVprY3dnbHdzOTlRT1hPTTd3V2JLN2JLZGhWNWpwRXZFa01B?oc=5",
@@ -975,6 +963,18 @@
    "region": "UP",
    "uni": "",
    "added": 1795685589,
+   "dtry": 3
+  },
+  {
+   "id": "3344ec415f",
+   "title": "BPSC Agriculture Department Recruitment 2026 Notification Out For 147 Posts, Apply Online",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNklubHM0dzhHTUJ1LWFWQnRjZXZzeUNXdjFWRTZwMjNGcWpEbGVsNF9MSlE0bzRoc3hwYnNyaVBvU0F3QzdYOHNoTUJIbWpKQVVQdmVMMkdqWEtjTWtBWmFOa1d0TlBZaEtfVmkwd2tZakQ1YjZyWkREZnNqdEphbGUyNWMtWXVXSlZhRkwweVo?oc=5",
+   "source": "Adda247",
+   "ts": 1795680000,
+   "tag": "Notification",
+   "region": "Bihar",
+   "uni": "",
+   "added": 1795714143,
    "dtry": 3
   },
   {
@@ -1311,42 +1311,6 @@
    "dv": 2
   },
   {
-   "id": "0125aa4b66",
-   "title": "UPSSSC केन सुपरवाइजर मुख्य परीक्षा का एडमिट कार्ड जारी, एक क्लिक से करें तुरंत डाउनलोड; एग्जाम 29 नवंबर को - up cane supervisor admit card 2026 released download it only one click ",
-   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOc1UyTEk0YlF4aHdCRllWUVNMc1QwbHh4UXB0Wm94WmdFWW85ZkFzUjlpZkExN21DQnRwcl9DNVc2Y1pfbk5hT3BPLTc0Y1VQODMxSDBoZzZWYVAwNHpwWE5mQTZuNjg0T0hYM3djQUtUWm1FY1ZxdFlTSXVtTXRJbmJwZ3FaYTVVV1RuQ2lmQzd4OTNwZW15VUZNNDZTQVp2TFh5NWIxTWx5RmI1TF80ZDQ2OFdFMnA0MjFLeFhyNlVBeGttQkEwUExOVXU5VG9pSGFubW5JVGQzV1N6VmV6TDczbVU0LUtSdmZv?oc=5",
-   "source": "Jagran",
-   "ts": 1795593600,
-   "tag": "Admit Card",
-   "region": "UP",
-   "uni": "",
-   "added": 1795621107,
-   "d": {
-    "post_name": "केन सुपरवाइजर मुख्य परीक्षा",
-    "admit_card": "जारी",
-    "exam_date": "29-11-2026",
-    "exam_pattern": "100 सवाल, 100 अंक, अवधि 2 घंटे, नेगेटिव मार्キング 1/4 अंक",
-    "syllabus": "फसल विज्ञान | जैव तकनीकी पादप प्रजनन व क्रोप फिजियोलॉजी | मृदा एवं जल प्रबंध | कृषि प्रसार | कृषि अर्थशाख एवं योजनाएं",
-    "how_to_apply": "आधिकारिक वेबसाइट से ऑनलाइन डाउनलोड करें",
-    "official_site": "upsssc.gov.in",
-    "summary": "यूपीएसएसएससी ने केन सुपरवाइजर मुख्य परीक्षा का एडमिट कार्ड जारी कर दिया है। यह परीक्षा 29 नवंबर को आयोजित की जाएगी। उम्मीदवार आधिकारिक वेबसाइट पर जाकर अपना एडमिट कार्ड डाउनलोड कर सकते हैं।"
-   },
-   "dtry": 1,
-   "durl": "https://www.jagran.com/news/education-up-cane-supervisor-admit-card-2026-released-download-it-only-one-click-exam-wiil-be-held-on-29-november-40448041.html",
-   "dv": 2
-  },
-  {
-   "id": "3e330ea7c3",
-   "title": "UPSSSC Cane Supervisor Admit Card 2026 Out at upsssc.gov.in, Download गन्ना पर्यवेक्षक हॉल टिकट PDF",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5WYzdnWFpjLXk2bmpaTFhZTTc1TzljZUtzR2NTQ05WM0tkYWpfeEpPa0dIaldFOE9JTjhCUmZ3dEVFVGZHaEcyR3Z4OU5GNGhRRHlfaWpYQWtFemN4MGhhT1dSRU56STl3X3c3d0ZnUEs5WmRMUElTcy10bWk?oc=5",
-   "source": "Adda247",
-   "ts": 1795593600,
-   "tag": "Admit Card",
-   "region": "UP",
-   "uni": "",
-   "added": 1795621107,
-   "dtry": 3
-  },
-  {
    "id": "bd7bbdfd94",
    "title": "ANDUAT Ayodhya: Notification for Vehicle",
    "link": "https://nduat.org/pdf/Notification%20for%20Vehicle.pdf",
@@ -1669,6 +1633,201 @@
    "durl": "https://www.dduguadmission.in/pdf-files/spot-bsc-ag.jpeg"
   },
   {
+   "id": "710cacad17",
+   "title": "ICAR-NBFGR Research Assistant Recruitment 2026 – Apply Online",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNalRZUDNKRERtSDVhT2N1cXRxaS1xYW9idzNhby1fcUM3NFhMWVpCQ3FBQnlzZnFETW5UM083eFp6YlpqUV8wZm9MYWhvVXNuZnU0Y2dHTzJKMC03VnpRdXl4V2ZVTUo2UXhsV1gxSU1OOWI4ZzlTbDBCeU5nck5HUnFIVzd6aTNNNlBSM0JBVnRSSk9ERFkw?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1796629827,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/icar-nbfgr-research-assistant-recruitment-2026-3088262",
+   "d": {
+    "post_name": "Research Assistant",
+    "total_posts": "1",
+    "qualification": "M.F.Sc या M.Sc (marine biology / zoology / life sciences आदि) और Dhivehi भाषा का ज्ञान",
+    "age_limit": "Min. 35 yrs",
+    "salary": "₹35,000/- p.m. fixed",
+    "start_date": "07-12-2026",
+    "last_date": "21-12-2026",
+    "exam_date": "23-12-2026",
+    "selection": "Online interview",
+    "how_to_apply": "Email to nbfgr.palakkad@icar.gov.in",
+    "official_site": "www.nbfgr.res.in",
+    "summary": "ICAR-NBFGR ने Research Assistant के 1 पद पर भर्ती के लिए विज्ञापन जारी किया है। इसके लिए M.Sc या M.F.Sc योग्यता वाले उम्मीदवार 21 दिसंबर 2026 तक ईमेल के माध्यम से आवेदन कर सकते हैं। चयनित उम्मीदवारों का ऑनलाइन इंटरव्यू 23 दिसंबर 2026 को आयोजित किया जाएगा।"
+   },
+   "dv": 2
+  },
+  {
+   "id": "af8d71d782",
+   "title": "UGC NET 2026 Admit Card Update",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMzZrWjhhOGdEbkM4aVN3ZEpSdmRxLXMzd3hpaGZUbzhqYy1SUDJ5Qld5bnFmU3V3c0RJcW9CV1Q3c3R1dUdtR2NJZ2dzTm1YakNSWlJCMkpqZmxVRG1mcTc4bEkwdmdDTTV5eEt1S1p4bkJSWDcwVWhVTktSTlpTLUZCaTItOEoz?oc=5",
+   "source": "jeevanutsahnews.in",
+   "ts": 1796629320,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1
+  },
+  {
+   "id": "7cbf6b9995",
+   "title": "UGC NET Admit Card 2026: आज होगा जारी?",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWVRHM19JdDJxODFGQmRnS1BLbUFNclBMbEt3LUlDVWYwRmVUb25OczQ5WmZMLWo2R19KRTlfX1FTNXVwWVlJQ09hTWRYSE1HWlE1blBLNzZMdXR4b2YteC1IRjJ5TkdoTnUyR0tjLTNJVVBqQVBEbURLbU42VWRCQ0FQb2JES2M2VWZvdHVLN0wzeWM?oc=5",
+   "source": "jeevanutsahnews.in",
+   "ts": 1796627012,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1
+  },
+  {
+   "id": "15e2b12a56",
+   "title": "UGC NET December 2026 Admit Card Out Today, Direct Link",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBXR0JCTVdsTjFFNkJmUVlUcUdQR0c1MExsQ2tOd3VTTFRwUldmZ094Z1M2MDZHWWZXRGp6MUlGZkdYVm1xcnJDMnpCNjdtWGhpd0hlZHNOdHh4aEVVekhwcnFGa0xRa3pZb3FNTjRCWXhYZnNL?oc=5",
+   "source": "PW",
+   "ts": 1796626332,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1,
+   "durl": "https://www.pw.live/ugc-net/exams/ugc-net-december-2026-admit-card",
+   "d": {
+    "post_name": "UGC NET December 2026",
+    "qualification": "Post Graduation",
+    "admit_card": "07-12-2026",
+    "exam_date": "14-12-2026 to 21-12-2026",
+    "selection": "CBT Exam",
+    "exam_pattern": "150 questions, 300 marks, 3 hours, no negative marking",
+    "syllabus": "General Paper on Teaching and Research Aptitude | Subject selected by the candidate",
+    "how_to_apply": "Online at ugcnet.nta.nic.in",
+    "official_site": "ugcnet.nta.nic.in",
+    "summary": "यह न्यूज़ UGC NET December 2026 परीक्षा के एडमिट कार्ड से संबंधित है। NTA ने परीक्षा के लिए हॉल टिकट 07-12-2026 को जारी करना तय किया है। परीक्षा 14-12-2026 से 21-12-2026 के बीच होगी। उम्मीदवारों को आधिकारिक वेबसाइट से एडमिट कार्ड डाउनलोड करना चाहिए।"
+   },
+   "dv": 2
+  },
+  {
+   "id": "f40326d8eb",
+   "title": "UGC NET Admit Card December 2026 download link shortly at ugcnet.nta.nic.in; key instructions to remember",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVHo5ajVoc2pOSXlOZkR4aXJEQjJZOHZUU0NtRkh4cnd4N2VCSkJfbzFLREVSREFvNlBOU3NxNnpoTUt5OVBZZERKVFNRekpuY2dONzN6dWJfNkVLcVFwVnhXQ1JKYURlVmF6akE3bEQwQkF3MDh6c3Q0ekxjMWxSeUxGOEhkZzBBZ1VMd3JPLVZUMXB0S0dSWUhhSjY5Tk9SVzduUmRhc0ZKOU4tZ25kcUxmQWUwSE42Nl9HUWE0ZFkybG5xX1lsaHc3NU7SAdoBQVVfeXFMT1QxWFJ3U21fSl84cDhrY0J1b3hSanlIdklEREtFcU9pc281RFZteGlqZl9XaEs5R2puc1FsVWM5QWFkTldqYndIaEVqR3U0OERKcURUVmlYZnpqX2QyWGwxWkhBODVYSV9seUhudVlOcVF2dTctM2YycmRQUjdud3BMa1ZXdWhvMzA0UllGajFmZHpONXdSZVRBUGNIdGNKUlZLaTJVd3RaT255UEE0SUJldVRtRjdXTXpTUWxEdkJFQlpIWFZsUFR0MjdTc3JFZWN5UmpPYy1waVE?oc=5",
+   "source": "EdexLive",
+   "ts": 1796625156,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1,
+   "durl": "https://www.edexlive.com/exams/ugc-net-admit-card-december-2026-download-link-shortly-at-ugcnetntanicin-key-instructions-to-remember",
+   "d": {
+    "post_name": "UGC NET December 2026",
+    "admit_card": "07-12-2026",
+    "exam_date": "14-12-2026 onwards",
+    "official_site": "ugcnet.nta.nic.in",
+    "summary": "यह खबर UGC NET December 2026 परीक्षा के एडमिट कार्ड से संबंधित है। इसका एडमिट कार्ड 07-12-2026 को जारी किया जा रहा है और परीक्षा 14-12-2026 से शुरू होगी। उम्मीदवार ugcnet.nta.nic.in पर जाकर अपना एडमिट कार्ड डाउनलोड कर सकते हैं।"
+   },
+   "dv": 2
+  },
+  {
+   "id": "821c78fc93",
+   "title": "आरएलबीसीएयू 2026: झांसी के कृषि विश्वविद्यालय में एसोसिएट प्रोफेसर समेत कई पदों पर भर्ती, जानें पूरी प्रक्रिया",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYXlqYnBnLWNuemttV0FhcXdQdEl6ZDVFVDFLMkdGWnNfTUxSTFNlSzl5TmpqU2VoR2pXQTZ4THlGT2kyTVFna0JpRlBYWEZwM3dUWEN4YWdSZ0VKZmZGYzlCVzRvUjZkX2NTVDFPSDlxVl9aNUVIaE9OcWRkeHVrWUphZ1oyMXI1cWpDWFljM3dER2FqY2RoM1VfMUl0eHJjUEs1RnRrQV9FWVJrLURmUjlxcHdRQUlFdzktX0w4WjQxTnA0UDk0X2N1SGNIOGdN0gHWAUFVX3lxTE9IcWVmam5aMV9EX0FOVnZ0T0ljcHZueGlNMmdhU2FURDA3UWZVMUpxS2kyWkVYMEVwX2tZZmdVNUNEVGxYUTdLakJYVUJuUVpVSzJ2QkFVZGptZ0xVM3lkVDNKdml3TlZSUTFkcjRtNEpHdG5aQ3VKa3J0RU9rYzZ1UXVpSWZFREg3T2IxT015MGtCMTVVWHZ2S1ctT09pZmRrVVNDRmlxRUtpV0ZNc1QydERIUEJqakZHTko0QlJKbktQalVvdGtoTVBjaTdOelN4c1BhLWc?oc=5",
+   "source": "Amar Ujala",
+   "ts": 1796623752,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1
+  },
+  {
+   "id": "680b5f9fe8",
+   "title": "UGC NET Dec Admit Card 2026 TODAY @ugcnet.nta.nic.in; Link to be Activated Shortly",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbElYdmdiamhZcHhjOENFYVlXRVdTdXR3VFNuNmJoam5ta0IwbGFtalk1RUhtdVNzdGdQX0dQcHFmQ3VhWjV4REpfcnE3WkxzQTdqUjhRRmVnOG1KN0tLckhTNHBLclJ6YzNXbkNlNkpFelFRLXFkZU5Fd0ZGRXZsS3lkX0pIVUtDNExKd01jLURWaFgxZGtneFh5VU9IaW1oZEJSNXp4el9SQWtKQ202aXJucGdFaHhPU1BVUmhwaTV1aHZRS3ZwSGdTU2pvdVdsZGg4?oc=5",
+   "source": "Shiksha.com",
+   "ts": 1796621004,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1
+  },
+  {
+   "id": "cffe1aea9f",
+   "title": "ICAR-IARI Young Professional 1 Recruitment 2026 – Walkin",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNW9FdXJMMHlEZndVcmgzOFAydnZBS0lhZkFQM3ZCN2p5RFdGMUZ0RTZJWWRjemhBdGo1QXhmeGhKMnZadllOTVZPbTJadDFScEtpdlRQVzlUbUFlV0xLdHFSR1ZvM3dvQUpncWo1ZXI5eWdFSlZib3NwenItRERsWjZJTURub1g4OHhSV0ZzMnZjS3NjRFNpRFJJYTZJWGc?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1796620237,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/icar-iari-young-professional-1-yp-1-recruitment-2026-3088206",
+   "d": {
+    "post_name": "Young Professional-1 (YP-1)",
+    "total_posts": "1",
+    "qualification": "B.Sc. in Agricultural Sciences",
+    "age_limit": "Government norms",
+    "fee": "No application fee",
+    "salary": "INR 30,000 per month",
+    "last_date": "23-12-2026",
+    "exam_date": "23-12-2026",
+    "selection": "Walk-in interview",
+    "how_to_apply": "Walk-in",
+    "summary": "ICAR-IARI ने Young Professional-1 पद के लिए भर्ती निकाली है। कुल 1 पद है जिसके लिए B.Sc. योग्यता चाहिए। चयन वॉक-इन इंटरव्यू के माध्यम से 23-12-2026 को होगा। उम्मीदवार आधिकारिक सूचना देखें और तय समय पर इंटरव्यू में उपस्थित हों।"
+   },
+   "dv": 2
+  },
+  {
+   "id": "e67cdd3691",
+   "title": "UGC NET Admit Card 2026 to be released today @ugcnet.nta.nic.in; Check the details here",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPZ1NPU3lXVlFwVWVtWHlnWGk0UXRxX2JxYTFFVmZidXFqMzJ0clRUbmU5QVhwWUZGT0s3b29fYnZucDZzLTNYcWxDZWJ2UFdQaEx5MEF1Z0lYQk1keVdVMTBYQURzOWpqd0lRTXhsWTVRdXlkcEEwWnNlaU1FQ3pyUktlaWJMM1JpOGxsY08xcGxfNFJwOGZONXVpT0ZoV3VjcHFTbTJQM2RGcjMtYXduaDl1UFFNX1JmVUVsMDhhYkgzMzlwcFZxMTNOSFREb3ZlUWtaNEJScHN1ZGpMUy130gHkAUFVX3lxTFBJV3JQTVZTWVptOGVyQXdQVnBlQjhxTTRaYzRWbGE0anNuUlB1WUZ3dmhfeUxabkZialJXeXRkYk81NFNkVlhQNk05T3AtOXBWdEdGbmc2eVNvYW52a3BIaDJraFJtckFKdGdCWTIzajFoTkxrU3RqVUVaVTJtQ0JEQjI3S0Rtd2J5b2psclE2cExLb3lsZUZTUWtYZFdUNndQZTVFUVFxT01hRks5RHNIRGZGM0ptcmdvN0lwYXJzbEZJbWFUcGVSaENNV0Y1ZnVzVGYxN2pzY015eDNwRVV3X3Z0QQ?oc=5",
+   "source": "Moneycontrol.com",
+   "ts": 1796619162,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1,
+   "durl": "https://www.moneycontrol.com/education/ugc-net-admit-card-2026-to-be-released-today-ugcnet-nta-nic-in-check-the-details-here-article-14097481.html",
+   "d": {
+    "post_name": "UGC NET December 2026",
+    "admit_card": "07-12-2026",
+    "exam_date": "14-12-2026 to 18-12-2026 & 21-12-2026",
+    "exam_pattern": "CBT mode",
+    "how_to_apply": "Online via official website",
+    "official_site": "ugcnet.nta.nic.in",
+    "summary": "NTA द्वारा UGC NET December 2026 के एडमिट कार्ड 07-12-2026 को जारी किए जा रहे हैं। परीक्षा का आयोजन 14-18 दिसंबर और 21 दिसंबर 2026 को CBT मोड में किया जाएगा। उम्मीदवार आधिकारिक वेबसाइट से अपने हॉल टिकट डाउनलोड कर सकते हैं।"
+   },
+   "dv": 2
+  },
+  {
+   "id": "6ef3413dfc",
+   "title": "UGC NET December 2026 admit card today: Evening release likely? Check past four years' trends",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOGd1UU9rZUpnZU9idW10NVBveG92RElldnFpTldpUGZJQk93RFhJZFg5TXFCRk9ZQl9xZW93YXh5MjBjdXBGbFJwSnNITkdmd2FhdHFqX2U4WXhta01nX0RyWGdlQlplb1RxYXRWb3p4cFJzeUtRNGpMY2hxRjM4NF9ZZUp5RnlCUUdnS0RFQTh6eWtkVkVZc2taZVdDa18xbXJQZ2l30gGzAUFVX3lxTE1vMGN3QmJlbGxzVmZYT1VuN2tkRGU0UUxzRXZPdWI1NmlTOHlWNm9QLUVCQUJfX3NJZ2xmR01FdmMyLVRxWkgwd2tzNUVkVC01cldRT241T3d3MW4ybHpYX3c0Ui1Tb2tPdTVMODRXUkx6VjFuV0Zjd3FWWG04Vk44WHVTdlJiTmNPeUtXMjdodlRvN3VZLUxmU1NVZ1Q2ZnFuQkZ0U3NkZzliZkpteEZaUGQ4?oc=5",
+   "source": "EdexLive",
+   "ts": 1796607662,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796632486,
+   "dtry": 1,
+   "durl": "https://www.edexlive.com/exams/ugc-net-december-2026-admit-card-release-time-today-previous-year-trends",
+   "d": {
+    "post_name": "UGC NET December 2026",
+    "admit_card": "07-12-2026",
+    "exam_date": "14-12-2026 to 18-12-2026, 21-12-2026",
+    "how_to_apply": "ugcnet.nta.nic.in से डाउनलोड करें",
+    "official_site": "ugcnet.nta.nic.in",
+    "summary": "यह खबर UGC NET December 2026 परीक्षा के admit card से जुड़ी है। NTA आज 07-12-2026 को admit card जारी कर सकता है, शाम को आने की संभावना है। परीक्षाएं 14-18 दिसंबर और 21 दिसंबर 2026 को होंगी। उम्मीदवार आधिकारिक वेबसाइट पर नजर बनाए रखें।"
+   },
+   "dv": 2
+  },
+  {
    "id": "3bdda1eb72",
    "title": "कृषि अनुसंधान अधिकारी भर्ती; अंकुर को पहली रैंक",
    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQejlpMmtPN1F0X2pvU0lGRkFTYjZzVElRTUpRaDlHbzhJSGN2NjExYmdYal9FenQxenRLR1NQSkQ4VWNXdzVrYnNWVElPejFIREhQdU1Gbm4xWTl5QnhrSDN1SUowYkRQVHZwLXZqOUgwMi1EX0pSRTB0TFExdFVFVHdUWXlPcjdOTzRMUnRCcU4wZEZ3SF9DZ3JmY3BZSDAzSm55eDJCRm5udmpHX2hPTENUUXpLM184bHlibXdWcGJ1M3hPYnBqbU52NGg0SWV1bnpuanJLNjlGVEHSAeABQVVfeXFMUDB2YkxFNVBCMEtFa1ZmM3dCemx2NlZPcjc2NV93dkhHTFAyZnptNEM5cnE3bHRzN0F3alpwNmVpbnhfXzJxRDdtLVdJMVpwMmt0emloYVVteGZHbVBmVkIxX3lRZGR3bXVLYTJ0dE9ZYm9vS29EckI5TnRFYVJJQ3YwdndOT1JtZHUwbkxQTGp5b2I3MGFBXzkwTTUyeFRTSHg2NldNbVpING96ZFV3XzJhWFE4XzZZN1ZXbThzU1lvU3hMXzlzMnRqcEtRRlQtZ3JSM1UxQ2JmZGlVWWJmWHE?oc=5",
@@ -1678,11 +1837,11 @@
    "region": "",
    "uni": "",
    "added": 1796602586,
-   "dtry": 1,
-   "durl": "https://www.bhaskar.com/local/rajasthan/churu/sujangarh/news/agricultural-research-officer-recruitment-ankur-gets-first-rank-dbp-139909069.html",
    "d": {
     "summary": "यह समाचार कृषि अनुसंधान अधिकारी भर्ती और अंकुर को पहली रैंक मिलने के बारे में है। स्रोत में इस भर्ती से संबंधित कोई अन्य आधिकारिक विवरण या तिथियां नहीं दी गई हैं।"
    },
+   "dtry": 1,
+   "durl": "https://www.bhaskar.com/local/rajasthan/churu/sujangarh/news/agricultural-research-officer-recruitment-ankur-gets-first-rank-dbp-139909069.html",
    "dv": 2
   },
   {
@@ -1799,26 +1958,6 @@
    },
    "dtry": 1,
    "durl": "https://www.jagranjosh.com/articles/ugc-net-admit-card-2026-download-hall-ticket-for-december-session-2026-at-ugcnet-nta-nic-in-1800020218-1",
-   "dv": 2
-  },
-  {
-   "id": "6011e7f107",
-   "title": "UGC NET उम्मीदवार ध्यान दें ! इस दिन आएगी सिटी स्लिप, परीक्षा की तारीख भी तय",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBtRDR5eGtka3FfMjRxY19WdW5jMDE5LUFqakh6aHZ6NFAwcUxWZjlxWWZKdUVZN3ZfZXRiallhQnMyUWY5NzhCdFVaeXJrU2h0TmpCN2EzSHZCaThuS2NxRDVVZ2ZMSkFpemtMN3EtcE1fckFLM0Q4cXhGWVRYalE?oc=5",
-   "source": "ChetnaManch",
-   "ts": 1796531776,
-   "tag": "Admit Card",
-   "region": "",
-   "uni": "",
-   "added": 1796602586,
-   "dtry": 1,
-   "durl": "https://chetnamanch.com/national/ugc-net-december-2026-city-slip-exam-date",
-   "d": {
-    "post_name": "UGC NET दिसंबर 2026",
-    "admit_card": "सिटी स्लिप: 23-11-2026, एडमिट कार्ड: 07-12-2026",
-    "exam_date": "14-12-2026 से 21-12-2026",
-    "summary": "NTA द्वारा UGC NET दिसंबर 2026 की सिटी इंटिमेशन स्लिप 23 नवंबर 2026 को जारी की जाएगी। परीक्षा के लिए एडमिट कार्ड 7 दिसंबर 2026 को जारी होगा। परीक्षा 14 दिसंबर से 21 दिसंबर 2026 तक आयोजित की जाएगी। अभ्यर्थी अपडेट के लिए आधिकारिक वेबसाइट चेक करते रहें।"
-   },
    "dv": 2
   },
   {
@@ -2127,28 +2266,6 @@
    "dv": 2
   },
   {
-   "id": "c704eb5116",
-   "title": "UGC NET December 2026 Exam Schedule Out, Subject & Shift Wise Exam Date",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDUmJjeHRWSG4tZ09YbVlVWWpoTTZKR0pOLWpNV2NSRVhIT25aQm9UMnNRSURpRVBRSXluTnpScVJOenprTnp4SU1iOTVvYWNTaTZxbVA4bUhRZUNiNUVkOE9wNGwxR19fc3BIcEdOdm5vT09EZ1Zhaw?oc=5",
-   "source": "PW",
-   "ts": 1796418811,
-   "tag": "Exam Date",
-   "region": "",
-   "uni": "",
-   "added": 1796227841,
-   "d": {
-    "post_name": "UGC NET December 2026",
-    "admit_card": "21 दिन पहले",
-    "exam_date": "14-12-2026 से 21-12-2026",
-    "selection": "CBT Exam",
-    "official_site": "ugcnet.nta.nic.in",
-    "summary": "NTA ने UGC NET December 2026 परीक्षा का विषय और शिफ्ट के अनुसार शेड्यूल जारी कर दिया है। परीक्षा 14 से 18 दिसंबर और 21 दिसंबर 2026 को CBT मोड में होगी। विद्यार्थी आधिकारिक वेबसाइट से शेड्यूल PDF डाउनलोड कर सकते हैं और परीक्षा तिथियां जांच लें।"
-   },
-   "dtry": 1,
-   "durl": "https://www.pw.live/ugc-net/exams/ugc-net-december-2026-exam-schedule",
-   "dv": 2
-  },
-  {
    "id": "785ffdaba2",
    "title": "ICAR-CRRI Technical Assistant (TA) Recruitment 2026: Walk-in",
    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMTNwY2NsajZkZzJfZ0lrd0htWnhrbloyNEFfRnF5dnZ3MXR1SlpwZ0p0dklkQWlQR2otZ1otbUxGd2ZUNW1UVE1kLXA0eXh4ZnRuRVBUY0t4NDNKcjQ0NlFIUHhjWkZsbHRlNDlyMVhEaTFUZ01BakNrelRYS2R0SDBKeVptN2xYay1saDluS0Z0eU1uZEU4ZGFiVQ?oc=5",
@@ -2201,32 +2318,6 @@
    "dv": 2
   },
   {
-   "id": "50c62829d8",
-   "title": "ICAR-CRRI Young Professional-I (YP-I) Recruitment 2026: Walk-in",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbU9lSjV1Y3oxeEl2bC1UdzFXWm5ZQWd3X2F6cnd3VU0wQzRYZlF6WGF2T25OQkZtQkx0d19hbF9OcmJmeVhMVE9fVVhYUXZCR1JpLWxnZXFFTmxlOFNaMVJ2ZmVqTmhRNjQ3eGxaUWpMZmlicHJxSGpESFpnU3dVdDJ2bml0el9SOC1pSVhHdUJTQVhMQnVJbnk4M296dW8?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1796398860,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1796411215,
-   "d": {
-    "post_name": "Young Professional-I (YP-I)",
-    "total_posts": "1",
-    "qualification": "Graduate in Agricultural Science or B.Sc. (Hons.)",
-    "age_limit": "21 - 45 Years",
-    "salary": "Rs. 30,000/- p.m",
-    "last_date": "15-12-2026",
-    "exam_date": "15-12-2026",
-    "selection": "Walk-in interview and screening test",
-    "how_to_apply": "Walk-in interview at ICAR-CRRI, Cuttack",
-    "summary": "ICAR-CRRI में Young Professional-I (YP-I) के 1 पद के लिए भर्ती निकली है। इसके लिए walk-in interview 15-12-2026 को होगा। उम्मीदवारों को 30,000/- रुपये प्रति माह वेतन मिलेगा। योग्य उम्मीदवारों को निर्धारित पते पर interview के लिए उपस्थित होना होगा।"
-   },
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/icar-crri-young-professional-i-yp-i-recruitment-2026-3087858",
-   "dv": 2
-  },
-  {
    "id": "4692b0f235",
    "title": "ICAR-CRRI Young Professional I Recruitment 2026 – Walkin",
    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbU9lSjV1Y3oxeEl2bC1UdzFXWm5ZQWd3X2F6cnd3VU0wQzRYZlF6WGF2T25OQkZtQkx0d19hbF9OcmJmeVhMVE9fVVhYUXZCR1JpLWxnZXFFTmxlOFNaMVJ2ZmVqTmhRNjQ3eGxaUWpMZmlicHJxSGpESFpnU3dVdDJ2bml0el9SOC1pSVhHdUJTQVhMQnVJbnk4M296dW8?oc=5",
@@ -2253,23 +2344,29 @@
    "dv": 2
   },
   {
-   "id": "23d3b83c3c",
-   "title": "Education Ministry launches ‘Exam Prep Karo’ portal to offer free resources for JEE, NEET, UGC NET & recruitment exams | Education",
-   "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPdzVKTm5xYVhlMkNlZnJSck9vNXJYQldTdDZXVEpNSTJ6bE91VjI0dU9Dd3IxZ0lNaGg2Rzk0aWh5VnByazZJempmTkI3TFVqdUszSGhaWmVvN2phSWtNUVhxekp0UnFneXBVd1dTM215dzhqWUY0dUo0WjVweFdOd0E2dGFRUF9GMjF2Q3RxZVVjeW9IWHJjMFpyZUxseHR3ZS0tRnp1YWhFcVdXVmpyX2lEeTlXZVk3eGNwd0FxUjlYdENpY20zV0VyaDVmSUFjOHdNN3JHelhzamI1V0g1ejVVMngzWUUyQ05aVC1DQTlyeTk4anNsdDBkb0szbHFxeHdWR0lkVUxnZ2fSAZACQVVfeXFMTWsxYlpoZVNxbDhHSUVOcHI5TWpzZ0xBX0h1dDEtSkxuT3Y4SUtQX2VMcXgzeFVmTUJWeE9yR0g0X0Y4YXg1eVNuN1ctaUtYWWRMTjljSl9CdUJUX0xrRmRVTWtTNF9NY3ctWUFaY3BrVlE5NUtTTTN4VHFUWFBkOVlqd21xal9FMUxRcEF1NEhkcl9xaDhSeGwxb0gwR01VR09QeGxuTkRDaDYxZlZXVjYzVHdzdXhNanhEZ2YyR1JtOXdFeWpKaEM2NVkyNVRoSW9BUmJ1aVI3dlVUWUFyS2N5OVFkWFdGTjhES0VIVWRBQThYU3FPcWZ5VzNZRlJTbVdROVBEd0x3YXp2cDdvZW4?oc=5",
-   "source": "Hindustan Times",
-   "ts": 1796384026,
+   "id": "50c62829d8",
+   "title": "ICAR-CRRI Young Professional-I (YP-I) Recruitment 2026: Walk-in",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbU9lSjV1Y3oxeEl2bC1UdzFXWm5ZQWd3X2F6cnd3VU0wQzRYZlF6WGF2T25OQkZtQkx0d19hbF9OcmJmeVhMVE9fVVhYUXZCR1JpLWxnZXFFTmxlOFNaMVJ2ZmVqTmhRNjQ3eGxaUWpMZmlicHJxSGpESFpnU3dVdDJ2bml0el9SOC1pSVhHdUJTQVhMQnVJbnk4M296dW8?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1796398860,
    "tag": "Notification",
    "region": "",
    "uni": "",
    "added": 1796411215,
    "d": {
-    "post_name": "Exam Prep Karo Portal Resources",
-    "how_to_apply": "online examprepkaro.education.gov.in/hi/",
-    "official_site": "examprepkaro.education.gov.in",
-    "summary": "शिक्षा मंत्रालय ने JEE, NEET, UGC NET और भर्ती परीक्षाओं के लिए 'Exam Prep Karo' पोर्टल लॉन्च किया है। इस पोर्टल पर छात्रों को मुफ्त संसाधन, मॉक टेस्ट और लाइव डाउट-क्लियरिंग सत्र मिलेंगे। छात्र दी गई आधिकारिक वेबसाइट पर जाकर इसका लाभ उठा सकते हैं।"
+    "post_name": "Young Professional-I (YP-I)",
+    "total_posts": "1",
+    "qualification": "Graduate in Agricultural Science or B.Sc. (Hons.)",
+    "age_limit": "21 - 45 Years",
+    "salary": "Rs. 30,000/- p.m",
+    "last_date": "15-12-2026",
+    "exam_date": "15-12-2026",
+    "selection": "Walk-in interview and screening test",
+    "how_to_apply": "Walk-in interview at ICAR-CRRI, Cuttack",
+    "summary": "ICAR-CRRI में Young Professional-I (YP-I) के 1 पद के लिए भर्ती निकली है। इसके लिए walk-in interview 15-12-2026 को होगा। उम्मीदवारों को 30,000/- रुपये प्रति माह वेतन मिलेगा। योग्य उम्मीदवारों को निर्धारित पते पर interview के लिए उपस्थित होना होगा।"
    },
    "dtry": 1,
-   "durl": "https://www.hindustantimes.com/education/news/education-ministry-launches-exam-prep-karo-portal-to-offer-free-resources-for-jee-neet-ugc-net-recruitment-exams-101796383843996.html",
+   "durl": "https://www.freejobalert.com/articles/icar-crri-young-professional-i-yp-i-recruitment-2026-3087858",
    "dv": 2
   },
   {
@@ -2339,71 +2436,22 @@
    "dtry": 3
   },
   {
-   "id": "d655d78251",
-   "title": "UGC NET Admit Card 2026 - Check December Exam Hall Ticket Release Date Online @ nta.ac.in",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOb2lGcVlzNjZodkJHc21FT2h2amdCRWlCUmtXbFFQQTJ2aldWd0RJSzQ5WVlXVUdRMGpRNnlSRDF5VmYwekFKSUQ5WDRnRFlZVDJtWmRyN0hTOXVaeFpWbmFCS3JoelFORkFPbS1PbXBDYl90SGtIeFBuU213R1A1WkRGYkYyYS14ZndsT2hUb0ZyY1VwNTJSdlZjdDhBNEQxbkRlOVRrd21DU0tNWmF3RTdfNEZGcTZSOWZsZGRn?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1796368410,
-   "tag": "Admit Card",
+   "id": "df23866bdd",
+   "title": "IBPS AFO Cut Off 2026: Know Minimum Qualifying Marks & Interview Shortlisting",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBQX3pudHVsLU1hY1k1dWloU3V0OUw5eXFscXBuVE1jaWNiRHpsaHdvMmhyRnRTeFIwSzJSQjRsNEFFWHowZVZTWVp1RUxBdVBMVEtXaG13UmE2OGVZUWxJTFhxY1E?oc=5",
+   "source": "PW",
+   "ts": 1796371200,
+   "tag": "Result",
    "region": "",
    "uni": "",
-   "added": 1796377386,
-   "dtry": 2,
-   "durl": "https://www.freejobalert.com/articles/ugc-net-admit-card-2026-check-december-exam-hall-ticket-release-date-online-3087554",
-   "d": {
-    "post_name": "UGC NET December 2026",
-    "admit_card": "07-12-2026",
-    "exam_date": "14-12-2026 to 21-12-2026",
-    "how_to_apply": "online ugcnet.nta.nic.in",
-    "official_site": "ugcnet.nta.nic.in",
-    "summary": "यह सूचना UGC NET December 2026 परीक्षा के एडमिट कार्ड और परीक्षा तिथियों के बारे में है। परीक्षा 14 से 21 दिसंबर 2026 के बीच आयोजित होगी। इसका एडमिट कार्ड 7 दिसंबर 2026 को जारी होना निर्धारित है। उम्मीदवार आधिकारिक वेबसाइट से अपना हॉल टिकट डाउनलोड कर सकते हैं।"
-   },
-   "dv": 2
-  },
-  {
-   "id": "5af7e31fa6",
-   "title": "यूजीसी नेट सिलेबस 2026 (UGC NET Syllabus 2026 Hindi) - पेपर 1 और 2 नेट सिलेबस पीडीएफ डाउनलोड लिंक",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tQ2RRS08yNldJZm0zRFNDYjU3b21KZGxzcWJSb05lQmRRRFJ2VW1nQ3dJRjZBTXhDWWZGQVBWUE5nbGNURXptdW5GV19zQnhWLXZwajlXeXNZOUNac0p3R1FnSFVRbWdkbW4tblU2Rkc?oc=5",
-   "source": "Careers360",
-   "ts": 1796358780,
-   "tag": "Update",
-   "region": "",
-   "uni": "",
-   "added": 1796579677,
-   "d": {
-    "post_name": "यूजीसी नेट 2026 (UGC NET 2026)",
-    "admit_card": "सिटी इंटिमेशन स्लिप जारी",
-    "exam_date": "14-11-2026 से 21-11-2026",
-    "exam_pattern": "पेपर 1 में 50 MCQ प्रश्न (प्रत्येक 2 अंक); पेपर 2 में वस्तुनिष्ठ प्रश्न",
-    "syllabus": "शिक्षण योग्यता | अनुसंधान योग्यता | कॉम्प्रिहेंशन | कम्यूनिकेशन | गणितीय तर्क | तार्किक तर्क | डेटा इंटरप्रिटेशन | ICT | लोग व पर्यावरण | उच्च शिक्षा प्रणाली",
-    "official_site": "ugcnet.nta.ac.in",
-    "summary": "एनटीए ने यूजीसी नेट 2026 के लिए पेपर 1 और 2 का विस्तृत सिलेबस जारी किया है। यूजीसी नेट दिसंबर 2026 परीक्षा 14 से 21 नवंबर 2026 तक आयोजित की जाएगी। इसके लिए सिटी इंटिमेशन स्लिप जारी हो चुकी है। अभ्यर्थी आधिकारिक वेबसाइट ugcnet.nta.ac.in से सिलेबस पीडीएफ डाउनलोड कर सकते हैं।"
-   },
+   "added": 1796632486,
    "dtry": 1,
-   "durl": "https://competition.careers360.com/hi/articles/ugc-net-syllabus",
-   "dv": 2
-  },
-  {
-   "id": "f3fe5284ad",
-   "title": "UGC-NET Dec 2026: एडमिट कार्ड और एग्जाम गाइडलाइन्स जारी, जानें शिफ्ट टाइमिंग और सेंटर के जरूरी नियम",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSHJtVDJJNE5mVWZ0ZHhLeWhfZnE5SnVjLUI4LVFkNGx2MDVvTWN5cnNiTVZPT0RTSmwweVhhQURQSWplS2dXd3VGS2EtalNNRmxVQ2xmSlhFUl9aWkN3ek5CVlZacVhySjNSSEFuN3dTS09WWmYwWEVvNFNNVzZrcEdvdS1XajRGcG5wQ1Y2bC00bWJUaEd3QWJFX2NHcEh4c2Z6bUtsMkdnQXliTzRNd3Zn?oc=5",
-   "source": "Careerindia",
-   "ts": 1796358248,
-   "tag": "Admit Card",
-   "region": "",
-   "uni": "",
-   "added": 1796377386,
+   "durl": "https://www.pw.live/agriculture/exams/ibps-afo-cut-off",
    "d": {
-    "post_name": "UGC-NET Dec 2026",
-    "admit_card": "जारी",
-    "exam_date": "14-12-2026 से 21-12-2026",
-    "selection": "ऑनलाइन परीक्षा",
-    "how_to_apply": "ऑनलाइन",
-    "official_site": "ugcnet.nta.nic.in",
-    "summary": "यह खबर यूजीसी-नेट दिसंबर 2026 परीक्षा के एडमिट कार्ड और एग्जाम गाइडलाइन्स से जुड़ी है। परीक्षाएं 14 से 21 दिसंबर 2026 के बीच आयोजित की जाएंगी। उम्मीदवार ऑफिशियल वेबसाइट से अपना एडमिट कार्ड डाउनलोड कर सकते हैं। परीक्षा केंद्र पर रिपोर्टिंग नियमों का पालन करना अनिवार्य है।"
+    "post_name": "Agricultural Field Officer (AFO)",
+    "selection": "Preliminary Exam, Main Exam & Interview",
+    "summary": "आईबीपीएस ने एएफओ 2026 के लिए श्रेणी-वार कट-ऑफ अंक जारी कर दिए हैं। जनरल, ओबीसी और ईडब्ल्यूएस के लिए कट-ऑफ 63.50 और एससी के लिए 63.50 तथा एसटी के लिए 60.75 मार्क्स रही है। यह भर्ती परीक्षा कृषि फील्ड ऑफिसर के पदों के लिए है। उम्मीदवार आधिकारिक वेबसाइट पर जाकर पूरी जानकारी देख सकते हैं।"
    },
-   "dtry": 1,
-   "durl": "https://hindi.careerindia.com/news/ugc-net-december-2026-admit-card-exam-guidelines-shift-timings-011-22109.html",
    "dv": 2
   },
   {
@@ -2511,35 +2559,6 @@
    },
    "dtry": 1,
    "durl": "https://www.thesummitexpress.com/2026/12/agle-results-december-2026-agriculturist-licensure-exam-list-of-passers.html",
-   "dv": 2
-  },
-  {
-   "id": "d8c2479352",
-   "title": "यूजीसी नेट परीक्षा तिथि 2026 (UGC NET Exam Dates 2026) - दिसंबर परीक्षा शेड्यूल जारी, पीडीएफ देखें",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBGd2luOVBDdlpSZndIYlRMUFBsOUNIVGZSQXVQLTVqSlhFX1VfaVBvSDMwQ2hFdExaUXo3SGg1aUlRbTdZYnlJUFEwQ19KSVFkcE9HVzJwekxDcUxTSGZSNV82UnNzMHVNdzd0OTUyUVE4QUE?oc=5",
-   "source": "Careers360",
-   "ts": 1796293620,
-   "tag": "Exam Date",
-   "region": "",
-   "uni": "",
-   "added": 1796547248,
-   "d": {
-    "post_name": "यूजीसी नेट दिसंबर 2026",
-    "qualification": "पोस्ट ग्रेजुएशन",
-    "fee": "1150 रुपये",
-    "start_date": "08-10-2026",
-    "last_date": "31-10-2026",
-    "admit_card": "07-12-2026",
-    "exam_date": "14-12-2026 से 21-12-2026",
-    "selection": "ऑनलाइन परीक्षा और कटऑफ",
-    "exam_pattern": "150 प्रश्न, 300 अंक, Paper-I (1 घंटा), Paper-II (2 घंटे), नेगेटिव मार्किंग नहीं",
-    "syllabus": "Paper-I | Paper-II",
-    "how_to_apply": "ऑनलाइन ugcnet.nta.nic.in पर",
-    "official_site": "ugcnet.nta.nic.in",
-    "summary": "यह लेख यूजीसी नेट दिसंबर परीक्षा 2026 के शेड्यूल और तारीखों की जानकारी देता है। दिसंबर सत्र की परीक्षा 14 से 21 दिसंबर 2026 तक आयोजित की जाएगी। इसके लिए एडमिट कार्ड 7 दिसंबर को जारी होगा। उम्मीदवार आधिकारिक वेबसाइट से पूरी जानकारी देख सकते हैं।"
-   },
-   "dtry": 1,
-   "durl": "https://competition.careers360.com/hi/articles/ugc-net-exam-dates",
    "dv": 2
   },
   {
@@ -2787,33 +2806,6 @@
    "dv": 2
   },
   {
-   "id": "806d895db5",
-   "title": "ICAR-NMRI Recruitment 2026: Walk-in for 2 Vacancies",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdm12cDZqN2ZNdjdRQnc5ZVcyaVlxMkw4ZThuR04tbkZUNmtZOUhfSFFlQ3IwTndQeTRGNUZSOXBPNldlXzEwM2dESDBhNFZZcXpXcHJnZC1yV0pOenBXSC1VQnVlZGZ5cFYwTTh4TkJEeWVQaGZMRGVfSldsUEExaVZsSGRxZS1MbnVuUGZ4czFDcFZNckZWYjdmVnRWQQ?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1796134831,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1796411215,
-   "d": {
-    "post_name": "Young Professional-I (F & A), Young Professional-I",
-    "total_posts": "2",
-    "qualification": "B.Tech/B.E, B.Sc, B.Com, B.B.A",
-    "age_limit": "21 - 45 Years",
-    "salary": "Rs.30,000/- pm",
-    "last_date": "14-12-2026",
-    "exam_date": "14-12-2026",
-    "selection": "Walk-in Interview",
-    "how_to_apply": "Walk-in",
-    "official_site": "nmri.res.in",
-    "summary": "ICAR-NMRI ने 2026 के लिए 2 रिक्त पदों पर भर्ती निकाली है। पद Young Professional-I (F & A) और Young Professional-I हैं। इसके लिए वॉक-इन इंटरव्यू 14-12-2026 को आयोजित होगा। योग्य उम्मीदवार निर्धारित पते पर इंटरव्यू में भाग लें।"
-   },
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/icar-nmri-recruitment-2026-young-professional-i-f-a-3086484",
-   "dv": 2
-  },
-  {
    "id": "2f5605578a",
    "title": "ICAR-NMRI Recruitment 2026 – Walkin for 2 Young Professional I, Young Professional I Posts",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdm12cDZqN2ZNdjdRQnc5ZVcyaVlxMkw4ZThuR04tbkZUNmtZOUhfSFFlQ3IwTndQeTRGNUZSOXBPNldlXzEwM2dESDBhNFZZcXpXcHJnZC1yV0pOenBXSC1VQnVlZGZ5cFYwTTh4TkJEeWVQaGZMRGVfSldsUEExaVZsSGRxZS1MbnVuUGZ4czFDcFZNckZWYjdmVnRWQQ?oc=5",
@@ -2836,6 +2828,33 @@
     "how_to_apply": "Walk-in",
     "official_site": "nmri.res.in",
     "summary": "ICAR-NMRI ने 2 Young Professional पदों पर भर्ती के लिए नोटिफिकेशन जारी किया है। इसके लिए उम्मीदवारों को 14-12-2026 को वॉक-इन इंटरव्यू में शामिल होना होगा। आयु सीमा 21 से 45 वर्ष और वेतन ₹30,000/- तय किया गया है। योग्य उम्मीदवार तय पते पर रिपोर्ट करें।"
+   },
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/icar-nmri-recruitment-2026-young-professional-i-f-a-3086484",
+   "dv": 2
+  },
+  {
+   "id": "806d895db5",
+   "title": "ICAR-NMRI Recruitment 2026: Walk-in for 2 Vacancies",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdm12cDZqN2ZNdjdRQnc5ZVcyaVlxMkw4ZThuR04tbkZUNmtZOUhfSFFlQ3IwTndQeTRGNUZSOXBPNldlXzEwM2dESDBhNFZZcXpXcHJnZC1yV0pOenBXSC1VQnVlZGZ5cFYwTTh4TkJEeWVQaGZMRGVfSldsUEExaVZsSGRxZS1MbnVuUGZ4czFDcFZNckZWYjdmVnRWQQ?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1796134831,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1796411215,
+   "d": {
+    "post_name": "Young Professional-I (F & A), Young Professional-I",
+    "total_posts": "2",
+    "qualification": "B.Tech/B.E, B.Sc, B.Com, B.B.A",
+    "age_limit": "21 - 45 Years",
+    "salary": "Rs.30,000/- pm",
+    "last_date": "14-12-2026",
+    "exam_date": "14-12-2026",
+    "selection": "Walk-in Interview",
+    "how_to_apply": "Walk-in",
+    "official_site": "nmri.res.in",
+    "summary": "ICAR-NMRI ने 2026 के लिए 2 रिक्त पदों पर भर्ती निकाली है। पद Young Professional-I (F & A) और Young Professional-I हैं। इसके लिए वॉक-इन इंटरव्यू 14-12-2026 को आयोजित होगा। योग्य उम्मीदवार निर्धारित पते पर इंटरव्यू में भाग लें।"
    },
    "dtry": 1,
    "durl": "https://www.freejobalert.com/articles/icar-nmri-recruitment-2026-young-professional-i-f-a-3086484",
@@ -2933,8 +2952,6 @@
    "region": "",
    "uni": "",
    "added": 1796579677,
-   "dtry": 2,
-   "durl": "https://www.adda247.com/teaching-jobs-exam/csir-ugc-net-city-intimation-slip-2026-out/",
    "d": {
     "post_name": "Joint CSIR-NET December 2026",
     "admit_card": "27-11-2026 (City Slip Released)",
@@ -2944,6 +2961,8 @@
     "official_site": "csirnet.nta.nic.in",
     "summary": "NTA ने Joint CSIR-NET December 2026 परीक्षा के लिए City Intimation Slip जारी कर दी है। परीक्षा 19, 22 और 27 दिसंबर 2026 को CBT मोड में आयोजित होगी। अभ्यर्थी अपने Application Number और Password का उपयोग करके पोर्टल से अपना परीक्षा शहर चेक कर सकते हैं।"
    },
+   "dtry": 2,
+   "durl": "https://www.adda247.com/teaching-jobs-exam/csir-ugc-net-city-intimation-slip-2026-out/",
    "dv": 2
   },
   {
@@ -3348,30 +3367,6 @@
    "dv": 2
   },
   {
-   "id": "cfc06c7faf",
-   "title": "Punjab Agriculture Department announces latest jobs: Apply now!",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9oNWt2NlBKaGR2RTRwM3YzeXZ5ak1welgyZHluRUZfaWFFdVByWFdSX21Ock1hcFhQWWctNS1NVXhGY3EyMEp4LWZsOG1pdTVzaE94SDNjR0c1WTZUZFVMemZNb2MyVnRnRjFvby1mVFQ3X2tx?oc=5",
-   "source": "Pakistan Connect",
-   "ts": 1795828249,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1795838092,
-   "d": {
-    "post_name": "विविध पद (AARI Faisalabad)",
-    "total_posts": "25",
-    "qualification": "Bachelor's, Master's, MPhil, PhD",
-    "age_limit": "Max 40-62 वर्ष (पद के अनुसार)",
-    "last_date": "31-12-2026",
-    "selection": "मेरिट के आधार पर",
-    "how_to_apply": "आधिकारिक विज्ञापन देखें और आवेदन भेजें",
-    "summary": "पंजाब एग्रीकल्चर डिपार्टमेंट ने 25 रिक्त पदों के लिए आवेदन मांगे हैं। यह भर्तियां अयूब एग्रीकल्चरल रिसर्च इंस्टीट्यूट (AARI), फैसलाबाद में प्रोजेक्ट के तहत हैं। आवेदन की अंतिम तिथि 31-12-2026 है। उम्मीदवार योग्यता की जांच कर तय पते पर आवेदन भेजें।"
-   },
-   "dtry": 1,
-   "durl": "https://thepakistanconnect.com/punjab-agriculture-department-jobs/",
-   "dv": 2
-  },
-  {
    "id": "c3112d321f",
    "title": "IBPS SO 2026 Exam - Notification, Application, Admit card, Dates, Syllabus, Exam Centres",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HX0dFUEtZTVRFdmUxYXBvUDA0LUFzNUxuX3JXdmU1VllPbm85S2JUY3ZBTWpxX2trMkdrZHlhV09YY2RrWUxNY2wxVG1EQjZ4blo0eFlIOEt2QTRT?oc=5",
@@ -3400,28 +3395,6 @@
    },
    "dtry": 1,
    "durl": "https://competition.careers360.com/exams/ibps-so",
-   "dv": 2
-  },
-  {
-   "id": "e795c8661a",
-   "title": "H-O Passers: November 2026 Agricultural and Biosystems Engineer Board Exam Results",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQU3E4NWFycG55aXozLTd6T1NTbjNzMHh0aDdheTRhcnc0YlBrUHVNWnZtUWZtZ1M1U2wxZFV3TURWUklRaVF1VUNrR2wwWlhWU1N6UmE2ZWJuUlVCMTdUb3NOR0l3TlNhdUdXMjllb2U4dWd0S0c5cUotNFQ3NXV6d0s5SmRsWWJ4NV9Yakc1UGZkbjBPa1pTVm9LQXlKaWJSVzI0Q2ZJQnZkckRsWS1ZT2hOWnNydXF5SHd2Zm1pR3o?oc=5",
-   "source": "The Summit Express",
-   "ts": 1795511520,
-   "tag": "Result",
-   "region": "",
-   "uni": "",
-   "added": 1795517855,
-   "dtry": 1,
-   "durl": "https://www.thesummitexpress.com/2026/11/h-o-passers-november-2026-agricultural-biosystems-engineer-board-exam-results.html",
-   "d": {
-    "post_name": "Agricultural and Biosystems Engineer",
-    "total_posts": "2375",
-    "exam_date": "19-11-2026 से 20-11-2026",
-    "result_date": "24-11-2026",
-    "selection": "Licensure Examination",
-    "summary": "यह न्यूज़ November 2026 Agricultural and Biosystems Engineer Board Exam Results के परिणाम के बारे में है। परीक्षा में कुल 2,375 उम्मीदवार पास हुए हैं। परीक्षा 19 और 20 November 2026 को आयोजित की गई थी और परिणाम 24 November 2026 को जारी किया गया। उम्मीदवार अपना रिजल्ट ऑनलाइन देख सकते हैं।"
-   },
    "dv": 2
   }
  ],
@@ -4320,6 +4293,7 @@
    "b5d41f8ad4",
    "b6d7b78c6e",
    "b968bf807d",
+   "b9759ad5d1",
    "b98ef32fe1",
    "bb735fe205",
    "bb91aa275b",
