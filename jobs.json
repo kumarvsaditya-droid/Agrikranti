@@ -1,5 +1,5 @@
 {
- "updated": 1796579677,
+ "updated": 1796602586,
  "count": 151,
  "items": [
   {
@@ -1420,11 +1420,11 @@
    "region": "Bihar",
    "uni": "RPCAU Pusa",
    "added": 1796579677,
-   "dtry": 1,
-   "durl": "https://rpcau.ac.in/wp-content/uploads/2026/12/information-1.pdf",
    "d": {
     "summary": "RPCAU Pusa ने अपरिहार्य कारणों से E-NIT 12/2026-27 (दिनांक 25-11-2026) को रद्द कर दिया है। इसमें Group 5 और 6 के कार्य शामिल थे। उम्मीदवार आगे की जानकारी के लिए आधिकारिक सूचना देख सकते हैं।"
    },
+   "dtry": 1,
+   "durl": "https://rpcau.ac.in/wp-content/uploads/2026/12/information-1.pdf",
    "dv": 2
   },
   {
@@ -1437,12 +1437,12 @@
    "region": "Bihar",
    "uni": "RPCAU Pusa",
    "added": 1796579677,
-   "dtry": 1,
-   "durl": "https://rpcau.ac.in/admission-to-post-graduate-diploma-courses-2026-27/",
    "d": {
     "post_name": "Post Graduate Diploma Courses 2026-27",
     "summary": "डॉ. राजेंद्र प्रसाद केंद्रीय कृषि विश्वविद्यालय ने Post Graduate Diploma Courses 2026-27 में एडमिशन के लिए सूचना जारी की है। छात्र एडमिशन नोटिस और एप्लीकेशन फॉर्म देख सकते हैं।"
    },
+   "dtry": 1,
+   "durl": "https://rpcau.ac.in/admission-to-post-graduate-diploma-courses-2026-27/",
    "dv": 2
   },
   {
@@ -1455,13 +1455,13 @@
    "region": "Bihar",
    "uni": "RPCAU Pusa",
    "added": 1796579677,
-   "dtry": 1,
-   "durl": "https://rpcau.ac.in/wp-content/uploads/2025/11/IMG_20251112_0002.pdf",
    "d": {
     "post_name": "UG, PG, PhD और PG-Diploma programmes",
     "start_date": "21-11-2025",
     "summary": "यह नोटिफिकेशन RPCAU Pusa द्वारा Academic session 2025-26 के UG, PG, PhD और PG-Diploma कोर्सेस के Academic Calendar से संबंधित है। इसमें 1st और 2nd सेमेस्टर की एडमिशन, रजिस्ट्रेशन, क्लासेज शुरू होने और परीक्षाओं की तारीखें दी गई हैं। छात्र एडमिशन और अन्य तिथियों की जानकारी के लिए नोटिस देख सकते हैं।"
    },
+   "dtry": 1,
+   "durl": "https://rpcau.ac.in/wp-content/uploads/2025/11/IMG_20251112_0002.pdf",
    "dv": 2
   },
   {
@@ -1474,13 +1474,13 @@
    "region": "Bihar",
    "uni": "RPCAU Pusa",
    "added": 1796579677,
-   "dtry": 1,
-   "durl": "https://rpcau.ac.in/advt-no-rpcau-02-2026-dated-24-01-2026-for-the-post-of-assistant-registrar-deputation-and-medical-officer-t-6-direct/",
    "d": {
     "post_name": "Assistant Registrar, Medical Officer (T-6)",
     "selection": "Written Examination और Interview",
     "summary": "RPCAU ने विज्ञापन संख्या RPCAU/02/2026 के तहत Assistant Registrar और Medical Officer (T-6) पदों के लिए Written Examination और Interview की घोषणा का नोटिस जारी किया है। 24-09-2026 को इससे संबंधित पब्लिक नोटिस जारी हुआ था। उम्मीदवार संबंधित अपडेट आधिकारिक पोर्टल पर देख सकते हैं।"
    },
+   "dtry": 1,
+   "durl": "https://rpcau.ac.in/advt-no-rpcau-02-2026-dated-24-01-2026-for-the-post-of-assistant-registrar-deputation-and-medical-officer-t-6-direct/",
    "dv": 2
   },
   {
@@ -1493,12 +1493,12 @@
    "region": "Bihar",
    "uni": "RPCAU Pusa",
    "added": 1796579677,
-   "dtry": 1,
-   "durl": "https://rpcau.ac.in/advertisement-notice-for-the-post-of-srf-and-yp-ii-against-advertisement-no-09-cont-rpcau-2023-dated-02-12-2023/",
    "d": {
     "post_name": "SRF और YP-II",
     "summary": "डॉ. राजेंद्र प्रसाद केंद्रीय कृषि विश्वविद्यालय ने SRF और YP-II पदों के लिए विज्ञापन जारी किया है। विज्ञापन संख्या 09/Cont./RPCAU/2023 दिनांक 02-12-2023 है। उम्मीदवार आवेदन फॉर्म MS-WORD या PDF फॉर्मेट में देख सकते हैं।"
    },
+   "dtry": 1,
+   "durl": "https://rpcau.ac.in/advertisement-notice-for-the-post-of-srf-and-yp-ii-against-advertisement-no-09-cont-rpcau-2023-dated-02-12-2023/",
    "dv": 2
   },
   {
@@ -1669,6 +1669,43 @@
    "durl": "https://www.dduguadmission.in/pdf-files/spot-bsc-ag.jpeg"
   },
   {
+   "id": "3bdda1eb72",
+   "title": "कृषि अनुसंधान अधिकारी भर्ती; अंकुर को पहली रैंक",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQejlpMmtPN1F0X2pvU0lGRkFTYjZzVElRTUpRaDlHbzhJSGN2NjExYmdYal9FenQxenRLR1NQSkQ4VWNXdzVrYnNWVElPejFIREhQdU1Gbm4xWTl5QnhrSDN1SUowYkRQVHZwLXZqOUgwMi1EX0pSRTB0TFExdFVFVHdUWXlPcjdOTzRMUnRCcU4wZEZ3SF9DZ3JmY3BZSDAzSm55eDJCRm5udmpHX2hPTENUUXpLM184bHlibXdWcGJ1M3hPYnBqbU52NGg0SWV1bnpuanJLNjlGVEHSAeABQVVfeXFMUDB2YkxFNVBCMEtFa1ZmM3dCemx2NlZPcjc2NV93dkhHTFAyZnptNEM5cnE3bHRzN0F3alpwNmVpbnhfXzJxRDdtLVdJMVpwMmt0emloYVVteGZHbVBmVkIxX3lRZGR3bXVLYTJ0dE9ZYm9vS29EckI5TnRFYVJJQ3YwdndOT1JtZHUwbkxQTGp5b2I3MGFBXzkwTTUyeFRTSHg2NldNbVpING96ZFV3XzJhWFE4XzZZN1ZXbThzU1lvU3hMXzlzMnRqcEtRRlQtZ3JSM1UxQ2JmZGlVWWJmWHE?oc=5",
+   "source": "Dainik Bhaskar",
+   "ts": 1796601600,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1796602586,
+   "dtry": 1,
+   "durl": "https://www.bhaskar.com/local/rajasthan/churu/sujangarh/news/agricultural-research-officer-recruitment-ankur-gets-first-rank-dbp-139909069.html",
+   "d": {
+    "summary": "यह समाचार कृषि अनुसंधान अधिकारी भर्ती और अंकुर को पहली रैंक मिलने के बारे में है। स्रोत में इस भर्ती से संबंधित कोई अन्य आधिकारिक विवरण या तिथियां नहीं दी गई हैं।"
+   },
+   "dv": 2
+  },
+  {
+   "id": "64f79a7c4e",
+   "title": "कृषि विभाग भर्ती परीक्षा, विभिन्न पदों के लिए मुख्य सूची जारी की",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNQ0JjWDJGR0VpamR6WGotRGRqS3hQQ0Nvdko5S0ZERE9QcVJRNjJaXzlNWlVfX0Z2eWNYekRPcUYzUlJhZzBDWm9LYnVQNFZXLUxVZElrY09NdktRSVEyUmQ0MmtUdkdKcFNtZ3dyNVFnZTdiQ1BGcDkxMFViRnZqU1dkZDdVekRLcGh2cFd2clBVek9KVTAtcGhNa3pYdHdpaU40ZmVoWmRoalZWMjdlTGIxVXN6a0tJYVhvS1Q2UzlXdF9nYUtDbDhaSmZicTdUcE9ESXNLLUs4aDNCaXhF0gHkAUFVX3lxTE83TWdoem14a3B5LU9BNkZnQ00xbFlsQ3c5MkV5QThfeXdSLTdTQW1CYl9uU3QwaGxZNXNtWEsyR3dZSXhweEdPaTBWblcxN0tmQkJLSmRGQ2JXRWZXc1dWcU5BV2hsakNKdmVLV1Y1SDNkV2d2QlU1Y3RadUhLeDRGN3lkYndNSWgtNTlDb2JlcWozV25QTDMxdnlJdkpiVFUyRHNTM0RLSEdFcGJiYVA0bVVDNjM4MEFMZkFVX045ajRDYVdkcVU1T0hhN3VLbW9qNi13b2taSUtTdF9XZW0yVXdVYQ?oc=5",
+   "source": "Dainik Bhaskar",
+   "ts": 1796561080,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1796435384,
+   "d": {
+    "post_name": "एग्रीकल्चर रिसर्च ऑफिसर व विभिन्न पद",
+    "result_date": "मुख्य सूची जारी",
+    "selection": "पात्रता जांच एवं दस्तावेज सत्यापन",
+    "summary": "राजस्थान लोक सेवा आयोग ने कृषि विभाग भर्ती परीक्षा 2024 के विभिन्न पदों की मुख्य सूची जारी कर दी है। यह परिणाम पात्रता जांच और दस्तावेज सत्यापन के बाद एग्रीकल्चर रिसर्च ऑफिसर आदि पदों के लिए निकाला गया है। विस्तृत जानकारी आयोग की आधिकारिक वेबसाइट पर उपलब्ध है।"
+   },
+   "dtry": 1,
+   "durl": "https://www.bhaskar.com/local/rajasthan/ajmer/news/agriculture-department-recruitment-exam-main-list-released-for-various-posts-dbp-139889745.html",
+   "dv": 2
+  },
+  {
    "id": "6294c2a98d",
    "title": "ASRB Recruitment 2026: कृषि विज्ञान केंद्रों में टेक्निकल के 1393 पदों की भर्ती के लिए आवेदन की अंतिम तिथि करी",
    "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQTFd1TUZMUWJWZFo2LWh3OHBITmxtU2E5MG1kZHN2X3BqemswRHJ5MkVvTG1OS0w0TmNfUm5zNUpibGg2TDJIS0VQcWZPbklwc2EwSzNIaTJOMFVZNnI3bVo3Rmc2LVJ5VWpxaHJCTzZrVjVRblh1OUtFTXU0Um5hSVFJLTB3T2N5aDRIUXRzM2toLU5CblFfTERZZU5YOG1fNnUtSjNaWE9QQnZpTlpxREctbXY2QjRGcVRVc29uSlRxUGIwdUhZVDBjTG1QMGVpbVZaMUxncUFNTGNIN3NUY280RHBscFNmdVRXc19iLVfSAfYBQVVfeXFMTzI1NmpZTFRxVl9fLUJ6Wmc2ZVpYc3NTaHdES2lJampIN1JlSFVXZUVZbDhjaGw3cTR3LTNQMUJza2FFdzdkYl90amhPYUh2cjZvU1pnMTJuMW5Cbjd0S1o1RG5YMy01eFFMZHg0U2ZPbVJJSzN2cjJnUzBWTGpkeGFPbG1YQ3Jmck02bUpRX2pkU2s4eXZHeGtGM09CQWZvODBPeG5USS1zQWk0V0hraGF2OU5aZ09TeEU4cmZRcHNNd2lNRkl4SWhGbFJ5OV9PbVlCSWJfcWpwUUVWSFVuV05mNGloUjMwNFZtRE9PbzVKam9zNU1n?oc=5",
@@ -1721,7 +1758,7 @@
   {
    "id": "19e27a9985",
    "title": "CSIR NET Admit Card 2026 at csirnet.nta.nic.in: Download December Exam Hall Ticket PDF- Link Active Shortly",
-   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSkVHUXZNaHAyUzk1SGpUVS0ycVNWb21fZ0NfNVhJM1h6dFF2eUIyT0M0dHAtcGJsOURMc05BQnJHX08yRHZkeTZiZWtKZU9lZFhJYnhhcnVRYXNaSHVCSFNUc1ZKSFA1OUFHcW5oZ0VYTDg3aTVPeU9CcmZNdGZxLThaTWhzYU9HNnh6SlBYUmFjZUtKelZOV0E2TmcwYXFOWWdGZGJzMVNsZFpCR3RwZFNaQXJkaVd1VTByeUhjXzBDVDhkR21JYXlKdGRHb3BvVDZKRldn0gHWAUFVX3lxTE9KRUdRdk1ocDJTOTVIalRVLTJxU1ZvbV9nQ181WEkzWHp0UXZ5QjJPQzR0cC1wYmw5RExzTkFCckdfTzJEdmR5NmJla0plT2VkWElieGFydVFhc1pIdUJIU1RzVkpIUDU5QUdxbmhnRVhMODdpNU95T0JyZk10ZnEtOFpNaHNhT0c2eHpKUFhSYWNlS0p6Vk5XQTZOZzBhcU5ZZ0ZkYnMxU2xkWkJHdHBkU1pBcmRpV3VVMHJ5SGNfMENUOGRHbUlheUp0ZEdvcG9UNkpGV2c?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNUlZsY1FWZTViUl9rT0dIT3UzSWVKR1ZDOUoxOHdERUwyMklsd2dGOFR5azQxOUZSV3ktdXQ5bzlJWm9QOWx6a0lvSkZGRTJpdmloR2FDTjQyeWwyaTJKNEpkT1ZRRDg0ODZVbGFONHFmS1pvM2FJd1BoNl9vWlFrSHNHYU90Z0Y1SkJSVFZ0MkVlNGNNMjAxc0s5dy0xSExSc1ZJb0t2X3ZRMFd4Zm10RUphekZtOXpTYlgtZ2I4N2xyRFNFTWhweXNENXdYc3fSAdYBQVVfeXFMT0pFR1F2TWhwMlM5NUhqVFUtMnFTVm9tX2dDXzVYSTNYenRRdnlCMk9DNHRwLXBibDlETHNOQUJyR19PMkR2ZHk2YmVrSmVPZWRYSWJ4YXJ1UWFzWkh1QkhTVHNWSkhQNTlBR3FuaGdFWEw4N2k1T3lPQnJmTXRmcS04Wk1oc2FPRzZ4ekpQWFJhY2VLSnpWTldBNk5nMGFxTllnRmRiczFTbGRaQkd0cGRTWkFyZGlXdVUwcnlIY18wQ1Q4ZEdtSWF5SnRkR29wb1Q2SkZXZw?oc=5",
    "source": "Jagran Josh",
    "ts": 1796541181,
    "tag": "Admit Card",
@@ -1765,6 +1802,26 @@
    "dv": 2
   },
   {
+   "id": "6011e7f107",
+   "title": "UGC NET उम्मीदवार ध्यान दें ! इस दिन आएगी सिटी स्लिप, परीक्षा की तारीख भी तय",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBtRDR5eGtka3FfMjRxY19WdW5jMDE5LUFqakh6aHZ6NFAwcUxWZjlxWWZKdUVZN3ZfZXRiallhQnMyUWY5NzhCdFVaeXJrU2h0TmpCN2EzSHZCaThuS2NxRDVVZ2ZMSkFpemtMN3EtcE1fckFLM0Q4cXhGWVRYalE?oc=5",
+   "source": "ChetnaManch",
+   "ts": 1796531776,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796602586,
+   "dtry": 1,
+   "durl": "https://chetnamanch.com/national/ugc-net-december-2026-city-slip-exam-date",
+   "d": {
+    "post_name": "UGC NET दिसंबर 2026",
+    "admit_card": "सिटी स्लिप: 23-11-2026, एडमिट कार्ड: 07-12-2026",
+    "exam_date": "14-12-2026 से 21-12-2026",
+    "summary": "NTA द्वारा UGC NET दिसंबर 2026 की सिटी इंटिमेशन स्लिप 23 नवंबर 2026 को जारी की जाएगी। परीक्षा के लिए एडमिट कार्ड 7 दिसंबर 2026 को जारी होगा। परीक्षा 14 दिसंबर से 21 दिसंबर 2026 तक आयोजित की जाएगी। अभ्यर्थी अपडेट के लिए आधिकारिक वेबसाइट चेक करते रहें।"
+   },
+   "dv": 2
+  },
+  {
    "id": "19fb761820",
    "title": "ASRB Recruitment 2026: 1393 पदों पर भर्ती, ऑनलाइन फॉर्म शुरू",
    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaDg5QU95RTdTRlhUb2tfemFUZEtyYzl3UktjNG84NjFIenZGd2ZqSFdWNTRwYUswdlhMZXY4SENzb1J1am8zQ2pOUFMwMWxOcWo0MFpwdThRLUgyU3NwNDl4cXBQSTRRRHIzRGM2S0t4U2loblJYUmV2VXp0bXdOVGl3eV9XQ010ZHpMM0gwVEZueWgtaDFSaXFGVG9mdlBrNVlNTFBrUTPSAa4BQVVfeXFMTzNFV1NJSHhuQkdXeDN6S1N3QWFUZEl5ZmY3eUI3dXFXc1NWOFFWUUN0VmJFbVJVZll0N0dzRkltM2YtVWVxTDFoODNCRXdqemd0X3VGbVotSGs1a0pQY3BkUExoTFdXam1GdDMzeFFMM096RThjMjJzc1lMNzNUc0NCV3JndUJpMDZscFQ4YUMxM0NPYndCM1RUMHJ1LW1qY29zSzZaWEZRNzBIU1V3?oc=5",
@@ -1782,6 +1839,25 @@
    },
    "dtry": 1,
    "durl": "https://www.prabhatkhabar.com/education/job-openings/asrb-ta-sta-recruitment-2026-1393-posts-apply-online",
+   "dv": 2
+  },
+  {
+   "id": "7490c6c965",
+   "title": "कृषि विभाग के 10 श्रेणियों के पदों की मुख्य सूची जारी",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOEQzT18zVkpjNl80aFpVVmotS1ZOV2xHSkg0d2tQUXJKXzlZc2ZZTWNqOURZTDFRVzduUXhxV2RyY0x2b1ZvMTVQb0hZbkZFTmZuSlJuYzBkZEdKdlJjZjZTY1ZQNmNtb2RHTEplUHZuZmtiS0hnQ09jVTlqLUJHb1VENFVJTjRmYzJPSTgxY0M3RENsbjJweWh3T2EybFZKUzRiSTl3ZVVWZDZTNEJhRTNFampNc1liVWg1N2dSdzhkZVNWTzBQc0xJZnZvdkVQek92X3VGN03SAd4BQVVfeXFMTUVLNkZ1Ni0xOVJQamFJWmN2alh4dlZXMUJMTGl3VV9IdENhOXBqM0NQZnF0VENVQzFBNlhCdDlKc2NYRDQ5aHhxWFJxMU04QWtocjFMMXVKODhISF93NGwxM3ZRZDBLc1R4MGdTd015STZlYS16eVJTeTFvUmFNOTNocGZVYzdBSWlFWVQ2a1Y5dWt4YU00dXd3RGd4Wk5Odnd0UUIxMl96ZWtQb0ZWSndHa0M0OHdvd1JpX0ZmQkJQWHJWeHR1ZU14X2p1eEpOOEFCdF9Xa2tHd1FiZ0h3?oc=5",
+   "source": "Dainik Bhaskar",
+   "ts": 1796520154,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1796435384,
+   "d": {
+    "post_name": "एग्रीकल्चर रिसर्च ऑफिसर, असिस्टेंट एग्रीकल्चर रिसर्च ऑफिसर",
+    "result_date": "जारी (मुख्य सूची जारी)",
+    "summary": "आरपीएससी ने कृषि विभाग भर्ती-2024 की 10 श्रेणियों के पदों की मुख्य सूची जारी कर दी है। इसमें एग्रीकल्चर रिसर्च ऑफिसर के हॉर्टिकल्चर में 2, एंटोमोलॉजी में 5 और केमिस्ट्री में 9 अभ्यर्थी सफल रहे हैं। इसके अलावा प्लांट पैथोलॉजी में 2 और एग्रोनॉमी में 5 अभ्यर्थी सफल घोषित किए गए हैं।"
+   },
+   "dtry": 1,
+   "durl": "https://www.bhaskar.com/local/rajasthan/jaipur/news/main-list-of-10-categories-of-posts-of-agriculture-department-released-dbp-139890104.html",
    "dv": 2
   },
   {
@@ -2051,45 +2127,6 @@
    "dv": 2
   },
   {
-   "id": "64f79a7c4e",
-   "title": "कृषि विभाग भर्ती परीक्षा, विभिन्न पदों के लिए मुख्य सूची जारी की",
-   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNQ0JjWDJGR0VpamR6WGotRGRqS3hQQ0Nvdko5S0ZERE9QcVJRNjJaXzlNWlVfX0Z2eWNYekRPcUYzUlJhZzBDWm9LYnVQNFZXLUxVZElrY09NdktRSVEyUmQ0MmtUdkdKcFNtZ3dyNVFnZTdiQ1BGcDkxMFViRnZqU1dkZDdVekRLcGh2cFd2clBVek9KVTAtcGhNa3pYdHdpaU40ZmVoWmRoalZWMjdlTGIxVXN6a0tJYVhvS1Q2UzlXdF9nYUtDbDhaSmZicTdUcE9ESXNLLUs4aDNCaXhF0gHkAUFVX3lxTE83TWdoem14a3B5LU9BNkZnQ00xbFlsQ3c5MkV5QThfeXdSLTdTQW1CYl9uU3QwaGxZNXNtWEsyR3dZSXhweEdPaTBWblcxN0tmQkJLSmRGQ2JXRWZXc1dWcU5BV2hsakNKdmVLV1Y1SDNkV2d2QlU1Y3RadUhLeDRGN3lkYndNSWgtNTlDb2JlcWozV25QTDMxdnlJdkpiVFUyRHNTM0RLSEdFcGJiYVA0bVVDNjM4MEFMZkFVX045ajRDYVdkcVU1T0hhN3VLbW9qNi13b2taSUtTdF9XZW0yVXdVYQ?oc=5",
-   "source": "Dainik Bhaskar",
-   "ts": 1796428800,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1796435384,
-   "d": {
-    "post_name": "एग्रीकल्चर रिसर्च ऑफिसर व विभिन्न पद",
-    "result_date": "मुख्य सूची जारी",
-    "selection": "पात्रता जांच एवं दस्तावेज सत्यापन",
-    "summary": "राजस्थान लोक सेवा आयोग ने कृषि विभाग भर्ती परीक्षा 2024 के विभिन्न पदों की मुख्य सूची जारी कर दी है। यह परिणाम पात्रता जांच और दस्तावेज सत्यापन के बाद एग्रीकल्चर रिसर्च ऑफिसर आदि पदों के लिए निकाला गया है। विस्तृत जानकारी आयोग की आधिकारिक वेबसाइट पर उपलब्ध है।"
-   },
-   "dtry": 1,
-   "durl": "https://www.bhaskar.com/local/rajasthan/ajmer/news/agriculture-department-recruitment-exam-main-list-released-for-various-posts-dbp-139889745.html",
-   "dv": 2
-  },
-  {
-   "id": "7490c6c965",
-   "title": "कृषि विभाग के 10 श्रेणियों के पदों की मुख्य सूची जारी",
-   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOEQzT18zVkpjNl80aFpVVmotS1ZOV2xHSkg0d2tQUXJKXzlZc2ZZTWNqOURZTDFRVzduUXhxV2RyY0x2b1ZvMTVQb0hZbkZFTmZuSlJuYzBkZEdKdlJjZjZTY1ZQNmNtb2RHTEplUHZuZmtiS0hnQ09jVTlqLUJHb1VENFVJTjRmYzJPSTgxY0M3RENsbjJweWh3T2EybFZKUzRiSTl3ZVVWZDZTNEJhRTNFampNc1liVWg1N2dSdzhkZVNWTzBQc0xJZnZvdkVQek92X3VGN03SAd4BQVVfeXFMTUVLNkZ1Ni0xOVJQamFJWmN2alh4dlZXMUJMTGl3VV9IdENhOXBqM0NQZnF0VENVQzFBNlhCdDlKc2NYRDQ5aHhxWFJxMU04QWtocjFMMXVKODhISF93NGwxM3ZRZDBLc1R4MGdTd015STZlYS16eVJTeTFvUmFNOTNocGZVYzdBSWlFWVQ2a1Y5dWt4YU00dXd3RGd4Wk5Odnd0UUIxMl96ZWtQb0ZWSndHa0M0OHdvd1JpX0ZmQkJQWHJWeHR1ZU14X2p1eEpOOEFCdF9Xa2tHd1FiZ0h3?oc=5",
-   "source": "Dainik Bhaskar",
-   "ts": 1796428800,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1796435384,
-   "d": {
-    "post_name": "एग्रीकल्चर रिसर्च ऑफिसर, असिस्टेंट एग्रीकल्चर रिसर्च ऑफिसर",
-    "result_date": "जारी (मुख्य सूची जारी)",
-    "summary": "आरपीएससी ने कृषि विभाग भर्ती-2024 की 10 श्रेणियों के पदों की मुख्य सूची जारी कर दी है। इसमें एग्रीकल्चर रिसर्च ऑफिसर के हॉर्टिकल्चर में 2, एंटोमोलॉजी में 5 और केमिस्ट्री में 9 अभ्यर्थी सफल रहे हैं। इसके अलावा प्लांट पैथोलॉजी में 2 और एग्रोनॉमी में 5 अभ्यर्थी सफल घोषित किए गए हैं।"
-   },
-   "dtry": 1,
-   "durl": "https://www.bhaskar.com/local/rajasthan/jaipur/news/main-list-of-10-categories-of-posts-of-agriculture-department-released-dbp-139890104.html",
-   "dv": 2
-  },
-  {
    "id": "c704eb5116",
    "title": "UGC NET December 2026 Exam Schedule Out, Subject & Shift Wise Exam Date",
    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDUmJjeHRWSG4tZ09YbVlVWWpoTTZKR0pOLWpNV2NSRVhIT25aQm9UMnNRSURpRVBRSXluTnpScVJOenprTnp4SU1iOTVvYWNTaTZxbVA4bUhRZUNiNUVkOE9wNGwxR19fc3BIcEdOdm5vT09EZ1Zhaw?oc=5",
@@ -2333,8 +2370,6 @@
    "region": "",
    "uni": "",
    "added": 1796579677,
-   "dtry": 1,
-   "durl": "https://competition.careers360.com/hi/articles/ugc-net-syllabus",
    "d": {
     "post_name": "यूजीसी नेट 2026 (UGC NET 2026)",
     "admit_card": "सिटी इंटिमेशन स्लिप जारी",
@@ -2344,6 +2379,8 @@
     "official_site": "ugcnet.nta.ac.in",
     "summary": "एनटीए ने यूजीसी नेट 2026 के लिए पेपर 1 और 2 का विस्तृत सिलेबस जारी किया है। यूजीसी नेट दिसंबर 2026 परीक्षा 14 से 21 नवंबर 2026 तक आयोजित की जाएगी। इसके लिए सिटी इंटिमेशन स्लिप जारी हो चुकी है। अभ्यर्थी आधिकारिक वेबसाइट ugcnet.nta.ac.in से सिलेबस पीडीएफ डाउनलोड कर सकते हैं।"
    },
+   "dtry": 1,
+   "durl": "https://competition.careers360.com/hi/articles/ugc-net-syllabus",
    "dv": 2
   },
   {
@@ -2729,28 +2766,6 @@
    "dv": 2
   },
   {
-   "id": "aee62b99e0",
-   "title": "UGC NET December 2026: UGC NET December 2026 subject wise date sheet released, know when the subject exam will be conducted.",
-   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQb3BhNXRqVENuZmVkRmRfcWxmMzFxUzZzd1pFWk1tWWZKTkZScW5RRXJSdHFZRUsyMExJSEY2NVRyeW5IUXRhbjBzZ2xuaUJ1WFN6OW1YRlJHcXdzQ1NCcG95WkxPYWpGWEFCUThyWXd5R3R5dWtXb2c4OWk0WU0tbTNpRkVCR1F5UGJoeWRTbFhDY1J2Q2xlQllvTUpsbDNDSm5maktuYVlvTy1ZTzFkYWJIMXlZOS1BemV4cm1EZjIteVZDZnlyZTBHYV81eEpJNngtODRXbU5BZVdqRFdoYWo1eFI?oc=5",
-   "source": "Speaks Media",
-   "ts": 1796178633,
-   "tag": "Exam Date",
-   "region": "",
-   "uni": "",
-   "added": 1796321602,
-   "d": {
-    "post_name": "UGC NET December 2026",
-    "admit_card": "21 days before exam",
-    "exam_date": "14-12-2026 to 18-12-2026 and 21-12-2026",
-    "selection": "Computer-Based Test (CBT)",
-    "syllabus": "History | Public administration | Education | Commerce | Geography | Hindi | Law | Economics | Sociology",
-    "summary": "NTA ने UGC NET December 2026 परीक्षा की विषयवार डेट शीट जारी कर दी है। परीक्षा 14 से 18 दिसंबर और 21 दिसंबर 2026 को दो शिफ्टों में आयोजित होगी। परीक्षा शहर की पर्ची परीक्षा से 21 दिन पहले उपलब्ध होगी। उम्मीदवार आधिकारिक वेबसाइट पर अपनी परीक्षा तिथि और शिफ्ट की जाँच करें।"
-   },
-   "dtry": 1,
-   "durl": "https://speaks.co.in/career/ugc-net-december-2026-ugc-net-december-2026-subject-wise-date-sheet-released-know-when-the-subject-exam-will-be-conducted/",
-   "dv": 2
-  },
-  {
    "id": "e43c62bf34",
    "title": "Candidates submit memorandum to Gehlot over delay in agriculture supervisor recruitment",
    "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNSXdpRU9CeThSMU56OFduQUp6cUhnc01aaE5KUjllek9TQmRGaUl6SWlKTWZEbVlHRGtkZ1JfQm9vRl8taFpJSmFMWHlWSFBxV3lRaVpHdG9DMHVxQUNodC05ZHZRV2NYU1JoSnVCT3pvSnR3MDdlamRDUHAzYlRJdkU1TTZXRmlOUFRvUUYyN3UtZ1dxNWtTNkJISFBaMlUtVkoxOGdrZllMRW1uX21UMHhqa2NwLVVtSHBLSjZEeEpRNjNwSldSOEcwVm5zSG1NcjF0UGY0U1ZqVTNCUzN0VU9HallfQ2hIWnhXaWRSTThyaWPSAfgBQVVfeXFMTms5SFl3S2F0Xy10U1JrOGtfSkpWMW9qbGxNUHROOUREeXV4dFViUE9xUWxVMVB0WE5BM0l2amxFZ2QtYkVZRGZhSmhuQVFfQko4WE9RZ3BaVXUyekx1LTRzV2NmVXA5NG94UnBYTTZ5YjM3OWhBQ0N1R084cm9Xc1liWUpZRDJDT2NYOGNfR0pXMlhPR2lITkhoY0FXTy1BVzQ2aGxXdk1WcnNtejRBMHRnWjNTOEhxdDNid21FU05WWUtpU2xBRlljSFZLWXBLQUU0amVtZFA1VEJUclEzb2drSkdNa01FTjlHdXVON2dyYUhnX0l5NzY?oc=5",
@@ -2909,6 +2924,29 @@
    "dv": 2
   },
   {
+   "id": "94677e115f",
+   "title": "CSIR NET City Intimation Slip 2026 Out, Check Your Exam City and Location",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQS1BhaFVVNHZKYXNDQnNvYnp1R2lpeE9BekF4VzlSQlZ2QkpZQnRxbVBvUm9nSm9pa3pPYmhoV2tqV3h2NHdWTlktQktwYk5Zd0RzS3Q3aGJjTzhRR2FuZDdYVFJRNFhRZEVjeTNzQ0pIWUpoc3BUNG8tOTcwVVJSSlhHYmVpeF9odDR2MGRyUQ?oc=5",
+   "source": "Adda247",
+   "ts": 1796112000,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1796579677,
+   "dtry": 2,
+   "durl": "https://www.adda247.com/teaching-jobs-exam/csir-ugc-net-city-intimation-slip-2026-out/",
+   "d": {
+    "post_name": "Joint CSIR-NET December 2026",
+    "admit_card": "27-11-2026 (City Slip Released)",
+    "exam_date": "19, 22 एवं 27-12-2026",
+    "selection": "Computer-Based Test (CBT)",
+    "exam_pattern": "CBT मोड, दो शिफ्ट्स (सुबह 9 से 12 और दोपहर 3 से 6)",
+    "official_site": "csirnet.nta.nic.in",
+    "summary": "NTA ने Joint CSIR-NET December 2026 परीक्षा के लिए City Intimation Slip जारी कर दी है। परीक्षा 19, 22 और 27 दिसंबर 2026 को CBT मोड में आयोजित होगी। अभ्यर्थी अपने Application Number और Password का उपयोग करके पोर्टल से अपना परीक्षा शहर चेक कर सकते हैं।"
+   },
+   "dv": 2
+  },
+  {
    "id": "26562d2df9",
    "title": "PSSSB Veterinary Inspector Final Result 2026 Out, Download Final Merit List PDF",
    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZ3ZyM0JpWWxOcDU4WkhNWXl6VTBtdG9EU2FmenJZS3djQkVIazVBWF9Ea1RGRmFKeGU0TDFPWlR4akRadDg4a2d4b1I4T2hBUURwYnFKRXlKWktIckR2RUZPTXBqbU1iMUlvaWNOeXloWl9tVWVqdlcwUm5BczN5aXRR?oc=5",
@@ -2930,18 +2968,6 @@
    "dtry": 2,
    "durl": "https://www.adda247.com/exams/punjab/psssb-veterinary-inspector-result-2026/",
    "dv": 2
-  },
-  {
-   "id": "94677e115f",
-   "title": "CSIR NET City Intimation Slip 2026 Out, Check Your Exam City and Location",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQS1BhaFVVNHZKYXNDQnNvYnp1R2lpeE9BekF4VzlSQlZ2QkpZQnRxbVBvUm9nSm9pa3pPYmhoV2tqV3h2NHdWTlktQktwYk5Zd0RzS3Q3aGJjTzhRR2FuZDdYVFJRNFhRZEVjeTNzQ0pIWUpoc3BUNG8tOTcwVVJSSlhHYmVpeF9odDR2MGRyUQ?oc=5",
-   "source": "Adda247",
-   "ts": 1796112000,
-   "tag": "Admit Card",
-   "region": "",
-   "uni": "",
-   "added": 1796579677,
-   "dtry": 1
   },
   {
    "id": "96c66580b9",
@@ -3257,6 +3283,25 @@
    "dv": 2
   },
   {
+   "id": "a8a44c47c1",
+   "title": "पशुपालन भर्ती घोटाले में ईडी की जांच तेज, पूर्व IAS योगेश कुमार से जेल में होगी पूछताछ",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMFlYV09NSVVnQmhvX2pYelZHcE5La05qanFfMTRCWVY3ZUF5by1KVDJzNmN0d1I5cXJNLXBFYkx3aEVXajloU3lvbmIyekItd0NXVVVhZGFwVkM2Z3ZtcHF3TGdlY2ZscnJKekpVWkpQSTAzNFUwUkZkalJoNVdfVmRHaHZoUmhlZGE4WFZ1VFE2NDV5SXp6RUNxSkFCcF9EQnNVMC1CUG8zUHNOTlc4T3hsS1BqV2dwTnF5clh6cTN5VC1zcElqX256bEpuX2UyOHc?oc=5",
+   "source": "Jagran",
+   "ts": 1795852800,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1795838092,
+   "d": {
+    "post_name": "पशुधन प्रसार अधिकारी",
+    "total_posts": "1198",
+    "summary": "पशुपालन विभाग भर्ती घोटाले में ईडी ने जांच तेज कर दी है। पूर्व आईएएस योगेश कुमार से जेल में पूछताछ की जाएगी। यह मामला वर्ष 2014 के 1,198 पशुधन प्रसार अधिकारी पदों की भर्ती से संबंधित है।"
+   },
+   "dtry": 1,
+   "durl": "https://www.jagran.com/uttar-pradesh/lucknow-city-ed-to-question-yogesh-kumar-in-jail-in-animal-husbandry-recruitment-scam-40450904.html",
+   "dv": 2
+  },
+  {
    "id": "3bbc1cd1c9",
    "title": "स्कूल लेक्चरर कृषि भर्ती-2025 का परिणाम जारी, 552 में से 48 पद ही भरे, जानिए कट ऑफ और चयनित रोल नंबर",
    "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPOHhvZW1uSlVZZzRZX3NTcmRNVDNMVDhsUFZnYlJOTDJZMWlwUFA1ZEFvMDA3R0hRUU1tbUJsUkNqRl9sdTVrUnJiYXNwVENISzRwSUdxY19QbVFCYWQ3cXlETHlqVnVzTVg4OXRaUmZMME00M3ZoZTBrYUZvSFdKYldhREIyanJjc1FhaERIcEJINi0yZW5pZFhZdnhKR0RMVDBjOEZGVWNUcy1zT0hJaFF0MmhhSm4wM0hSb2xxMHY0ZjFZTzRXU1FaWU5aYnRWcjBCWm1MZ9IB1wFBVV95cUxPOHhvZW1uSlVZZzRZX3NTcmRNVDNMVDhsUFZnYlJOTDJZMWlwUFA1ZEFvMDA3R0hRUU1tbUJsUkNqRl9sdTVrUnJiYXNwVENISzRwSUdxY19QbVFCYWQ3cXlETHlqVnVzTVg4OXRaUmZMME00M3ZoZTBrYUZvSFdKYldhREIyanJjc1FhaERIcEJINi0yZW5pZFhZdnhKR0RMVDBjOEZGVWNUcy1zT0hJaFF0MmhhSm4wM0hSb2xxMHY0ZjFZTzRXU1FaWU5aYnRWcjBCWm1MZw?oc=5",
@@ -3303,25 +3348,6 @@
    "dv": 2
   },
   {
-   "id": "a8a44c47c1",
-   "title": "पशुपालन भर्ती घोटाले में ईडी की जांच तेज, पूर्व IAS योगेश कुमार से जेल में होगी पूछताछ",
-   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMFlYV09NSVVnQmhvX2pYelZHcE5La05qanFfMTRCWVY3ZUF5by1KVDJzNmN0d1I5cXJNLXBFYkx3aEVXajloU3lvbmIyekItd0NXVVVhZGFwVkM2Z3ZtcHF3TGdlY2ZscnJKekpVWkpQSTAzNFUwUkZkalJoNVdfVmRHaHZoUmhlZGE4WFZ1VFE2NDV5SXp6RUNxSkFCcF9EQnNVMC1CUG8zUHNOTlc4T3hsS1BqV2dwTnF5clh6cTN5VC1zcElqX256bEpuX2UyOHc?oc=5",
-   "source": "Jagran",
-   "ts": 1795831140,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1795838092,
-   "d": {
-    "post_name": "पशुधन प्रसार अधिकारी",
-    "total_posts": "1198",
-    "summary": "पशुपालन विभाग भर्ती घोटाले में ईडी ने जांच तेज कर दी है। पूर्व आईएएस योगेश कुमार से जेल में पूछताछ की जाएगी। यह मामला वर्ष 2014 के 1,198 पशुधन प्रसार अधिकारी पदों की भर्ती से संबंधित है।"
-   },
-   "dtry": 1,
-   "durl": "https://www.jagran.com/uttar-pradesh/lucknow-city-ed-to-question-yogesh-kumar-in-jail-in-animal-husbandry-recruitment-scam-40450904.html",
-   "dv": 2
-  },
-  {
    "id": "cfc06c7faf",
    "title": "Punjab Agriculture Department announces latest jobs: Apply now!",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9oNWt2NlBKaGR2RTRwM3YzeXZ5ak1welgyZHluRUZfaWFFdVByWFdSX21Ock1hcFhQWWctNS1NVXhGY3EyMEp4LWZsOG1pdTVzaE94SDNjR0c1WTZUZFVMemZNb2MyVnRnRjFvby1mVFQ3X2tx?oc=5",
@@ -3343,32 +3369,6 @@
    },
    "dtry": 1,
    "durl": "https://thepakistanconnect.com/punjab-agriculture-department-jobs/",
-   "dv": 2
-  },
-  {
-   "id": "b52066bd8a",
-   "title": "ICAR-CIBA Young Professional Recruitment 2026 – Apply Online",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVVBXbjZrMDkyOTgwdTB2UWp4a1huVUFuQjV1MjJaWDI5aWtpb21KZlFtckNmdWpIRUE2Y2oxUy0tcVhHd0JTTG5SRzhHNVVRWlA0ZXRuTXNNcE5qRExhcGRJZjRRdXVHaFBXaGtCZ2gzN2NBckhiR21SNzRIM1FSWFkzVURwMXpXbld6QWNYdC1oYzViM0E?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1795786832,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1795816722,
-   "d": {
-    "post_name": "Young Professional II",
-    "total_posts": "2",
-    "qualification": "M.Tech / M.Sc (संबंधित विषय)",
-    "age_limit": "21 से 45 वर्ष",
-    "salary": "Rs. 42,000 प्रति माह",
-    "last_date": "13-12-2026",
-    "selection": "शॉर्टलिस्टिंग और इंटरव्यू (Hybrid Mode)",
-    "how_to_apply": "ciba.res.in/recruitment पर ऑनलाइन आवेदन करें",
-    "official_site": "ciba.res.in",
-    "summary": "ICAR-CIBA ने Young Professional II के 2 पदों के लिए आवेदन आमंत्रित किए हैं। इसके लिए संबंधित विषय में M.Tech या M.Sc पास अभ्यर्थी पात्र हैं। आवेदन करने की अंतिम तिथि 13-12-2026 है। शॉर्टलिस्ट किए गए उम्मीदवारों का चयन हाइब्रिड मोड में इंटरव्यू द्वारा होगा।"
-   },
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/icar-ciba-recruitment-2026-young-professional-3085461",
    "dv": 2
   },
   {
