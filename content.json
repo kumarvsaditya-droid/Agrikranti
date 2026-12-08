@@ -45,12 +45,10 @@
    "id": "fcits",
    "kind": "tests",
    "title": "FCI AG-III (Technical) Agriculture Master Test Series - 10 Full Mock (Phase I + Phase II)",
-   "sub": "Launch Offer: ₹249 की Series सिर्फ ₹149 (8 दिसंबर 2026 तक) · Mock 01-02 आज से Live, 03-10 रोज़ 1 (9 दिसंबर तक) · 5 Phase I + 5 Phase II (Paper I + Paper II) · Agriculture, Botany, Zoology, Computer, Storage + MSP · Hindi + English · हर विकल्प का हल · स्वतंत्र तैयारी मंच, FCI से संबद्ध नहीं · Powered by Aditya Kumar (Gold Medalist)",
+   "sub": "₹249 · Mock 01-02 आज से Live, 03-10 रोज़ 1 (9 दिसंबर तक) · 5 Phase I + 5 Phase II (Paper I + Paper II) · Agriculture, Botany, Zoology, Computer, Storage + MSP · Hindi + English · हर विकल्प का हल · स्वतंत्र तैयारी मंच, FCI से संबद्ध नहीं · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
-   "price": 149,
-   "cover": "FCI<br>AG-III",
-   "mrp": 249,
-   "offerTill": "2026-12-08"
+   "price": 249,
+   "cover": "FCI<br>AG-III"
   },
   {
    "id": "ganna26sol",
@@ -251,7 +249,7 @@
   },
   {
    "id": "fci-ag3",
-   "name": "FCI AG-III (Technical) Master Test Series (Launch Offer ₹149)"
+   "name": "FCI AG-III (Technical) Master Test Series"
   },
   {
    "id": "nrs-sunda",
