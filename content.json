@@ -194,11 +194,22 @@
   {
    "id": "fsots",
    "kind": "tests",
-   "title": "Bihar FSO Test Series (20+ Full Mock Tests)",
-   "sub": "BTSC खाद्य संरक्षा पदाधिकारी · 100 प्रश्न/टेस्ट · रोज़ 2 नए टेस्ट",
+   "title": "Bihar FSO Test Series (10 Full Mock Tests + FREE Notes)",
+   "sub": "BTSC खाद्य संरक्षा पदाधिकारी · 10 Full Mock · 100 प्रश्न/टेस्ट · Complete Notes FREE",
    "pages": 0,
-   "price": 149,
-   "cover": "FSO<br>TESTS"
+   "price": 99,
+   "cover": "FSO<br>TESTS",
+   "mrp": 149
+  },
+  {
+   "id": "fsonotes",
+   "title": "Bihar FSO Complete Notes (Paper 2) - Food Chemistry, Food Microbiology, Food Processing",
+   "sub": "English + हिंदी Bilingual · Unit A, B, C के सभी chapters · Concept tables, Diagrams, Quick Revision One-liners · Bihar FSO Test Series खरीदारों के लिए FREE · Powered by Aditya Kumar (Gold Medalist)",
+   "pages": 171,
+   "price": 0,
+   "cover": "FSO<br>NOTES",
+   "enc": "ebooks/enc/fsonotes.bin",
+   "keyOf": "fsots"
   },
   {
    "id": "fsonotes1",
@@ -282,7 +293,7 @@
   },
   {
    "id": "bihar-fso",
-   "name": "Bihar FSO Test Series"
+   "name": "Bihar FSO Test Series (Offer ₹99)"
   }
  ],
  "banners": [
@@ -353,8 +364,9 @@
    "go": "tests:sugarcane"
   },
   {
-   "img": "img/banner-fso.jpg",
-   "go": "tests:bihar-fso"
+   "img": "img/banner-fso-99.jpg",
+   "go": "tests:bihar-fso",
+   "new": true
   },
   {
    "img": "img/banner-diwali.jpg",
