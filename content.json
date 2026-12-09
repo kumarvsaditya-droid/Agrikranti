@@ -31,7 +31,14 @@
    "pages": 202,
    "price": 11,
    "cover": "UPSSSC<br>SR. INSTR FULL BOOK",
-   "enc": "ebooks/enc/srinst26all.bin"
+   "enc": "ebooks/enc/srinst26all.bin",
+   "parts": [
+    {
+     "title": "हिंदी माध्यम - सम्पूर्ण पुस्तक",
+     "pages": 168,
+     "enc": "ebooks/enc/srinst26all-xmxge1bst.bin"
+    }
+   ]
   },
   {
    "id": "ccijce",
