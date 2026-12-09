@@ -338,7 +338,7 @@ body.ntam{background:#f2f4f7}
 
 <script src="tests.js"></script>
 <script src="tests-ganna.js"></script>
-<script src="tests-fso.js"></script>
+<script src="tests-fso.js?v=2"></script>
 <script src="tests-icar.js"></script>
 <script src="tests-iffco.js"></script>
 <script src="tests-iffco-mains.js"></script>
@@ -428,7 +428,7 @@ function trackOpen(){
 window.addEventListener('appinstalled',function(){ if(!get('inst',0)){ set('inst',1); hit('installs'); } });
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(a) hit('pdf-opens'); });
 
-var SERIES=[{"id": "cci-jce", "name": "CCI JCE 2027 Full Mock Test Series (₹99)"},{"id":"fci-ag3","name":"FCI AG-III (Technical) Master Test Series (Offer ₹99)"},{"id":"nrs-sunda","name":"Nem Raj Sunda Complete Book Test Series (Offer ₹249)"},{"id":"ugc-evs","name":"UGC NET Environmental Science (089) - Dec 2026"},{"id":"iffco-agt","name":"IFFCO AGT 2026 Shift Papers"},{"id":"iffco-mains","name":"IFFCO AGT 2026 Mains Mock Test (₹99)"},{"id":"ganna10","name":"Sugarcane Supervisor - 10 Model Papers"},{"id":"sugarcane","name":"Sugarcane Supervisor Test Series"},{"id":"icar-t3t4","name":"ICAR T-3/T-4 Full Mock"},{"id":"bihar-fso","name":"Bihar FSO Test Series"}];
+var SERIES=[{"id": "cci-jce", "name": "CCI JCE 2027 Full Mock Test Series (₹99)"},{"id":"fci-ag3","name":"FCI AG-III (Technical) Master Test Series (Offer ₹99)"},{"id":"nrs-sunda","name":"Nem Raj Sunda Complete Book Test Series (Offer ₹249)"},{"id":"ugc-evs","name":"UGC NET Environmental Science (089) - Dec 2026"},{"id":"iffco-agt","name":"IFFCO AGT 2026 Shift Papers"},{"id":"iffco-mains","name":"IFFCO AGT 2026 Mains Mock Test (₹99)"},{"id":"ganna10","name":"Sugarcane Supervisor - 10 Model Papers"},{"id":"sugarcane","name":"Sugarcane Supervisor Test Series"},{"id":"icar-t3t4","name":"ICAR T-3/T-4 Full Mock"},{"id":"bihar-fso","name":"Bihar FSO Test Series (Offer ₹99)"}];
 /* ================= helpers ================= */
 var app = document.getElementById('app');
 function safeUrl(u){ u=String(u==null?'':u).trim(); return /^https?:\/\//i.test(u)?u:'#'; }
@@ -669,7 +669,7 @@ function bannerSlides(){
   sl.push('<div class="slide" data-goto="semester" style="background:radial-gradient(120% 140% at 0% 100%,#0f4c45 0%,#121a14 65%)"><div style="font-size:60px;line-height:1">🎓</div><div><h3>Semester Papers</h3><p>B.Sc. Agriculture model paper + gold-medalist style पूरा solution।</p><span class="tag">Free PDF</span></div></div>');
   var paid=EBOOKS.filter(function(b){return b.price&&b.kind!=='tests';})[0];
   sl.push('<div class="slide" data-goto="tests:icar-t3t4" style="background:radial-gradient(120% 140% at 100% 0%,#1d4a22 0%,#121a14 65%)"><div style="font-size:60px;line-height:1">🌾</div><div><h3>ICAR T-3 & T-4 Agriculture</h3><p>10 Full Mock (20 Papers) · Powered by Aditya Kumar (Gold Medalist)</p><span class="tag">Test 01 + T-3 2016 Original Paper + Model Paper (हल सहित PDF) FREE · पूरी Series ₹149</span></div></div>');
-  sl.push('<div class="slide" data-goto="tests:bihar-fso" style="background:radial-gradient(120% 140% at 100% 0%,#5c1a1a 0%,#121a14 65%)"><div style="font-size:60px;line-height:1">🧪</div><div><h3>Bihar FSO Test Series</h3><p>BTSC खाद्य संरक्षा पदाधिकारी · 20+ Full Mock · रोज़ 2 नए टेस्ट</p><span class="tag">पहले 2 टेस्ट FREE</span></div></div>');
+  sl.push('<div class="slide" data-goto="tests:bihar-fso" style="background:radial-gradient(120% 140% at 100% 0%,#5c1a1a 0%,#121a14 65%)"><div style="font-size:60px;line-height:1">🧪</div><div><h3>Bihar FSO Test Series</h3><p>BTSC खाद्य संरक्षा पदाधिकारी · 10 Full Mock · Complete Notes FREE · सिर्फ ₹99</p><span class="tag">पहले 2 टेस्ट FREE</span></div></div>');
   if(paid) sl.push('<div class="slide" data-goto="ebooks" style="background:radial-gradient(120% 140% at 100% 100%,#5c3a00 0%,#141a10 65%)"><div style="font-size:60px;line-height:1">📚</div><div><h3>'+esc(paid.title)+'</h3><p>'+esc(paid.pages)+' पेज · सिर्फ ₹'+paid.price+'</p><span class="tag">अभी खरीदें</span></div></div>');
   return sl;
 }
