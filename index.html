@@ -494,9 +494,9 @@ function curCat(){ var c=get('cat','comp'); return CATS.filter(function(x){retur
 var SV={menu:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg>',
  bell:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>'};
 function topbar(extra){ var c=curCat(), n=(NOTICE?1:0)+jobsNew()+seriesNew().length+(pushNew()?1:0); if(n>9) n='9+';
-  return '<header class="topbar tb2"><div class="in"><button class="hb" data-menu="1" aria-label="Menu">'+SV.menu+'</button><button class="catbtn" data-cat="1"><img src="icons/logo.png" alt=""><span>'+esc(c.name)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9l6 6 6-6z"/></svg></button><div class="sp"></div>'+(extra||'')+'<button class="bell" data-upd="1" aria-label="सूचनाएँ">'+SV.bell+(n?'<i>'+n+'</i>':'')+'</button></div></header>'; }
+  return '<header class="topbar tb2"><div class="in"><button class="hb" data-menu="1" aria-label="Menu">'+SV.menu+'</button><button class="catbtn" data-cat="1"><img src="icons/logo.png" alt=""><span>'+esc(c.name)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9l6 6 6-6z"/></svg></button><div class="sp"></div>'+(extra||'')+installBtnHtml()+'<button class="bell" data-upd="1" aria-label="सूचनाएँ">'+SV.bell+(n?'<i>'+n+'</i>':'')+'</button></div></header>'; }
 document.addEventListener('click',function(e){ if(!e.target.closest) return; var t=e.target.closest('[data-share]'); if(t){ e.preventDefault(); shareApp(); return; }
-  if(e.target.closest('[data-menu]')){ openDrawer(); return; } if(e.target.closest('[data-cat]')){ go('cats'); return; } if(e.target.closest('[data-upd]')){ go('updates'); return; }
+  if(e.target.closest('[data-install]')){ e.preventDefault(); doInstall(); return; } if(e.target.closest('[data-menu]')){ openDrawer(); return; } if(e.target.closest('[data-cat]')){ go('cats'); return; } if(e.target.closest('[data-upd]')){ go('updates'); return; }
   var g=e.target.closest('[data-goto]'); if(g){ e.preventDefault(); var v=g.getAttribute('data-goto'); if(v==='share') shareApp(); else if(v.indexOf('tests:')===0){ set('series',v.slice(6)); go('tests',v.slice(6)); } else if(v.indexOf('buy:')===0){ buyGo(v.slice(4)); } else if(v.indexOf('book:')===0){ var bid=v.slice(5); go('ebooks'); setTimeout(function(){ var bb=EBOOKS.filter(function(e){return e.id===bid;})[0]; if(!bb) return; if(bb.price && !isOpen(bb)) buyBook(bid); else if(bb.enc) openReader(bid); else if(bb.file) window.open(bb.file,'_blank'); },400); } else { if(v==='tests') TS_OPEN=null; go(v); } } });
 function setNav(on){ document.getElementById('nav').hidden=!on; }
 function activeTab(t){ if(t==='semester'||t==='results'||t==='profile') t=''; document.querySelectorAll('.nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go')===t); }); }
@@ -584,7 +584,7 @@ function loginPage(msg){
   var srv=hasServer();
   app.innerHTML='<main class="page" style="min-height:100vh;justify-content:center;padding-bottom:40px">'
    +'<div style="text-align:center"><img src="icons/logo.png" alt="" style="width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 3px var(--gold),0 0 26px rgba(63,207,94,.35)"><h1 style="font-family:var(--display);color:var(--gold);font-size:40px;margin:12px 0 0;line-height:1">AGRIKRANTI 1928</h1><p class="muted small" style="margin:4px 0 0">'+esc(CONFIG.tagline)+'</p></div>'
-   +(msg?'<div class="card" style="border-color:var(--bad);color:var(--bad)">'+esc(msg)+'</div>':'')+(function(){ var mb=location.search.match(/[?&]go=book&b=([\w-]+)/); if(!mb) return ''; var bk=(window.EBOOKS||[]).filter(function(e){return e.id===mb[1];})[0]; return '<div class="card" style="border-color:var(--gold);text-align:center">📖 <b>'+esc(bk?bk.title:'eBook')+'</b><div class="small" style="margin-top:4px">बस नाम और मोबाइल से login करें, उसके बाद book सीधे खुलेगी।</div></div>'; })()
+   +(isStandalone()?'':'<button type="button" class="btn gold block" data-install="1" style="display:flex;align-items:center;justify-content:center;gap:8px">📲 Agrikranti App इंस्टॉल करें</button>')+(msg?'<div class="card" style="border-color:var(--bad);color:var(--bad)">'+esc(msg)+'</div>':'')+(function(){ var mb=location.search.match(/[?&]go=book&b=([\w-]+)/); if(!mb) return ''; var bk=(window.EBOOKS||[]).filter(function(e){return e.id===mb[1];})[0]; return '<div class="card" style="border-color:var(--gold);text-align:center">📖 <b>'+esc(bk?bk.title:'eBook')+'</b><div class="small" style="margin-top:4px">बस नाम और मोबाइल से login करें, उसके बाद book सीधे खुलेगी।</div></div>'; })()
    +'<form class="card" id="lg" novalidate style="display:flex;flex-direction:column;gap:12px"><h2 class="sec" style="margin:0">Login / <span>Register</span></h2>'
    +'<div id="st1" style="display:flex;flex-direction:column;gap:12px"><div><label for="ln">आपका नाम</label><input id="ln" autocomplete="name" maxlength="40" placeholder="जैसे: Rahul Kumar"></div>'
    +'<div><label for="lm">मोबाइल नंबर</label><input id="lm" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"></div>'
@@ -684,7 +684,7 @@ function home(){
   var p=profile(), at=attempts(), done={}, cat=curCat().id;
   at.forEach(function(a){ done[a.testId]=1; });
   var next = TESTS.filter(function(t){ return !done[t.id]; })[0] || TESTS[0];
-  var h=topbar(installBtnHtml())+'<main class="page">';
+  var h=topbar()+'<main class="page">';
   h+='<div class="hello">Hello, '+esc(p?p.name:'Student')+' 👋</div>';
   /* Home par pinned cards / notice nahi; sirf banner slider. Saare test 'Test Series' tab mein */
   var sl=bannerSlides();
@@ -1065,7 +1065,6 @@ function bindCommon(){
   app.querySelectorAll('[data-review]').forEach(function(b){ b.onclick=function(){ go('review',lastFor(b.getAttribute('data-review'))); }; });
   app.querySelectorAll('[data-lb]').forEach(function(b){ b.onclick=function(){ go('leaderboard',b.getAttribute('data-lb')); }; });
   app.querySelectorAll('[data-go2]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go2')); }; });
-  var ib=document.getElementById('installBtn'); if(ib) ib.onclick=doInstall;
 }
 
 /* Direct test link: ?go=test&t=IFFCO02 seedha us test ka start page kholta hai */
@@ -1926,7 +1925,7 @@ function profilePage(){
   activeTab('profile');
   var p=profile()||{name:'',mobile:''};
   var h=topbar()+'<main class="page"><h2 class="sec">मेरी <span>Profile</span></h2><form class="card" id="pf" novalidate style="display:flex;flex-direction:column;gap:12px"><div><label for="pn">नाम</label><input id="pn" maxlength="40" value="'+esc(p.name)+'"></div><div><label for="pm">मोबाइल नंबर</label><input id="pm" inputmode="numeric" maxlength="10" value="'+esc(p.mobile)+'" readonly style="opacity:.7"><div class="muted small">मोबाइल नंबर बदलने के लिए Logout करके नए नंबर से Login करें।</div></div><div class="err" id="pe"></div><button class="btn" type="submit">सेव करें</button></form>';
-  h+='<div class="card"><b>Agrikranti ऐप फोन में इंस्टॉल करें</b><ul class="rules" style="margin-top:6px"><li>Chrome में यह पेज खोलें।</li><li>ऊपर दाईं ओर ⋮ मेनू → <b>"Add to Home screen" / "Install app"</b> दबाएँ।</li><li>होम स्क्रीन पर Agrikranti का आइकन आ जाएगा, ऐप की तरह खुलेगा।</li><li><b>iPhone / iPad:</b> Safari में यह पेज खोलें → नीचे <b>Share (⬆)</b> बटन → <b>"Add to Home Screen" (होम स्क्रीन में जोड़ें)</b> → <b>Add</b>।</li></ul>'+(window.__deferredPrompt?'<button class="btn gold block" id="installBtn2" style="margin-top:10px">अभी इंस्टॉल करें</button>':'')+'</div>';
+  h+='<div class="card"><b>Agrikranti ऐप फोन में इंस्टॉल करें</b><ul class="rules" style="margin-top:6px"><li>Chrome में यह पेज खोलें।</li><li>ऊपर दाईं ओर ⋮ मेनू → <b>"Add to Home screen" / "Install app"</b> दबाएँ।</li><li>होम स्क्रीन पर Agrikranti का आइकन आ जाएगा, ऐप की तरह खुलेगा।</li><li><b>iPhone / iPad:</b> Safari में यह पेज खोलें → नीचे <b>Share (⬆)</b> बटन → <b>"Add to Home Screen" (होम स्क्रीन में जोड़ें)</b> → <b>Add</b>।</li></ul>'+(isStandalone()?'':'<button class="btn gold block" data-install="1" style="margin-top:10px">📲 अभी इंस्टॉल करें</button>')+'</div>';
   h+=adminFreeCard();
   if(isAdminUser()) h+='<a class="btn gold block" href="admin.html" style="text-align:center;text-decoration:none">🛡️ Admin Panel खोलें</a>';
   h+='<button class="btn ghost block" id="lo" style="border-color:var(--bad);color:var(--bad)">🚪 Logout</button>';
@@ -1939,7 +1938,6 @@ function profilePage(){
   document.getElementById('pf').onsubmit=function(e){ e.preventDefault(); var n=document.getElementById('pn').value.replace(/\s+/g,' ').trim(), m=document.getElementById('pm').value.replace(/\D/g,''), er=document.getElementById('pe');
     if(n.length<2){ er.className='err'; er.textContent='कृपया नाम लिखें।'; return; } if(!/^[6-9]\d{9}$/.test(m)){ er.className='err'; er.textContent='सही 10 अंकों का नंबर लिखें।'; return; }
     set('profile',{name:n,mobile:m}); er.className='okmsg'; er.textContent='Profile सेव हो गई।'; };
-  var i2=document.getElementById('installBtn2'); if(i2) i2.onclick=doInstall;
   var a=document.getElementById('adm'); if(a) a.onclick=function(){ go('admin'); };
   document.getElementById('delacc').onclick=function(){ if(!confirm('क्या आप अपना account व डेटा हटाना चाहते हैं? इस फोन से आपका सारा डेटा तुरंत हट जाएगा और सर्वर से डेटा हटाने का अनुरोध भेजा जाएगा।')) return;
     var pp=profile()||{}; try{ if(hasServer()) payApi({action:'delete',mobile:pp.mobile,name:pp.name,device:devId()}).catch(function(){}); }catch(e){}
@@ -1997,9 +1995,30 @@ function iosInstallHelp(force){
 }
 setTimeout(function(){ iosInstallHelp(false); },2500);
 window.__deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__deferredPrompt=e; var b=document.getElementById('installBtn'); if(!b && document.querySelector('.topbar .in')) home(); });
-function installBtnHtml(){ return window.__deferredPrompt?'<button class="iconbtn" id="installBtn">⬇ Install</button>':''; }
-function doInstall(){ var p=window.__deferredPrompt; if(!p) return; p.prompt(); p.userChoice.then(function(){ window.__deferredPrompt=null; }); }
+function isStandalone(){ try{ return !!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone||document.referrer.indexOf('android-app://')===0); }catch(e){ return false; } }
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__deferredPrompt=e; });
+window.addEventListener('appinstalled',function(){ window.__deferredPrompt=null; var h=document.getElementById('instHelp'); if(h) h.remove(); document.querySelectorAll('[data-install]').forEach(function(b){ b.remove(); }); });
+/* Install button har naye user ko dikhe (login page + topbar); Chrome prompt ho to seedha install, warna steps */
+function installBtnHtml(){ return isStandalone()?'':'<button class="iconbtn" data-install="1" id="installBtn" aria-label="App इंस्टॉल करें" style="border-color:var(--gold);color:var(--gold);margin-right:6px;white-space:nowrap">📲 App</button>'; }
+function doInstall(){
+  try{ hit('install-clicks'); }catch(e){}
+  var p=window.__deferredPrompt;
+  if(p){ p.prompt(); p.userChoice.then(function(){ window.__deferredPrompt=null; }); return; }
+  if(iosInstallHelp(true)) return;
+  androidInstallHelp();
+}
+function androidInstallHelp(){
+  var old=document.getElementById('instHelp'); if(old){ old.remove(); }
+  var ua=navigator.userAgent||'', inApp=/FBAN|FBAV|Instagram|WhatsApp|Telegram|Line\/|; wv\)|GSA\//i.test(ua);
+  var o=document.createElement('div'); o.id='instHelp';
+  o.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111a14;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1.5';
+  o.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><img src="icons/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px"><b style="flex:1;font-size:16px">Agrikranti ऐप फोन में इंस्टॉल करें</b><button id="instX" aria-label="बंद करें" style="background:none;border:0;color:#aaa;font-size:26px;line-height:1">×</button></div>'
+    +(inApp?'<div style="margin-bottom:4px">यह पेज WhatsApp / Telegram / Instagram के अंदर खुला है। ऊपर <b>⋮</b> मेनू दबाकर <b>"Open in Chrome"</b> (Chrome में खोलें) चुनें, फिर नीचे के स्टेप करें।</div>':'')
+    +'<ol style="margin:6px 0 0;padding-left:20px"><li>Chrome में ऊपर दाईं ओर <b>⋮</b> (तीन बिंदु) दबाएँ</li><li><b>"Install app"</b> या <b>"Add to Home screen"</b> (होम स्क्रीन पर जोड़ें) चुनें</li><li><b>Install</b> दबाएँ - होम स्क्रीन पर Agrikranti का आइकन आ जाएगा</li></ol>'
+    +'<div class="small" style="margin-top:6px;color:#aaa">iPhone पर: Safari में Share (⬆) → "Add to Home Screen"</div>';
+  document.body.appendChild(o);
+  document.getElementById('instX').onclick=function(){ o.remove(); };
+}
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 
 /* start */
