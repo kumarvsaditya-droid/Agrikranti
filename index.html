@@ -2002,10 +2002,27 @@ window.addEventListener('appinstalled',function(){ window.__deferredPrompt=null;
 function installBtnHtml(){ return isStandalone()?'':'<button class="iconbtn" data-install="1" id="installBtn" aria-label="App इंस्टॉल करें" style="border-color:var(--gold);color:var(--gold);margin-right:6px;white-space:nowrap">📲 App</button>'; }
 function doInstall(){
   try{ hit('install-clicks'); }catch(e){}
+  if(isSamsungBrowser()){ samsungInstallHelp(); return; }
   var p=window.__deferredPrompt;
   if(p){ p.prompt(); p.userChoice.then(function(){ window.__deferredPrompt=null; }); return; }
   if(iosInstallHelp(true)) return;
   androidInstallHelp();
+}
+/* Samsung Internet se install karne par Google Play Protect "Unsafe app blocked" dikhata hai (Samsung ka WebAPK purane Android ke liye bana hota hai). Isliye Samsung browser mein install Chrome se karwate hain. */
+function isSamsungBrowser(){ return /SamsungBrowser/i.test(navigator.userAgent||''); }
+function chromeIntentUrl(){ var u=location.href.replace(/^https?:\/\//,'').split('#')[0]; return 'intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end'; }
+function samsungInstallHelp(){
+  var old=document.getElementById('instHelp'); if(old){ old.remove(); }
+  try{ hit('samsung-install'); }catch(e){}
+  var o=document.createElement('div'); o.id='instHelp';
+  o.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111a14;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1.5';
+  o.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><img src="icons/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px"><b style="flex:1;font-size:16px">Chrome से इंस्टॉल करें</b><button id="instX" aria-label="बंद करें" style="background:none;border:0;color:#aaa;font-size:26px;line-height:1">×</button></div>'
+    +'<div>आप <b>Samsung Internet</b> ब्राउज़र में हैं। इसमें इंस्टॉल करने पर Google Play Protect <b>"Unsafe app blocked"</b> दिखाता है। ऐप पूरी तरह सुरक्षित है, बस <b>Chrome</b> से इंस्टॉल करें।</div>'
+    +'<a href="'+chromeIntentUrl()+'" class="btn gold block" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;text-decoration:none">🌐 Chrome में खोलें</a>'
+    +'<ol style="margin:8px 0 0;padding-left:20px"><li>Chrome में यह पेज खुलेगा</li><li>वहाँ <b>📲 App</b> बटन या <b>⋮</b> → <b>"Install app"</b> दबाएँ</li></ol>'
+    +'<div class="small" style="margin-top:6px;color:#aaa">पहले से "Unsafe app blocked" आया हो तो: <b>More details</b> → <b>Install anyway</b> दबाकर भी इंस्टॉल कर सकते हैं।</div>';
+  document.body.appendChild(o);
+  document.getElementById('instX').onclick=function(){ o.remove(); };
 }
 function androidInstallHelp(){
   var old=document.getElementById('instHelp'); if(old){ old.remove(); }
