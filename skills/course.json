@@ -1,0 +1,1077 @@
+{
+ "v": 1,
+ "course": {
+  "id": "steno",
+  "title": "BSSC STENOGRAPHER - BEGINNER TO PRO",
+  "sub": "Hindi + English shorthand, typing, dictation aur skill test ki poori taiyari",
+  "instructor": "Aditya Sir - Gold Medalist",
+  "brand": "Agrikranti1928",
+  "paidReady": false
+ },
+ "exam": {
+  "status": "reported",
+  "note": "ये मान BSSC Stenographer के लिए द्वितीयक स्रोतों (Adda247, Prepp, FreeJobAlert, PW) में बताए गए हैं। आधिकारिक BSSC अधिसूचना इस प्रोजेक्ट के साथ नहीं मिली, इसलिए परीक्षा से पहले नवीनतम अधिसूचना से अवश्य मिलाएँ। कुछ स्रोत केवल हिंदी आशुलिपि बताते हैं, कुछ हिंदी और अंग्रेज़ी दोनों।",
+  "shWpm": 80,
+  "dictWords": 320,
+  "dictMin": 4,
+  "noteCheckMin": 1,
+  "correctMin": 2,
+  "transMin": 20,
+  "typeWords": 300,
+  "typeMin": 10,
+  "typeWpm": 30,
+  "shErrMax": 10,
+  "typeErrMax": 1.5
+ },
+ "practice": [
+  "रोज़ कम से कम 30 मिनट डिक्टेशन और 20 मिनट टाइपिंग (Agrikranti सलाह)।",
+  "परीक्षा से पहले 100 WPM तक अभ्यास करें, ताकि 80 WPM आराम से निकले (Agrikranti सलाह)।",
+  "टाइपिंग में 35 WPM और 1% से कम गलती का लक्ष्य रखें (Agrikranti सलाह)।",
+  "इस ऐप में गलती की गणना शब्द-स्तर का अनुमान है; आयोग की आधिकारिक गणना विधि अधिसूचना में देखें।"
+ ],
+ "systems": {
+  "en": {
+   "name": "Pitman Shorthand",
+   "edition": "New Era / Instructor and Key (edition admin confirm karein)",
+   "label": "Course ka chuna hua instructional system - BSSC dwara nirdharit pranali nahi"
+  },
+  "hi": {
+   "name": "Hindi Shorthand (pranali abhi confirm hona baaki)",
+   "edition": "",
+   "label": "Admin panel mein apni book ki pranali ka naam likhein. Bina book ke koi chihn nahi dikhaye gaye."
+  }
+ },
+ "levels": [
+  {
+   "n": 1,
+   "name": "Absolute Beginner",
+   "hi": "बिल्कुल शुरुआत"
+  },
+  {
+   "n": 2,
+   "name": "Basic Strokes and Signs",
+   "hi": "मूल रेखाएँ और चिह्न"
+  },
+  {
+   "n": 3,
+   "name": "Joining Rules",
+   "hi": "जोड़ने के नियम"
+  },
+  {
+   "n": 4,
+   "name": "Words and Phrases",
+   "hi": "शब्द और वाक्यांश"
+  },
+  {
+   "n": 5,
+   "name": "Sentence Practice",
+   "hi": "वाक्य अभ्यास"
+  },
+  {
+   "n": 6,
+   "name": "Intermediate Dictation",
+   "hi": "मध्यम डिक्टेशन"
+  },
+  {
+   "n": 7,
+   "name": "Advanced Dictation",
+   "hi": "उन्नत डिक्टेशन"
+  },
+  {
+   "n": 8,
+   "name": "80 WPM Practice",
+   "hi": "80 WPM अभ्यास"
+  },
+  {
+   "n": 9,
+   "name": "100 WPM Practice",
+   "hi": "100 WPM अभ्यास"
+  },
+  {
+   "n": 10,
+   "name": "Final Skill Test Simulation",
+   "hi": "अंतिम स्किल टेस्ट"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "HI-00",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 1,
+   "free": true,
+   "title": "🧭 Zero से शुरुआत: पूरा Roadmap (पहले यह पढ़ें)",
+   "theory": "यह कोर्स उस विद्यार्थी के लिए भी है जिसने कभी shorthand या typing नहीं सीखी। नीचे का क्रम अपनाएँ:\n- **दिन 1-3:** Level 1 के पाठ पढ़ें (shorthand क्या है, अभ्यास की तैयारी) और Typing Basics पाठ पढ़ें।\n- **दिन 1 से रोज़:** Typing Lab में 10 मिनट Beginner passage (पहले English home row drill, फिर हिंदी)। गति नहीं, सही उंगली पर ध्यान दें।\n- **दिन 4-15:** Level 2 और 3 के पाठ, अपनी पुस्तक के चार्ट के साथ। हर नियम के 10 शब्द कॉपी में लिखें। हर पाठ का Revision test दें।\n- **दिन 10 से:** Dictation Studio में 20 WPM से शुरू करें। हर दिन एक passage, फिर Transcription editor में मिलान।\n- **दिन 16-30:** Level 4 और 5 (शब्द-चिह्न, वाक्यांश, वाक्य अभ्यास)। डिक्टेशन 30 से 50 WPM।\n- **दूसरा महीना:** 50 से 80 WPM। गलती 10% से कम आने पर ही गति बढ़ाएँ (Speed Building)।\n- **तीसरा महीना:** 80 से 100 WPM, हर सप्ताह एक Mock Skill Test और एक Final Exam Practice।\n- हर दिन \"आज का होमवर्क\" पूरा करें। Dashboard पर प्रगति और 🔥 streak दिखेगी।",
+   "hinglish": "Bilkul zero se shuru kar rahe hain to ghabraiye nahi. Pehle 3 din sirf basic padhiye aur roz 10 minute typing. Speed ki jaldi mat kijiye, pehle sahi ungli aur sahi chihn. 20 WPM se dictation shuru kijiye aur galti 10% se kam aaye tabhi speed badhaiye. Roz ka homework hi aapko 80 WPM tak le jaayega.",
+   "exercise": [
+    {
+     "q": "Dictation किस गति से शुरू करनी है?",
+     "a": "20 WPM"
+    },
+    {
+     "q": "गति कब बढ़ानी है?",
+     "a": "जब उस गति पर गलती 10% से कम आए"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Beginner को typing में पहले किस पर ध्यान देना है?",
+     "o": [
+      "तेज़ गति",
+      "सही उंगली और शुद्धता",
+      "केवल बड़े passage",
+      "Backspace न दबाना"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Agrikranti अभ्यास योजना (सामान्य सलाह)",
+   "status": "draft",
+   "charts": [],
+   "examples": [],
+   "anim": []
+  },
+  {
+   "id": "EN-00",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 1,
+   "free": true,
+   "title": "🧭 Start from Zero: Complete Roadmap (Read First)",
+   "theory": "यह कोर्स उस विद्यार्थी के लिए भी है जिसने कभी shorthand या typing नहीं सीखी। नीचे का क्रम अपनाएँ:\n- **दिन 1-3:** Level 1 के पाठ पढ़ें (shorthand क्या है, अभ्यास की तैयारी) और Typing Basics पाठ पढ़ें।\n- **दिन 1 से रोज़:** Typing Lab में 10 मिनट Beginner passage (पहले English home row drill, फिर हिंदी)। गति नहीं, सही उंगली पर ध्यान दें।\n- **दिन 4-15:** Level 2 और 3 के पाठ, अपनी पुस्तक के चार्ट के साथ। हर नियम के 10 शब्द कॉपी में लिखें। हर पाठ का Revision test दें।\n- **दिन 10 से:** Dictation Studio में 20 WPM से शुरू करें। हर दिन एक passage, फिर Transcription editor में मिलान।\n- **दिन 16-30:** Level 4 और 5 (शब्द-चिह्न, वाक्यांश, वाक्य अभ्यास)। डिक्टेशन 30 से 50 WPM।\n- **दूसरा महीना:** 50 से 80 WPM। गलती 10% से कम आने पर ही गति बढ़ाएँ (Speed Building)।\n- **तीसरा महीना:** 80 से 100 WPM, हर सप्ताह एक Mock Skill Test और एक Final Exam Practice।\n- हर दिन \"आज का होमवर्क\" पूरा करें। Dashboard पर प्रगति और 🔥 streak दिखेगी।",
+   "hinglish": "Bilkul zero se shuru kar rahe hain to ghabraiye nahi. Pehle 3 din sirf basic padhiye aur roz 10 minute typing. Speed ki jaldi mat kijiye, pehle sahi ungli aur sahi chihn. 20 WPM se dictation shuru kijiye aur galti 10% se kam aaye tabhi speed badhaiye. Roz ka homework hi aapko 80 WPM tak le jaayega.",
+   "exercise": [
+    {
+     "q": "Dictation किस गति से शुरू करनी है?",
+     "a": "20 WPM"
+    },
+    {
+     "q": "गति कब बढ़ानी है?",
+     "a": "जब उस गति पर गलती 10% से कम आए"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Beginner को typing में पहले किस पर ध्यान देना है?",
+     "o": [
+      "तेज़ गति",
+      "सही उंगली और शुद्धता",
+      "केवल बड़े passage",
+      "Backspace न दबाना"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Agrikranti अभ्यास योजना (सामान्य सलाह)",
+   "status": "draft",
+   "charts": [],
+   "examples": [],
+   "anim": []
+  },
+  {
+   "id": "EN-T1",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 1,
+   "free": true,
+   "title": "Typing Basics: Posture, Home Row and Finger Placement",
+   "theory": "Touch typing means typing without looking at the keyboard. Learn it from the first day:\n- Sit straight, feet flat, screen at eye level, wrists slightly raised and relaxed.\n- **Home row**: left-hand fingers rest on **A S D F**, right-hand fingers on **J K L ;**. The small bumps on F and J help you find the position without looking.\n- Both thumbs rest on the **space bar**.\n- Every finger is responsible for its own column of keys; after pressing a key, the finger returns to the home row.\n- Look at the screen or the passage, not at the keys.\n- Accuracy first: a high speed with many errors fails the skill test. Increase speed only when errors stay low.\nDaily plan for a beginner: 5 minutes home-row drill, 10 minutes beginner passage, then check the result screen.",
+   "hinglish": "Keyboard dekhe bina type karna seekhiye. Baayen haath ki ungliyan A S D F par, daayen ki J K L ; par. F aur J par chhota ubhaar hota hai, usse bina dekhe jagah mil jaati hai. Angoothe space bar par. Pehle shuddhta, phir speed.",
+   "examples": [
+    {
+     "w": "A S D F",
+     "note": "left-hand home keys (little, ring, middle, index finger)"
+    },
+    {
+     "w": "J K L ;",
+     "note": "right-hand home keys (index, middle, ring, little finger)"
+    }
+   ],
+   "exercise": [
+    {
+     "q": "Which keys have small bumps for finding the home row?",
+     "a": "F and J"
+    },
+    {
+     "q": "Where do the thumbs rest?",
+     "a": "On the space bar"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Left-hand home row keys are",
+     "o": [
+      "Q W E R",
+      "A S D F",
+      "Z X C V",
+      "J K L ;"
+     ],
+     "a": 1
+    },
+    {
+     "q": "In touch typing your eyes should be on",
+     "o": [
+      "The keyboard",
+      "The screen or passage",
+      "Your fingers",
+      "The mouse"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Standard touch-typing practice",
+   "status": "draft",
+   "charts": [],
+   "anim": []
+  },
+  {
+   "id": "HI-T1",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 1,
+   "free": true,
+   "title": "हिंदी टाइपिंग की शुरुआत: Unicode, Mangal और Remington Gail",
+   "theory": "सरकारी स्किल टेस्ट में हिंदी टाइपिंग आमतौर पर **Unicode** में **Mangal** फ़ॉन्ट पर होती है और कीबोर्ड लेआउट **Remington Gail** होता है। परीक्षा का सटीक लेआउट अपनी अधिसूचना में अवश्य देखें।\n- **Unicode** का अर्थ है कि टाइप किया गया हिंदी हर कंप्यूटर और मोबाइल पर सही दिखे। Mangal एक Unicode फ़ॉन्ट है।\n- **Remington Gail** पुराने हिंदी टाइपराइटर जैसा लेआउट है। कंप्यूटर पर इसे चलाने के लिए Remington Gail वाला हिंदी कीबोर्ड टूल install करना पड़ता है (अपने कोचिंग/परीक्षा केंद्र की सलाह के अनुसार)।\n- बैठने का तरीका और home row का नियम English जैसा ही है: उंगलियाँ अपनी जगह पर, नज़र स्क्रीन पर।\n- पहले मात्राएँ (ा ि ी ु ू े ै ो ौ), अनुस्वार (ं), चंद्रबिंदु (ँ) और हलंत (्) की कुंजियाँ पक्की करें, क्योंकि हिंदी टाइपिंग की ज़्यादातर गलतियाँ इन्हीं में होती हैं।\n- पूर्ण विराम (।) और अल्पविराम (,) की सही कुंजी सीखें।\n- मोबाइल पर अभ्यास से शुरुआत हो सकती है, पर परीक्षा कंप्यूटर कीबोर्ड पर होती है, इसलिए कंप्यूटर पर अभ्यास ज़रूर करें।",
+   "hinglish": "Exam mein Hindi typing Mangal font aur Remington Gail layout par hoti hai. Computer mein Remington Gail wala keyboard tool lagaiye. Shuru mein matra, anusvar, chandrabindu aur halant ki keys pakki kijiye, kyunki zyada galti inhi mein hoti hai.",
+   "exercise": [
+    {
+     "q": "Mangal किस प्रकार का फ़ॉन्ट है?",
+     "a": "Unicode हिंदी फ़ॉन्ट"
+    },
+    {
+     "q": "हिंदी टाइपिंग में ज़्यादातर गलतियाँ कहाँ होती हैं?",
+     "a": "मात्रा, अनुस्वार, चंद्रबिंदु और हलंत में"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "BSSC जैसे टेस्ट में आमतौर पर हिंदी लेआउट",
+     "o": [
+      "Inscript",
+      "Remington Gail",
+      "Phonetic",
+      "QWERTY English"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Mangal फ़ॉन्ट",
+     "o": [
+      "Unicode है",
+      "केवल English है",
+      "Image फ़ॉन्ट है",
+      "केवल मोबाइल में चलता है"
+     ],
+     "a": 0
+    }
+   ],
+   "source": "सामान्य परीक्षा अभ्यास (अधिसूचना से लेआउट जाँचें)",
+   "status": "draft",
+   "charts": [],
+   "examples": [],
+   "anim": []
+  },
+  {
+   "id": "EN-01",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 1,
+   "free": true,
+   "title": "What is Shorthand? The Pitman System",
+   "theory": "Shorthand is a method of writing at the speed of speech by using simple geometric signs in place of ordinary letters.\n**Pitman Shorthand** was introduced by Sir Isaac Pitman in 1837. In this course it is the **selected instructional system** for English shorthand. It is not described here as a system officially prescribed by BSSC; the Commission tests speed and accuracy, not the name of the system.\nPitman is a **phonetic** system: we write the sounds we hear, not the spelling. The word \"know\" is written with the sound N and the vowel OH, because K and W are silent.\nThree ideas run through the whole system:\n- Light (thin) and heavy (thick) strokes show light and heavy sounds.\n- Vowels are small dots and dashes placed beside the consonant strokes.\n- Position of the outline (above, on or through the line) helps to show the vowel.",
+   "hinglish": "Shorthand matlab bolne ki speed par likhna. Pitman mein hum spelling nahi, awaaz likhte hain. Jaise \"know\" mein K aur W bolte hi nahi, to sirf N aur OH ki awaaz likhi jaati hai. Yaad rakhein: patli line = halki awaaz, moti line = bhaari awaaz.",
+   "examples": [
+    {
+     "w": "know",
+     "note": "Sounds: N + OH (K and W are silent)"
+    },
+    {
+     "w": "phone",
+     "note": "Sounds: F + OH + N (PH is the F sound)"
+    },
+    {
+     "w": "cat / kite",
+     "note": "C sounds as K, so the K stroke is used"
+    }
+   ],
+   "exercise": [
+    {
+     "q": "Write the sounds (not letters) of the word \"laugh\".",
+     "a": "L + short A + F"
+    },
+    {
+     "q": "Write the sounds of \"photo\".",
+     "a": "F + OH + T + OH"
+    },
+    {
+     "q": "Which letters are silent in \"write\"?",
+     "a": "W and the final E (sounds: R + I + T)"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Pitman shorthand is based on",
+     "o": [
+      "Spelling of words",
+      "Sounds of words",
+      "Number of letters",
+      "Grammar rules"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Who introduced Pitman shorthand?",
+     "o": [
+      "John Robert Gregg",
+      "Sir Isaac Pitman",
+      "Thomas Gurney",
+      "Samuel Taylor"
+     ],
+     "a": 1
+    },
+    {
+     "q": "In this course Pitman is",
+     "o": [
+      "The official BSSC system",
+      "The selected instructional system",
+      "A Hindi system",
+      "Only for typing"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Pitman Shorthand (New Era / Instructor and Key) - course admin ko apni book ki edition aur page yahan likhni hai",
+   "status": "draft",
+   "charts": [],
+   "anim": []
+  },
+  {
+   "id": "EN-02",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 1,
+   "free": true,
+   "title": "Getting Ready: Pen, Notebook, Posture and Daily Routine",
+   "theory": "Before learning strokes, set up good habits:\n- Use a smooth pencil (HB) or a fine ball pen and a ruled shorthand notebook with a margin.\n- Sit straight, keep the notebook slightly tilted and let the forearm move freely. Do not press hard.\n- Write strokes lightly; thick strokes are made only a little thicker by extra pressure.\n- Keep outlines of a uniform size. A normal stroke is about one-sixth of an inch (about 4 mm).\n- Practise every day: 20 minutes theory, 20 minutes reading of printed shorthand, 20 minutes dictation.\n- Read back every page you write. Shorthand that cannot be read is of no use in the skill test.",
+   "hinglish": "Roz thoda thoda likhiye, ek din mein bahut nahi. Halka haath rakhiye, sirf moti line par thoda dabaav. Har page likhne ke baad use wapas padhiye, kyunki exam mein jo padh nahi paoge woh transcribe bhi nahi hoga.",
+   "exercise": [
+    {
+     "q": "How much time should be given daily to dictation in the routine above?",
+     "a": "About 20 minutes"
+    },
+    {
+     "q": "Why should every page be read back?",
+     "a": "Because only readable notes can be transcribed correctly in the test"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Recommended pencil for shorthand practice",
+     "o": [
+      "6B",
+      "HB",
+      "2H",
+      "Coloured pencil"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Thick strokes are made by",
+     "o": [
+      "Writing twice",
+      "Slightly more pressure",
+      "Using a marker",
+      "Writing slowly"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Agrikranti study method note (general practice advice)",
+   "status": "draft",
+   "charts": [],
+   "examples": [],
+   "anim": []
+  },
+  {
+   "id": "EN-03",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 2,
+   "free": true,
+   "title": "Consonant Strokes I: Light and Heavy Pairs, Straight Strokes",
+   "theory": "Pitman uses 24 consonant strokes. Many sounds come in **pairs**: the light sound is written with a thin stroke and the matching heavy sound with a thick stroke of the same shape and direction.\nStraight-stroke pairs:\n- **P / B**: sloping downstrokes.\n- **T / D**: upright (vertical) downstrokes.\n- **CH / J**: sloping downstrokes in the other direction.\n- **K / G**: horizontal strokes written from left to right.\nEach stroke has a fixed direction of writing. Learn the exact angle and direction of each stroke only from the chart of your textbook and copy each one at least 2 lines daily.",
+   "hinglish": "P-B, T-D, CH-J, K-G - yeh jodiyan hain. Shape aur direction same, bas halki awaaz patli line aur bhaari awaaz moti line. Angle book ke chart se hi seekhiye, andaaze se nahi.",
+   "charts": [],
+   "examples": [
+    {
+     "w": "P and B",
+     "note": "Same shape and direction; B is thick"
+    },
+    {
+     "w": "K and G",
+     "note": "Horizontal, written left to right; G is thick"
+    }
+   ],
+   "exercise": [
+    {
+     "q": "Which sound is the heavy partner of T?",
+     "a": "D"
+    },
+    {
+     "q": "Which pair is written horizontally?",
+     "a": "K and G"
+    },
+    {
+     "q": "Which is the light partner of J?",
+     "a": "CH"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The heavy partner of P is",
+     "o": [
+      "T",
+      "B",
+      "K",
+      "F"
+     ],
+     "a": 1
+    },
+    {
+     "q": "K and G are written",
+     "o": [
+      "Upward",
+      "Horizontally left to right",
+      "Vertically downward",
+      "As circles"
+     ],
+     "a": 1
+    },
+    {
+     "q": "A thick stroke shows",
+     "o": [
+      "A heavy sound",
+      "A vowel",
+      "A full stop",
+      "A capital letter"
+     ],
+     "a": 0
+    },
+    {
+     "q": "T and D are",
+     "o": [
+      "Horizontal strokes",
+      "Upright downstrokes",
+      "Curves",
+      "Hooks"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Pitman Shorthand (New Era / Instructor and Key) - course admin ko apni book ki edition aur page yahan likhni hai",
+   "status": "needs-chart",
+   "note": "The authentic stroke chart for this lesson will be added from the Pitman textbook selected for this course. Until the chart is uploaded, study the outlines from your printed book page by page.",
+   "anim": []
+  },
+  {
+   "id": "HI-01",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 1,
+   "free": true,
+   "title": "हिंदी आशुलिपि (Shorthand) का परिचय",
+   "theory": "आशुलिपि बोले गए शब्दों को बोलने की गति से लिखने की विधि है। इसमें साधारण अक्षरों के स्थान पर सरल रेखाओं, वक्रों, बिंदुओं और छोटे चिह्नों का प्रयोग होता है।\nहिंदी में आशुलिपि की कई प्रणालियाँ प्रचलित हैं और **हर प्रणाली के चिह्न और नियम अलग** होते हैं। इसलिए इस कोर्स में चिह्न केवल उसी पुस्तक से जोड़े जाएँगे जिसे course admin ने चुना है।\nसामान्य सिद्धांत, जो लगभग हर प्रणाली में दिखते हैं:\n- लेखन ध्वनि (उच्चारण) पर आधारित होता है, वर्तनी पर नहीं।\n- बार-बार आने वाले शब्दों के लिए छोटे संकेत (शब्द-चिह्न) होते हैं।\n- शब्दों को जोड़कर वाक्यांश (phrase) लिखे जाते हैं।\nBSSC स्किल टेस्ट में आपकी गति और शुद्धता जाँची जाती है। कौन सी प्रणाली सीखी गई है, यह परीक्षा का विषय नहीं है।",
+   "hinglish": "Hindi shorthand ki kai pranali hain aur sabke symbol alag hain. Isliye is course mein symbol sirf chuni hui book se aayenge. Exam mein speed aur shuddhta dekhi jaati hai, pranali ka naam nahi.",
+   "exercise": [
+    {
+     "q": "आशुलिपि का लेखन किस पर आधारित होता है?",
+     "a": "ध्वनि (उच्चारण) पर"
+    },
+    {
+     "q": "इस कोर्स में चिह्न कहाँ से लिए जाएँगे?",
+     "a": "course admin द्वारा चुनी गई पुस्तक से"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "हिंदी आशुलिपि की सभी प्रणालियों के चिह्न",
+     "o": [
+      "एक जैसे होते हैं",
+      "अलग-अलग होते हैं",
+      "अंग्रेज़ी जैसे होते हैं",
+      "केवल अंक होते हैं"
+     ],
+     "a": 1
+    },
+    {
+     "q": "स्किल टेस्ट में मुख्य रूप से जाँचा जाता है",
+     "o": [
+      "प्रणाली का नाम",
+      "गति और शुद्धता",
+      "सुंदर लिखावट",
+      "पेन का रंग"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Hindi shorthand pustak - course admin dwara chuni gayi (pranali ka naam aur edition abhi confirm hona baaki)",
+   "status": "draft",
+   "charts": [],
+   "examples": [],
+   "anim": []
+  },
+  {
+   "id": "HI-02",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 1,
+   "free": true,
+   "title": "अभ्यास की तैयारी और दैनिक दिनचर्या",
+   "theory": "सही आदतें शुरू से बनाएँ:\n- HB पेंसिल या बारीक पेन और हाशिये वाली रूलदार कॉपी रखें।\n- सीधे बैठें, कॉपी थोड़ी तिरछी रखें, हाथ हल्का रखें।\n- चिह्नों का आकार एक समान रखें।\n- प्रतिदिन: 20 मिनट नियम और चिह्न, 20 मिनट पढ़ने का अभ्यास, 20 मिनट डिक्टेशन।\n- हर पृष्ठ लिखने के बाद उसे पढ़ें। जो नोट पढ़ा न जा सके, वह परीक्षा में काम नहीं आता।\n- ट्रांसक्रिप्शन के लिए हिंदी टाइपिंग (Mangal फ़ॉन्ट, Remington Gail लेआउट) साथ-साथ सीखें।",
+   "hinglish": "Roz ek hi samay par practice karein. Haath halka rakhein. Har page ko wapas padhein. Shorthand ke saath Hindi typing bhi saath saath chalaayein, kyunki transcription computer par hota hai.",
+   "exercise": [
+    {
+     "q": "दैनिक दिनचर्या में डिक्टेशन के लिए कितना समय?",
+     "a": "लगभग 20 मिनट"
+    },
+    {
+     "q": "ट्रांसक्रिप्शन के लिए कौन सा फ़ॉन्ट?",
+     "a": "Mangal (Unicode)"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "हर पृष्ठ लिखने के बाद क्या करें?",
+     "o": [
+      "फाड़ दें",
+      "उसे पढ़ें",
+      "रंग भरें",
+      "छोड़ दें"
+     ],
+     "a": 1
+    }
+   ],
+   "source": "Agrikranti अभ्यास विधि (सामान्य सलाह)",
+   "status": "draft",
+   "charts": [],
+   "examples": [],
+   "anim": []
+  },
+  {
+   "id": "EN-04",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 2,
+   "title": "Consonant Strokes II: Curved Strokes and Remaining Consonants",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-05",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 2,
+   "title": "Vowels: Dots, Dashes, Light, Heavy and Three Places",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-06",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 2,
+   "title": "Diphthongs and Outline Position",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-07",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 3,
+   "title": "Joining Strokes",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-08",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 3,
+   "title": "Circles and Loops: S, Z, SES, SW, ST, STER",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-09",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 3,
+   "title": "Hooks: Initial R and L, Final N, F/V and SHUN",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-10",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 3,
+   "title": "Halving and Doubling",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-11",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 4,
+   "title": "Grammalogues and Contractions",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-12",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 4,
+   "title": "Phraseography",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-13",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 4,
+   "title": "Prefixes and Suffixes",
+   "status": "needs-chart",
+   "locked": true
+  },
+  {
+   "id": "EN-14",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 5,
+   "title": "Sentence Practice: Writing Full Sentences",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "EN-15",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 6,
+   "title": "Intermediate Dictation: 40 to 60 WPM",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "EN-16",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 7,
+   "title": "Advanced Dictation: 60 to 80 WPM",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "EN-17",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 8,
+   "title": "80 WPM Practice: The BSSC Target Speed",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "EN-18",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 9,
+   "title": "100 WPM Practice: Building a Safety Margin",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "EN-19",
+   "lang": "en",
+   "sys": "pitman",
+   "level": 10,
+   "title": "Final Skill Test Simulation Guide",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "HI-03",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 2,
+   "title": "मूल रेखाएँ (व्यंजन चिह्न) और उनकी दिशा",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-04",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 2,
+   "title": "स्वर चिह्न और उनके स्थान",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-05",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 3,
+   "title": "चिह्न जोड़ने के नियम",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-06",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 3,
+   "title": "वृत्त, लूप और हुक (प्रणाली के अनुसार)",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-07",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 3,
+   "title": "अर्धीकरण और द्विगुणन (यदि प्रणाली में हों)",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-08",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 4,
+   "title": "शब्द-चिह्न (संकेताक्षर)",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-09",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 4,
+   "title": "वाक्यांश लेखन (Phraseography)",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-10",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 4,
+   "title": "उपसर्ग और प्रत्यय",
+   "status": "needs-source",
+   "locked": true
+  },
+  {
+   "id": "HI-11",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 5,
+   "title": "वाक्य अभ्यास",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "HI-12",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 6,
+   "title": "मध्यम डिक्टेशन: 40 से 60 WPM",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "HI-13",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 7,
+   "title": "उन्नत डिक्टेशन: 60 से 80 WPM",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "HI-14",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 8,
+   "title": "80 WPM अभ्यास: BSSC लक्ष्य गति",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "HI-15",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 9,
+   "title": "100 WPM अभ्यास: सुरक्षित बढ़त",
+   "status": "draft",
+   "locked": true
+  },
+  {
+   "id": "HI-16",
+   "lang": "hi",
+   "sys": "hindi",
+   "level": 10,
+   "title": "अंतिम स्किल टेस्ट सिमुलेशन गाइड",
+   "status": "draft",
+   "locked": true
+  }
+ ],
+ "passages": [
+  {
+   "id": "HP01",
+   "lang": "hi",
+   "sys": "hindi",
+   "title": "किसान और मौसम (आरंभिक)",
+   "level": "beginner",
+   "free": true,
+   "text": "किसान का जीवन मौसम से जुड़ा होता है। समय पर वर्षा हो तो खेत हरे रहते हैं और घर में खुशी आती है। कम वर्षा होने पर किसान को सिंचाई के दूसरे साधन अपनाने पड़ते हैं। गाँव में तालाब, कुएँ और नलकूप पानी के मुख्य स्रोत हैं। आज मौसम की जानकारी मोबाइल पर भी मिल जाती है। इससे किसान बुवाई और कटाई की योजना पहले से बना सकता है। सही जानकारी, अच्छे बीज और मेहनत से खेती लाभ का काम बन सकती है।",
+   "words": 83,
+   "wpm": 40,
+   "transMin": 10,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "audio": "",
+   "audioWpm": 0,
+   "src": "Agrikranti original practice passage"
+  },
+  {
+   "id": "HP02",
+   "lang": "hi",
+   "sys": "hindi",
+   "title": "ग्रामीण विकास और पंचायत",
+   "level": "intermediate",
+   "free": true,
+   "text": "ग्रामीण विकास का अर्थ केवल सड़क और भवन बनाना नहीं है। इसका वास्तविक उद्देश्य गाँव के प्रत्येक परिवार के जीवन स्तर को ऊपर उठाना है। पंचायत इस कार्य में सबसे निकट की संस्था है, क्योंकि वह लोगों की समस्याओं को सीधे सुनती और समझती है। ग्राम सभा की बैठक में गाँव के लोग अपनी आवश्यकताएँ रखते हैं और प्राथमिकता के आधार पर योजनाएँ बनाई जाती हैं। पीने का स्वच्छ पानी, नाली, विद्यालय, आँगनबाड़ी केंद्र और स्वास्थ्य उपकेंद्र ऐसे विषय हैं जिन पर हर गाँव में ध्यान देना आवश्यक है। जब योजना बनाने में लोगों की भागीदारी होती है, तब काम की गुणवत्ता भी बेहतर होती है और धन का सही उपयोग होता है। पंचायत के प्रतिनिधियों का दायित्व है कि वे प्रत्येक कार्य का पूरा विवरण ग्राम सभा के सामने रखें। इससे पारदर्शिता बढ़ती है और लोगों का विश्वास मजबूत होता है। ग्रामीण क्षेत्रों में रोजगार की कमी एक बड़ी चुनौती है। खेती के साथ पशुपालन, मछली पालन, मधुमक्खी पालन और छोटे उद्योग अपनाकर परिवार अपनी आय बढ़ा सकते हैं। स्वयं सहायता समूहों ने अनेक महिलाओं को आत्मनिर्भर बनाया है। ये समूह छोटी बचत से शुरू होकर बड़े व्यवसाय तक पहुँचे हैं। शिक्षा ग्रामीण विकास की नींव है। यदि बच्चे नियमित रूप से विद्यालय जाएँ और उन्हें अच्छा मार्गदर्शन मिले, तो वे आगे चलकर अपने गाँव की तस्वीर बदल सकते हैं। सरकार अनेक योजनाओं के माध्यम से सहायता देती है, परंतु उनका पूरा लाभ तभी मिलता है जब लोग जागरूक हों और सही समय पर आवेदन करें। अधिकारियों और जनता के बीच अच्छा संवाद विकास की गति को तेज करता है। अंत में यह कहना उचित होगा कि गाँव का विकास ही देश के विकास का आधार है।",
+   "words": 278,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "audio": "",
+   "audioWpm": 0,
+   "src": "Agrikranti original practice passage"
+  },
+  {
+   "id": "EP00",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "Home Row Drill (Absolute Beginner)",
+   "level": "beginner",
+   "free": true,
+   "text": "asdf jkl; asdf jkl; fff jjj ddd kkk sss lll aaa ;;; fj fj dk dk sl sl a; a; ask ask lad lad sad sad dad dad fall fall all all lass lass flask flask a lad asks dad; a sad lass falls; all lads ask dad; dad asks a lass; a flask falls; ask all lads; alas a sad fall; dad adds salad; a lass asks a lad; all salads; asdf jkl; asdf jkl; fj dk sl a;",
+   "words": 80,
+   "wpm": 40,
+   "transMin": 10,
+   "use": [
+    "type"
+   ],
+   "audio": "",
+   "audioWpm": 0,
+   "src": "Agrikranti original practice passage"
+  },
+  {
+   "id": "EP01",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "The Farmer and the Weather (Beginner)",
+   "level": "beginner",
+   "free": true,
+   "text": "The life of a farmer depends on the weather. Timely rain keeps the fields green and brings joy to the village. When the rain fails, the farmer has to depend on wells, ponds and tube wells for irrigation. Today, weather information is available on the mobile phone. It helps the farmer to plan sowing and harvesting in advance. With correct information, good seed and hard work, farming can become a profitable occupation for every family.",
+   "words": 75,
+   "wpm": 40,
+   "transMin": 10,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "audio": "",
+   "audioWpm": 0,
+   "src": "Agrikranti original practice passage"
+  },
+  {
+   "id": "EP02",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "Role of the Stenographer in Administration",
+   "level": "intermediate",
+   "free": true,
+   "text": "The stenographer is an important link in the working of any government office. Officers dictate letters, notes, orders and reports, and the stenographer is expected to take them down quickly and transcribe them without mistakes. Speed is necessary, but accuracy is even more important, because a single wrong word can change the meaning of an official order. A good stenographer therefore develops a sound knowledge of the language, a clear understanding of office procedure and the habit of reading every transcript carefully before placing it before the officer. Confidentiality is another essential quality. Matters discussed in the chamber of an officer must never be disclosed to others. In recent years the use of computers has changed the nature of office work. Letters are now prepared on word processors and many files move through electronic systems. The stenographer must be comfortable with typing, formatting and saving documents in the correct manner. Regular practice is the only way to maintain high speed. Many candidates reach a good speed during their training but lose it within a few months because they stop practising. Fifteen to twenty minutes of dictation every day can make a great difference. The candidate should also read newspapers and official documents to become familiar with the vocabulary used in administration. Words relating to budget, planning, development, law and order frequently appear in dictation. While transcribing, the candidate should first read the complete passage from the notebook and then type it with proper punctuation. Doubtful outlines should be read in the context of the sentence rather than guessed in isolation. Patience, discipline and steady effort are the keys to success in the skill test. A stenographer who combines speed with accuracy earns the trust of the officers and contributes to the efficient functioning of the administration.",
+   "words": 296,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "audio": "",
+   "audioWpm": 0,
+   "src": "Agrikranti original practice passage"
+  },
+  {
+   "id": "HP03",
+   "lang": "hi",
+   "sys": "hindi",
+   "title": "मृदा स्वास्थ्य और संतुलित उर्वरक",
+   "level": "intermediate",
+   "words": 281,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "HP04",
+   "lang": "hi",
+   "sys": "hindi",
+   "title": "जल संरक्षण की आवश्यकता",
+   "level": "advanced",
+   "words": 295,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "HP05",
+   "lang": "hi",
+   "sys": "hindi",
+   "title": "सरकारी कार्यालय में अनुशासन",
+   "level": "advanced",
+   "words": 270,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "HP06",
+   "lang": "hi",
+   "sys": "hindi",
+   "title": "स्वास्थ्य और स्वच्छता (आरंभिक)",
+   "level": "beginner",
+   "words": 79,
+   "wpm": 40,
+   "transMin": 10,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "HP07",
+   "lang": "hi",
+   "sys": "hindi",
+   "title": "डिजिटल भुगतान और ग्रामीण अर्थव्यवस्था",
+   "level": "advanced",
+   "words": 277,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "EP03",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "Soil Health and Balanced Nutrition",
+   "level": "intermediate",
+   "words": 272,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "EP04",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "Conservation of Water",
+   "level": "advanced",
+   "words": 296,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "EP05",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "Discipline in Public Offices",
+   "level": "advanced",
+   "words": 281,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "EP06",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "Health and Cleanliness (Beginner)",
+   "level": "beginner",
+   "words": 69,
+   "wpm": 40,
+   "transMin": 10,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  },
+  {
+   "id": "EP07",
+   "lang": "en",
+   "sys": "pitman",
+   "title": "Digital Payments in Rural Areas",
+   "level": "advanced",
+   "words": 283,
+   "wpm": 80,
+   "transMin": 20,
+   "use": [
+    "dict",
+    "type"
+   ],
+   "locked": true
+  }
+ ]
+}

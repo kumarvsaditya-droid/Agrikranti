@@ -228,6 +228,15 @@
    "file": "ebooks/Agrikranti_Bihar_FSO_Food_Chemistry_Notes.pdf",
    "cover": "FSO<br>NOTES",
    "series": "bihar-fso"
+  },
+  {
+   "id": "steno",
+   "kind": "skills",
+   "title": "BSSC Stenographer - Beginner to Pro (Skills Course)",
+   "sub": "Hindi + English (Pitman) shorthand, Hindi/English typing lab, dictation 20-100 WPM, transcription analysis, mock skill test",
+   "pages": "",
+   "price": 49,
+   "cover": "STENO<br>COURSE"
   }
  ],
  "semester": [
@@ -315,6 +324,11 @@
   }
  ],
  "banners": [
+  {
+   "img": "img/banner-steno-49.jpg",
+   "go": "skills",
+   "new": true
+  },
   {
    "img": "img/banner-fci-ag3-99.jpg",
    "go": "tests:fci-ag3",
