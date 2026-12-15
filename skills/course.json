@@ -9,8 +9,10 @@
   "paidReady": true
  },
  "exam": {
-  "status": "reported",
-  "note": "ये मान BSSC Stenographer के लिए द्वितीयक स्रोतों (Adda247, Prepp, FreeJobAlert, PW) में बताए गए हैं। आधिकारिक BSSC अधिसूचना इस प्रोजेक्ट के साथ नहीं मिली, इसलिए परीक्षा से पहले नवीनतम अधिसूचना से अवश्य मिलाएँ। कुछ स्रोत केवल हिंदी आशुलिपि बताते हैं, कुछ हिंदी और अंग्रेज़ी दोनों।",
+  "status": "official",
+  "note": "स्रोत: बिहार कर्मचारी चयन आयोग, आशुलिपिक / आशुटंकक ग्रेड-III विज्ञापन (वि०सं०-07/25)। आशुलेखन जाँच में हिंदी एवं अंग्रेज़ी दोनों का श्रुतिलेखन। टंकण के लिए layout परीक्षा के शुरू में चुनना होगा, बीच में बदलने पर टाइप की गई सामग्री मिट सकती है। व्यावहारिक परीक्षा का विस्तृत कार्यक्रम आयोग लिखित परीक्षा के बाद अलग से जारी करेगा, उसे अवश्य देखें।",
+  "hiFont": "Mangal फ़ॉन्ट, Remington Gail keyboard layout",
+  "enFont": "UTF-8 फ़ॉन्ट, English (US) keyboard layout",
   "shWpm": 80,
   "dictWords": 320,
   "dictMin": 4,
@@ -27,13 +29,13 @@
   "रोज़ कम से कम 30 मिनट डिक्टेशन और 20 मिनट टाइपिंग (Agrikranti सलाह)।",
   "परीक्षा से पहले 100 WPM तक अभ्यास करें, ताकि 80 WPM आराम से निकले (Agrikranti सलाह)।",
   "टाइपिंग में 35 WPM और 1% से कम गलती का लक्ष्य रखें (Agrikranti सलाह)।",
-  "इस ऐप में गलती की गणना शब्द-स्तर का अनुमान है; आयोग की आधिकारिक गणना विधि अधिसूचना में देखें।"
+  "इस ऐप में गलती की गणना शब्द-स्तर का अनुमान है; विज्ञापन में full / half mistake की गणना विधि नहीं दी गई है।"
  ],
  "systems": {
   "hi": {
-   "name": "Hindi Shorthand (pranali abhi confirm hona baaki)",
-   "edition": "",
-   "label": "Admin panel mein apni book ki pranali ka naam likhein. Bina book ke koi chihn nahi dikhaye gaye."
+   "name": "Hindi Shorthand (pranali: admin chunenge)",
+   "edition": "प्रचलित पुस्तक-प्रणालियाँ: ऋषि प्रणाली (गया प्रसाद अग्रवाल) और कैलाश चंद्र प्रणाली",
+   "label": "BSSC विज्ञापन कोई विशेष प्रणाली निर्धारित नहीं करता, केवल गति और शुद्धता देखता है। Hindi के चिह्न copyright वाली पुस्तकों में हैं और कोई मुक्त-लाइसेंस स्रोत नहीं मिला, इसलिए चिह्न admin अपनी पुस्तक से जोड़ेंगे।"
   },
   "en": {
    "name": "Pitman Shorthand",
@@ -231,7 +233,7 @@
    "level": 1,
    "free": true,
    "title": "हिंदी टाइपिंग की शुरुआत: Unicode, Mangal और Remington Gail",
-   "theory": "सरकारी स्किल टेस्ट में हिंदी टाइपिंग आमतौर पर **Unicode** में **Mangal** फ़ॉन्ट पर होती है और कीबोर्ड लेआउट **Remington Gail** होता है। परीक्षा का सटीक लेआउट अपनी अधिसूचना में अवश्य देखें।\n- **Unicode** का अर्थ है कि टाइप किया गया हिंदी हर कंप्यूटर और मोबाइल पर सही दिखे। Mangal एक Unicode फ़ॉन्ट है।\n- **Remington Gail** पुराने हिंदी टाइपराइटर जैसा लेआउट है। कंप्यूटर पर इसे चलाने के लिए Remington Gail वाला हिंदी कीबोर्ड टूल install करना पड़ता है (अपने कोचिंग/परीक्षा केंद्र की सलाह के अनुसार)।\n- बैठने का तरीका और home row का नियम English जैसा ही है: उंगलियाँ अपनी जगह पर, नज़र स्क्रीन पर।\n- पहले मात्राएँ (ा ि ी ु ू े ै ो ौ), अनुस्वार (ं), चंद्रबिंदु (ँ) और हलंत (्) की कुंजियाँ पक्की करें, क्योंकि हिंदी टाइपिंग की ज़्यादातर गलतियाँ इन्हीं में होती हैं।\n- पूर्ण विराम (।) और अल्पविराम (,) की सही कुंजी सीखें।\n- मोबाइल पर अभ्यास से शुरुआत हो सकती है, पर परीक्षा कंप्यूटर कीबोर्ड पर होती है, इसलिए कंप्यूटर पर अभ्यास ज़रूर करें।",
+   "theory": "BSSC विज्ञापन 07/25 के अनुसार हिंदी टंकण **Mangal** फ़ॉन्ट और **Remington Gail** keyboard layout पर होगा, और English टंकण UTF-8 फ़ॉन्ट, English (US) layout पर।\n- **Unicode** का अर्थ है कि टाइप किया गया हिंदी हर कंप्यूटर और मोबाइल पर सही दिखे। Mangal एक Unicode फ़ॉन्ट है।\n- **Remington Gail** पुराने हिंदी टाइपराइटर जैसा लेआउट है। Agrikranti के Hindi Typing Lab में यह layout अंदर ही बना है (computer keyboard या on-screen keyboard से), इसलिए अलग software की ज़रूरत नहीं।\n- इस layout में छोटी इ की मात्रा (ि) typewriter की तरह व्यंजन से **पहले** दबाई जाती है: f फिर d = कि।\n- बैठने का तरीका और home row का नियम English जैसा ही है: उंगलियाँ अपनी जगह पर, नज़र स्क्रीन पर।\n- पहले मात्राएँ (ा ि ी ु ू े ै ो ौ), अनुस्वार (ं), चंद्रबिंदु (ँ) और हलंत (्) की कुंजियाँ पक्की करें, क्योंकि हिंदी टाइपिंग की ज़्यादातर गलतियाँ इन्हीं में होती हैं।\n- पूर्ण विराम (।) और अल्पविराम (,) की सही कुंजी सीखें।\n- मोबाइल पर अभ्यास से शुरुआत हो सकती है, पर परीक्षा कंप्यूटर कीबोर्ड पर होती है, इसलिए कंप्यूटर पर अभ्यास ज़रूर करें।",
    "hinglish": "Exam mein Hindi typing Mangal font aur Remington Gail layout par hoti hai. Computer mein Remington Gail wala keyboard tool lagaiye. Shuru mein matra, anusvar, chandrabindu aur halant ki keys pakki kijiye, kyunki zyada galti inhi mein hoti hai.",
    "exercise": [
     {
@@ -401,7 +403,79 @@
    "title": "Consonant Strokes I: Light and Heavy Pairs, Straight Strokes",
    "theory": "Pitman uses 24 consonant strokes. Many sounds come in **pairs**: the light sound is written with a thin stroke and the matching heavy sound with a thick stroke of the same shape and direction.\nStraight-stroke pairs:\n- **P / B**: sloping downstrokes.\n- **T / D**: upright (vertical) downstrokes.\n- **CH / J**: sloping downstrokes in the other direction.\n- **K / G**: horizontal strokes written from left to right.\nEach stroke has a fixed direction of writing. Learn the exact angle and direction of each stroke only from the chart of your textbook and copy each one at least 2 lines daily.",
    "hinglish": "P-B, T-D, CH-J, K-G - yeh jodiyan hain. Shape aur direction same, bas halki awaaz patli line aur bhaari awaaz moti line. Angle book ke chart se hi seekhiye, andaaze se nahi.",
-   "charts": [],
+   "charts": [
+    {
+     "src": "skills/media/pitman/pitman_straight.png",
+     "cap": "Pitman straight strokes: P B T D CH J K G",
+     "source": "Stroke images: Pitman-Translator, (c) 2017 Collin Tod, MIT License; दिशा Modern Course in Pitman Shorthand (New Era) के अनुसार"
+    }
+   ],
+   "anim": [
+    {
+     "d": "M4.5 15.8 L5.7 17.3 L8.5 20.1 L10.5 22.9 L13.6 25.4 L16.7 27.9 L18.7 30.7 L21.8 33.2 L24.8 35.8 L26.9 38.5 L29.9 41.1 L33.0 43.7 L36.0 46.2 L40.0 48.5 L42.4 50.9 L44.4 53.7 L46.3 55.9 L48.4 57.8 L50.3 59.9 L52.4 61.8 L54.1 63.8 L55.4 64.5 L55.4 64.5",
+     "img": "skills/media/pitman/Pee.png",
+     "w": 80,
+     "h": 80,
+     "sw": 3,
+     "cap": "P"
+    },
+    {
+     "d": "M7.3 18.5 L7.5 16.6 L9.3 16.3 L11.5 18.0 L13.1 19.6 L14.2 22.5 L15.7 24.0 L17.3 25.6 L19.0 27.2 L20.7 28.7 L22.3 30.3 L23.9 31.9 L25.5 33.6 L27.2 35.1 L28.8 36.6 L30.4 38.2 L32.0 39.9 L33.7 41.5 L34.9 43.5 L36.9 44.5 L38.5 46.1 L40.1 47.7 L41.7 49.3 L43.3 50.9 L44.9 52.5 L46.5 54.1 L48.1 55.7 L49.7 57.3 L51.3 58.9 L52.8 60.5 L54.4 62.1 L57.0 62.7 L58.8 63.9 L59.2 64.7",
+     "img": "skills/media/pitman/Bee.png",
+     "w": 80,
+     "h": 80,
+     "sw": 5,
+     "cap": "B"
+    },
+    {
+     "d": "M20.1 7.4 L20.1 9.0 L20.2 12.7 L20.2 16.7 L20.2 20.7 L20.2 24.7 L20.2 28.7 L20.2 32.7 L20.2 36.7 L20.2 40.7 L20.2 44.7 L20.2 48.7 L20.2 52.7 L20.2 56.7 L20.2 60.7 L19.9 63.6 L19.6 64.3",
+     "img": "skills/media/pitman/Tee.png",
+     "w": 80,
+     "h": 80,
+     "sw": 3,
+     "cap": "T"
+    },
+    {
+     "d": "M20.3 7.6 L19.9 9.2 L19.7 12.7 L19.6 16.7 L19.6 20.7 L19.7 24.7 L19.8 28.7 L20.0 32.7 L20.0 36.7 L20.1 40.7 L20.1 44.7 L20.1 48.7 L20.1 52.7 L20.6 56.0 L20.6 59.2 L20.5 62.1 L19.0 63.7 L19.0 63.7",
+     "img": "skills/media/pitman/Dee.png",
+     "w": 80,
+     "h": 80,
+     "sw": 5,
+     "cap": "D"
+    },
+    {
+     "d": "M60.3 7.8 L59.8 9.1 L58.3 11.8 L56.5 14.9 L54.4 17.5 L52.8 20.0 L51.2 22.4 L49.4 25.5 L47.7 28.7 L46.2 31.2 L44.6 33.6 L42.4 36.1 L40.7 39.3 L39.1 42.5 L37.4 45.4 L35.6 48.6 L34.2 51.1 L32.7 53.5 L30.4 56.0 L28.7 59.2 L27.1 62.4 L25.7 65.5 L24.2 67.1 L23.8 67.7",
+     "img": "skills/media/pitman/Chay.png",
+     "w": 80,
+     "h": 80,
+     "sw": 3,
+     "cap": "CH"
+    },
+    {
+     "d": "M55.8 10.9 L54.4 11.3 L53.5 13.5 L52.0 15.1 L50.5 17.7 L50.1 20.7 L48.7 22.3 L48.4 25.2 L46.4 27.2 L45.4 29.4 L44.5 31.6 L42.5 33.7 L42.1 36.7 L40.8 38.4 L40.3 41.3 L38.3 43.2 L37.3 45.3 L35.9 47.1 L34.4 48.9 L33.0 50.6 L33.2 53.2 L31.9 55.1 L30.3 56.8 L28.9 58.4 L28.5 61.3 L26.5 64.1 L25.1 66.6 L23.7 67.5 L23.7 67.5",
+     "img": "skills/media/pitman/Jay.png",
+     "w": 80,
+     "h": 80,
+     "sw": 5,
+     "cap": "J"
+    },
+    {
+     "d": "M3.6 64.2 L5.1 64.0 L8.7 64.0 L12.7 64.0 L16.7 64.0 L20.7 64.0 L24.7 64.0 L28.7 64.0 L32.7 64.0 L36.7 64.0 L40.7 64.0 L44.7 64.0 L48.7 64.0 L52.7 64.0 L56.7 64.0 L60.7 64.0 L64.7 64.0 L68.7 64.0 L72.7 64.0 L75.4 63.8 L76.1 63.4",
+     "img": "skills/media/pitman/Kay.png",
+     "w": 80,
+     "h": 80,
+     "sw": 3,
+     "cap": "K"
+    },
+    {
+     "d": "M3.2 62.8 L3.2 64.6 L5.5 65.3 L7.1 66.6 L10.4 65.9 L14.3 64.5 L17.6 64.4 L20.0 65.8 L23.1 64.5 L26.3 64.5 L29.5 64.4 L31.9 65.8 L34.8 65.0 L37.2 65.0 L40.7 63.1 L44.7 63.1 L48.7 63.1 L52.7 63.1 L56.7 63.1 L59.9 64.4 L63.1 64.4 L65.5 64.9 L68.7 64.4 L72.0 64.6 L74.8 65.3 L75.9 66.1 L76.5 65.1",
+     "img": "skills/media/pitman/Gay.png",
+     "w": 80,
+     "h": 80,
+     "sw": 5,
+     "cap": "G"
+    }
+   ],
    "examples": [
     {
      "w": "P and B",
@@ -468,10 +542,8 @@
      "a": 1
     }
    ],
-   "source": "Pitman Shorthand (New Era / Instructor and Key) - course admin ko apni book ki edition aur page yahan likhni hai",
-   "status": "needs-chart",
-   "note": "The authentic stroke chart for this lesson will be added from the Pitman textbook selected for this course. Until the chart is uploaded, study the outlines from your printed book page by page.",
-   "anim": []
+   "source": "Pitman Shorthand (New Era / Instructor and Key) - course admin ko apni book ki edition aur page yahan likhni hai | Stroke images: Pitman-Translator, (c) 2017 Collin Tod, MIT License; दिशा Modern Course in Pitman Shorthand (New Era) के अनुसार",
+   "status": "verified"
   },
   {
    "id": "HI-01",

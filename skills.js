@@ -32,6 +32,7 @@
     + '.skl .chart img{width:100%;border-radius:10px;background:#fff;cursor:zoom-in}.skl .zoomov{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:flex;flex-direction:column}.skl-zoom .zc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}.skl-zoom img{transform-origin:0 0;background:#fff}'
     + '.skl svg.anim path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:skld 2.2s ease forwards}@keyframes skld{to{stroke-dashoffset:0}}'
     + '.skl .phase{font-family:var(--display);font-size:24px;color:var(--green)}'
+    + '.skl .rgk div{gap:2px}.skl .rgk span{flex:1 1 0;min-width:0 !important;padding:3px 0;overflow:hidden}.skl .rgk span[data-rk=SPACE]{flex:4 1 0}.skl .rgk span[data-rk=SHIFT],.skl .rgk span[data-rk=BKSP]{flex:2 1 0}.skl label input[type=checkbox]{width:auto;margin-right:6px;vertical-align:middle}'
     + '@media(min-width:620px){.skl .mods{grid-template-columns:repeat(3,1fr)}}';
 
   function st() { var s = get('skills', null) || {}; s.done = s.done || {}; s.quiz = s.quiz || {}; s.typ = s.typ || []; s.dic = s.dic || []; s.exm = s.exm || []; s.days = s.days || {}; return s; }
@@ -117,6 +118,58 @@
   }
   function resTable(res) {
     return '<table class="t"><tr><th>कुल शब्द (संदर्भ)</th><td>' + res.refN + '</td></tr><tr><th>सही शब्द</th><td>' + res.c.ok + '</td></tr><tr><th>Spelling गलती</th><td>' + res.c.sp + '</td></tr><tr><th>गलत शब्द</th><td>' + res.c.wr + '</td></tr><tr><th>छूटे शब्द (omission)</th><td>' + res.c.om + '</td></tr><tr><th>अतिरिक्त शब्द</th><td>' + res.c.ex + '</td></tr><tr><th>कुल गलतियाँ</th><td><b>' + res.err + ' (' + res.errPct + '%)</b></td></tr></table>';
+  }
+
+  /* ---------- Remington GAIL (Hindi) - keymap from SIL Keyman remington_gail (MIT) ---------- */
+  var RG = null, RGL = null;
+  function rgLoad() { if (RG) return Promise.resolve(RG); if (RGL) return RGL; RGL = fetch('skills/remington-gail.json').then(function (r) { return r.json(); }).then(function (j) { j.ctx.sort(function (a, b) { return ((b.ctx || b.after || '').length + (b.cls ? 1 : 0)) - ((a.ctx || a.after || '').length + (a.cls ? 1 : 0)); }); RG = j; return j; }).catch(function () { RGL = null; return null; }); return RGL; }
+  var VKC = { Backquote: 'BKQUOTE', Minus: 'HYPHEN', Equal: 'EQUAL', BracketLeft: 'LBRKT', BracketRight: 'RBRKT', Backslash: 'BKSLASH', Semicolon: 'COLON', Quote: 'QUOTE', Comma: 'COMMA', Period: 'PERIOD', Slash: 'SLASH' };
+  function rgKeyId(code, shift, alt) { var vk = /^Key[A-Z]$/.test(code) ? code.slice(3) : /^Digit\d$/.test(code) ? code.slice(5) : VKC[code]; if (!vk) return null; return (shift ? 'S' : '') + (alt ? 'A' : '') + '|' + vk; }
+  var CONS = /[\u0915-\u0939\u0958-\u095F]/;
+  function rgApply(before, k, st0) {
+    if (!RG) return null;
+    if (st0.pendI && before.slice(-1) === '\u093F') {   /* typewriter order: ि is typed before the consonant */
+      var sub = { pendI: false }, core = before.slice(0, -1), res = rgApply0(core, k, sub);
+      if (res !== null && res.length >= core.length && res.slice(0, core.length) === core) { var last = res.slice(-1);
+        if (last === '\u094D') return res + '\u093F';
+        if (CONS.test(last) || last === '\u093C') { st0.pendI = false; return res + '\u093F'; } }
+      if (res !== null && res.length < before.length && /\u094D$/.test(core)) { var l2 = res.slice(-1); if (CONS.test(l2)) { st0.pendI = false; return res + '\u093F'; } }
+      st0.pendI = false;
+    }
+    return rgApply0(before, k, st0);
+  }
+  function rgApply0(before, k, st0) {
+    var out = null, nb = null;
+    for (var i = 0; i < RG.ctx.length && nb === null; i++) { var r = RG.ctx[i]; if (r.k !== k) continue;
+      if (r.ctx !== undefined) { if (before.slice(-r.ctx.length) === r.ctx) nb = before.slice(0, -r.ctx.length) + r.out; continue; }
+      var af = r.after || ''; if (af && before.slice(-af.length) !== af) continue; var ch = before.charAt(before.length - af.length - 1), ix = ch ? r.cls.indexOf(ch) : -1; if (ix < 0) continue;
+      var head = before.slice(0, before.length - af.length - 1);
+      nb = r.map ? head + r.map.charAt(ix) : r.keep ? before + r.out : head + r.out; }
+    if (nb !== null) { st0.pendI = false; return nb; }
+    out = RG.base[k]; if (out === undefined) return null;
+    if (out === '\u093F') { st0.pendI = true; return before + out; }
+    st0.pendI = false; return before + out;
+  }
+  function rgAttach(ta) {
+    var st0 = { pendI: false };
+    ta.addEventListener('keydown', function (e) {
+      if (!ta.dataset.rg || e.ctrlKey && !e.altKey || e.metaKey) return;
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'Backspace') { st0.pendI = false; return; }
+      var alt = (e.getModifierState && e.getModifierState('AltGraph')) || (e.ctrlKey && e.altKey);
+      var k = rgKeyId(e.code || '', e.shiftKey, alt); if (!k) return;
+      insert(k, e);
+    });
+    function insert(k, e) {
+      var a = ta.selectionStart, b = ta.selectionEnd, v = ta.value, res = rgApply(v.slice(0, a), k, st0); if (res === null) return false;
+      if (e) e.preventDefault(); ta.value = res + v.slice(b); ta.selectionStart = ta.selectionEnd = res.length; ta.dispatchEvent(new Event('input', { bubbles: true })); return true;
+    }
+    return { press: function (k) { if (k === 'SPACE') { st0.pendI = false; var a = ta.selectionStart; ta.value = ta.value.slice(0, a) + ' ' + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = a + 1; ta.dispatchEvent(new Event('input', { bubbles: true })); return; } if (k === 'BKSP') { var a2 = ta.selectionStart; if (a2 > 0) { ta.value = ta.value.slice(0, a2 - 1) + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = a2 - 1; ta.dispatchEvent(new Event('input', { bubbles: true })); } return; } insert(k, null); } };
+  }
+  var RGROWS = [['BKQUOTE', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'HYPHEN', 'EQUAL'], ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'LBRKT', 'RBRKT', 'BKSLASH'], ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'COLON', 'QUOTE'], ['Z', 'X', 'C', 'V', 'B', 'N', 'M', 'COMMA', 'PERIOD', 'SLASH']];
+  var VKL = { BKQUOTE: '`', HYPHEN: '-', EQUAL: '=', LBRKT: '[', RBRKT: ']', BKSLASH: '\\', COLON: ';', QUOTE: "'", COMMA: ',', PERIOD: '.', SLASH: '/' };
+  function disp(x) { if (x == null) return ''; return /^[\u093E-\u094D\u0901-\u0903\u093C]/.test(x) ? '\u25CC' + x : x; }
+  function rgChart(tap) {
+    return '<div class="kb rgk">' + RGROWS.map(function (r) { return '<div>' + r.map(function (vk) { var n = RG.base['|' + vk], sh = RG.base['S|' + vk]; return '<span ' + (tap ? 'data-rk="' + vk + '" ' : '') + 'style="min-width:26px;padding:3px 0;line-height:1.15;font-family:Mangal,\'Noto Sans Devanagari\',sans-serif"><small style="display:block;color:var(--muted);font-size:10px">' + esc(disp(sh)) + '</small><b style="font-size:15px">' + esc(disp(n)) + '</b><small style="display:block;color:#6c7d71;font-size:9px">' + esc(VKL[vk] || vk) + '</small></span>'; }).join('') + '</div>'; }).join('') + (tap ? '<div><span data-rk="SHIFT" style="min-width:70px">⇧ Shift</span><span data-rk="SPACE" style="min-width:150px">space</span><span data-rk="BKSP" style="min-width:60px">⌫</span></div>' : '') + '</div>';
   }
 
   /* ---------- TTS dictation engine ---------- */
@@ -231,8 +284,8 @@
   }
   function theory() {
     var e = ex(), sy = D.systems || {};
-    var body = '<div class="card"><b>📌 परीक्षा के नियम (BSSC Stenographer स्किल टेस्ट)</b><div class="warnb" style="margin:8px 0">' + esc(e.note || '') + '</div><table class="t">'
-      + '<tr><th>आशुलिपि गति</th><td>' + e.shWpm + ' WPM (हिंदी / English)</td></tr><tr><th>डिक्टेशन</th><td>' + e.dictWords + ' शब्द, ' + e.dictMin + ' मिनट</td></tr><tr><th>नोट जाँच समय</th><td>' + e.noteCheckMin + ' मिनट</td></tr><tr><th>सुधार समय</th><td>' + e.correctMin + ' मिनट</td></tr><tr><th>ट्रांसक्रिप्शन</th><td>' + e.transMin + ' मिनट</td></tr><tr><th>टाइपिंग (हिंदी / English)</th><td>' + e.typeWords + ' शब्द, ' + e.typeMin + ' मिनट (' + e.typeWpm + ' WPM)</td></tr><tr><th>अधिकतम गलती: आशुलिपि</th><td>' + e.shErrMax + '%</td></tr><tr><th>अधिकतम गलती: टाइपिंग</th><td>' + e.typeErrMax + '%</td></tr></table></div>'
+    var body = '<div class="card"><b>📌 परीक्षा के नियम (BSSC Stenographer स्किल टेस्ट)</b>' + (e.status === 'official' ? ' <span class="pill g">आधिकारिक विज्ञापन से</span>' : '') + '<div class="warnb" style="margin:8px 0">' + esc(e.note || '') + '</div><table class="t">'
+      + '<tr><th>आशुलिपि गति</th><td>' + e.shWpm + ' WPM (हिंदी / English)</td></tr><tr><th>डिक्टेशन</th><td>' + e.dictWords + ' शब्द, ' + e.dictMin + ' मिनट</td></tr><tr><th>प्रारंभ में अतिरिक्त समय</th><td>' + e.noteCheckMin + ' मिनट</td></tr><tr><th>सुधार समय</th><td>' + e.correctMin + ' मिनट</td></tr><tr><th>ट्रांसक्रिप्शन</th><td>' + e.transMin + ' मिनट</td></tr><tr><th>टाइपिंग (हिंदी / English)</th><td>' + e.typeWords + ' शब्द, ' + e.typeMin + ' मिनट (' + e.typeWpm + ' WPM)' + (e.hiFont ? '<br>हिंदी: ' + esc(e.hiFont) : '') + (e.enFont ? '<br>English: ' + esc(e.enFont) : '') + '</td></tr><tr><th>अधिकतम गलती: आशुलिपि</th><td>' + e.shErrMax + '%</td></tr><tr><th>अधिकतम गलती: टाइपिंग</th><td>' + e.typeErrMax + '%</td></tr></table></div>'
       + '<div class="card"><b>💡 अभ्यास सुझाव (आधिकारिक नियम नहीं)</b><ul class="small">' + (D.practice || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>'
       + '<div class="card"><b>✒️ इस कोर्स की शॉर्टहैंड प्रणालियाँ</b>' + ['hi', 'en'].map(function (l) { var x = sy[l] || {}; return '<div style="margin-top:8px"><b>' + langName(l) + ':</b> ' + esc(x.name || '') + (x.edition ? ' <span class="muted">(' + esc(x.edition) + ')</span>' : '') + '<div class="muted small">' + esc(x.label || '') + '</div></div>'; }).join('') + '</div>'
       + '<div class="card"><b>📏 WPM और गलती की गणना (इस ऐप में)</b><ul class="small"><li>WPM = शब्द ÷ मिनट (शब्द = स्पेस से अलग किया गया हर शब्द)।</li><li>Net WPM = केवल सही शब्द ÷ मिनट।</li><li>गलती = spelling + गलत शब्द + छूटे + अतिरिक्त शब्द। गलती % = गलती ÷ संदर्भ शब्द × 100।</li><li>विराम चिह्न डिफ़ॉल्ट रूप से नहीं गिने जाते (सेटिंग से चालू करें)। आयोग की आधिकारिक गणना (full / half mistake) अधिसूचना से देखें।</li></ul></div>'
@@ -261,7 +314,7 @@
       + '<div class="card tx"><b>📖 Theory</b>' + fmt(l.theory) + '</div>'
       + (l.hinglish ? '<div class="hg tx"><b>🗣️ आसान Hinglish</b>' + fmt(l.hinglish) + '</div>' : '')
       + '<div class="card chart"><b>🖼️ प्रामाणिक Symbol Chart</b>' + ((l.charts || []).length ? l.charts.map(function (c, i) { return /\.pdf$/i.test(c.src) ? '<p><a href="' + esc(c.src) + '" target="_blank" rel="noopener">📄 ' + esc(c.cap || 'PDF चार्ट') + '</a></p>' : '<figure style="margin:8px 0"><img src="' + esc(c.src) + '" alt="' + esc(c.cap || 'chart') + '" data-zoom="' + i + '" loading="lazy"><figcaption class="muted small">' + esc(c.cap || '') + (c.source ? ' · स्रोत: ' + esc(c.source) : '') + ' · tap = zoom</figcaption></figure>'; }).join('') : '<div class="muted small">अभी इस पाठ में चार्ट नहीं जुड़ा है। चार्ट केवल चुनी हुई पुस्तक से admin panel द्वारा जोड़ा जाएगा, अनुमान से कोई चिह्न नहीं बनाया गया।</div>') + '</div>'
-      + ((l.anim || []).length ? '<div class="card"><b>✏️ Stroke-writing demo</b><div class="row2">' + l.anim.map(function (a) { return '<figure style="margin:0;text-align:center"><svg class="anim" viewBox="0 0 ' + (a.w || 120) + ' ' + (a.h || 120) + '" width="120" height="120" style="background:#0b110d;border-radius:10px"><path d="' + esc(a.d) + '"/></svg><figcaption class="small">' + esc(a.cap || '') + '</figcaption></figure>'; }).join('') + '</div><button class="iconbtn" id="replayAnim" style="margin-top:6px">↻ दोबारा दिखाएँ</button></div>' : '')
+      + ((l.anim || []).length ? '<div class="card"><b>✏️ Stroke-writing demo</b><div class="muted small">लाल रेखा जिस सिरे से शुरू होती है, वहीं से कलम चलाएँ।</div><div class="row2">' + l.anim.map(function (a) { return '<figure style="margin:0;text-align:center"><svg class="anim" viewBox="0 0 ' + (a.w || 120) + ' ' + (a.h || 120) + '" width="110" height="110" style="background:#fff;border-radius:10px">' + (a.img ? '<image href="' + esc(a.img) + '" x="0" y="0" width="' + (a.w || 120) + '" height="' + (a.h || 120) + '" opacity="0.28"/>' : '') + '<path d="' + esc(a.d) + '" style="stroke:#c0392b;stroke-width:' + (a.sw || 3) + '"/></svg><figcaption class="small">' + esc(a.cap || '') + '</figcaption></figure>'; }).join('') + '</div><button class="iconbtn" id="replayAnim" style="margin-top:6px">↻ दोबारा दिखाएँ</button></div>' : '')
       + ((l.examples || []).length ? '<div class="card"><b>🔎 Examples</b><table class="t" style="margin-top:6px">' + l.examples.map(function (e) { return '<tr><td><b>' + esc(e.w) + '</b>' + (e.img ? '<br><img src="' + esc(e.img) + '" style="max-width:140px;background:#fff;border-radius:6px">' : '') + '</td><td>' + esc(e.note || '') + '</td></tr>'; }).join('') + '</table></div>' : '')
       + ((l.exercise || []).length ? '<div class="card"><b>📝 Practice exercise</b>' + l.exercise.map(function (e, i) { return '<div style="margin-top:8px"><div>' + (i + 1) + '. ' + esc(e.q) + '</div><button class="iconbtn" data-ans="' + i + '" style="margin-top:4px">उत्तर कुंजी देखें</button><div class="okmsg" id="ans' + i + '" hidden>✅ ' + esc(e.a) + '</div></div>'; }).join('') + '<div class="muted small" style="margin-top:8px">पहले कॉपी में खुद लिखें, फिर उत्तर देखें।</div></div>' : '')
       + ((l.quiz || []).length ? '<div class="card"><b>🧠 Revision test</b>' + (s.quiz[l.id] ? '<div class="muted small">पिछला स्कोर: ' + s.quiz[l.id].s + '/' + s.quiz[l.id].n + '</div>' : '') + '<div id="qz"></div><button class="btn" id="qsub" style="margin-top:8px">जमा करें</button><div id="qres"></div></div>' : '')
@@ -296,7 +349,7 @@
     var ps = passages(lang, 'type').filter(usable), tch = ps.length ? ps[dayNo() % ps.length] : null;
     var p = passById(pid) || tch; var e = ex();
     var body = '<div class="row2"><button class="iconbtn" data-sr="type:hi"' + (lang === 'hi' ? ' style="border-color:var(--gold)"' : '') + '>हिंदी</button><button class="iconbtn" data-sr="type:en"' + (lang === 'en' ? ' style="border-color:var(--gold)"' : '') + '>English</button></div>'
-      + (lang === 'hi' ? '<div class="warnb small">⌨️ परीक्षा में Hindi typing आमतौर पर <b>Mangal (Unicode)</b> फ़ॉन्ट और <b>Remington Gail</b> लेआउट पर होती है। अपने कंप्यूटर में Remington Gail कीबोर्ड चालू करके यहाँ टाइप करें; मोबाइल पर अपने Hindi कीबोर्ड से अभ्यास करें। ऐप के अंदर Remington Gail की-मैप और कीबोर्ड चार्ट अभी नहीं जोड़ा गया है (प्रामाणिक चार्ट मिलने पर जुड़ेगा)।</div>' : '')
+      + (lang === 'hi' ? '<div class="warnb small">⌨️ BSSC विज्ञापन 07/25 के अनुसार हिंदी टंकण <b>Mangal फ़ॉन्ट</b>, <b>Remington Gail</b> layout पर होगा। इस lab में Remington GAIL अंदर ही बना है: computer keyboard से सीधे टाइप करें (अपना Hindi keyboard बंद रखें), मोबाइल पर नीचे वाला on-screen Remington keyboard चलाएँ। ि (छोटी इ) typewriter की तरह व्यंजन से पहले दबाएँ (f फिर d = कि)।</div><div class="card"><label><input type="checkbox" id="trg" checked> App का Remington GAIL चालू</label> <label style="margin-left:10px"><input type="checkbox" id="tosk"> 📱 On-screen keyboard</label><details style="margin-top:6px"><summary class="small">⌨️ Remington GAIL keyboard chart देखें</summary><div id="rgchart" class="small muted">लोड हो रहा है...</div><div class="muted small">ऊपर = Shift के साथ, बीच = सामान्य, नीचे = English key। Keymap स्रोत: SIL Keyman remington_gail (MIT License)।</div></details></div>' : '')
       + '<div class="card"><label>Passage</label><select id="tp" style="width:100%">' + passageOptions(lang, 'type', p && p.id) + '</select>' + (tch ? '<div class="muted small" style="margin-top:4px">⭐ आज का चैलेंज: ' + esc(tch.title) + '</div>' : '')
       + '<div class="row2" style="margin-top:8px"><label class="grow">समय <select id="tm"><option value="5">5 मिनट</option><option value="10" selected>10 मिनट</option><option value="c">Custom</option></select></label><input id="tmc" type="number" min="1" max="30" value="3" style="width:70px" hidden></div>'
       + '<div class="row2" style="margin-top:8px"><label><input type="checkbox" id="tex"' + (mode === 'exam' ? ' checked' : '') + '> परीक्षा मोड (' + e.typeMin + ' मिनट, passage छिपा नहीं, सीमा ' + e.typeErrMax + '%)</label></div>'
@@ -307,6 +360,8 @@
     var tm = document.getElementById('tm'), tmc = document.getElementById('tmc');
     tm.onchange = function () { tmc.hidden = tm.value !== 'c'; };
     document.getElementById('tex').onchange = function () { if (this.checked) tm.value = String(e.typeMin || 10); };
+    if (lang === 'hi') { var trg0 = get('skl_rg', true), osk0 = get('skl_osk', false); document.getElementById('trg').checked = trg0; document.getElementById('tosk').checked = osk0; document.getElementById('trg').onchange = function () { set('skl_rg', this.checked); }; document.getElementById('tosk').onchange = function () { set('skl_osk', this.checked); if (this.checked) { document.getElementById('trg').checked = true; set('skl_rg', true); } };
+      rgLoad().then(function (j) { var c = document.getElementById('rgchart'); if (c) c.innerHTML = j ? rgChart(false) : 'Keymap लोड नहीं हुआ।'; }); }
     document.getElementById('tgo').onclick = function () { var pp = passById(document.getElementById('tp').value); if (!pp || !usable(pp)) return; var min = tm.value === 'c' ? Math.max(1, +tmc.value || 3) : +tm.value; runTyping(lang, pp, min, document.getElementById('tex').checked, document.getElementById('tpu').checked); };
   }
   function typingHistory(lang) {
@@ -318,7 +373,7 @@
     var body = '<div class="live"><div class="tile"><b id="lt">' + mmss(total) + '</b><span>समय</span></div><div class="tile"><b id="lw">0</b><span>WPM</span></div><div class="tile"><b id="la">-</b><span>शुद्धता</span></div></div>'
       + '<div class="ref ' + lang + '" id="ref">' + W.map(function (w, i) { return '<span data-i="' + i + '">' + esc(w) + '</span>'; }).join(' ') + '</div>'
       + '<textarea class="ty ' + lang + '" id="ta" lang="' + (lang === 'hi' ? 'hi' : 'en') + '" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="' + (lang === 'hi' ? 'यहाँ टाइप करना शुरू करें, समय पहली की दबाते ही चलेगा...' : 'Start typing here. The timer starts with your first key...') + '"></textarea>'
-      + (lang === 'en' ? '<div class="kb" id="kb">' + KB.map(function (r) { return '<div>' + r.map(function (k) { return '<span data-k="' + esc(k) + '">' + esc(k) + '</span>'; }).join('') + '</div>'; }).join('') + '<div><span data-k=" " style="min-width:200px">space</span><span data-k="⌫">⌫</span></div></div>' : '')
+      + (lang === 'hi' ? '<div id="osk"></div>' : '') + (lang === 'en' ? '<div class="kb" id="kb">' + KB.map(function (r) { return '<div>' + r.map(function (k) { return '<span data-k="' + esc(k) + '">' + esc(k) + '</span>'; }).join('') + '</div>'; }).join('') + '<div><span data-k=" " style="min-width:200px">space</span><span data-k="⌫">⌫</span></div></div>' : '')
       + '<div class="row2"><button class="btn" id="tfin">✔ समाप्त करें और परिणाम देखें</button></div><div class="muted small">' + esc(p.title) + ' · ' + W.length + ' शब्द · ' + min + ' मिनट' + (examMode ? ' · परीक्षा मोड' : '') + '</div>';
     page('⌨️ ' + langName(lang) + ' Typing', body);
     var ta = document.getElementById('ta'), lt = document.getElementById('lt'), lw = document.getElementById('lw'), la = document.getElementById('la'), ref = document.getElementById('ref'), last = -1;
@@ -333,6 +388,9 @@
     }
     function kbHi() { var kb = document.getElementById('kb'); if (!kb) return; var v = ta.value, k = p.text.indexOf(v) === 0 ? (p.text.charAt(v.length) || '').toLowerCase() : '⌫'; kb.querySelectorAll('span').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-k') === k); }); }
     ta.addEventListener('input', function () { if (!t0) { t0 = Date.now(); RUN.tt = setInterval(upd, 1000); } kbHi(); });
+    if (lang === 'hi' && get('skl_rg', true)) { ta.dataset.rg = '1'; var rgc = rgAttach(ta), shf = false;
+      rgLoad().then(function (j) { if (!j || !get('skl_osk', false)) return; var o = document.getElementById('osk'); if (!o) return; ta.setAttribute('inputmode', 'none'); o.innerHTML = rgChart(true);
+        o.addEventListener('click', function (ev) { var b = ev.target.closest('[data-rk]'); if (!b) return; ev.preventDefault(); var k = b.getAttribute('data-rk'); if (k === 'SHIFT') { shf = !shf; b.style.background = shf ? 'var(--gold)' : ''; return; } if (k === 'SPACE' || k === 'BKSP') rgc.press(k); else { rgc.press((shf ? 'S' : '') + '|' + k); if (shf) { shf = false; var sb = o.querySelector('[data-rk=SHIFT]'); if (sb) sb.style.background = ''; } } ta.focus(); }); }); }
     kbHi();
     function finish() {
       if (done) return; done = true; clearInterval(RUN.tt);
@@ -470,7 +528,7 @@
   }
   function exam() {
     var e = ex();
-    var body = '<div class="card"><b>🏁 BSSC Stenographer - पूरा स्किल टेस्ट सिमुलेशन</b><ol class="small" style="margin:6px 0;padding-left:20px"><li>डिक्टेशन: ' + e.dictWords + ' शब्द, ' + e.shWpm + ' WPM (' + e.dictMin + ' मिनट) - कॉपी में shorthand लिखें</li><li>नोट जाँच: ' + e.noteCheckMin + ' मिनट</li><li>सुधार: ' + e.correctMin + ' मिनट</li><li>ट्रांसक्रिप्शन: ' + e.transMin + ' मिनट (गलती सीमा ' + e.shErrMax + '%)</li><li>टाइपिंग टेस्ट: ' + e.typeWords + ' शब्द, ' + e.typeMin + ' मिनट (' + e.typeWpm + ' WPM, सीमा ' + e.typeErrMax + '%)</li></ol><div class="warnb small">' + esc(e.note || '') + ' चरणों का क्रम और समय admin panel से बदला जा सकता है।</div>'
+    var body = '<div class="card"><b>🏁 BSSC Stenographer - पूरा स्किल टेस्ट सिमुलेशन</b><ol class="small" style="margin:6px 0;padding-left:20px"><li>प्रारंभ में अतिरिक्त समय: ' + e.noteCheckMin + ' मिनट</li><li>डिक्टेशन: ' + e.dictWords + ' शब्द, ' + e.shWpm + ' WPM (' + e.dictMin + ' मिनट) - कॉपी में shorthand लिखें</li><li>सुधार: ' + e.correctMin + ' मिनट</li><li>ट्रांसक्रिप्शन: ' + e.transMin + ' मिनट (गलती सीमा ' + e.shErrMax + '%)</li><li>टाइपिंग टेस्ट: ' + e.typeWords + ' शब्द, ' + e.typeMin + ' मिनट (' + e.typeWpm + ' WPM, सीमा ' + e.typeErrMax + '%)</li></ol><div class="warnb small">' + esc(e.note || '') + ' चरणों का क्रम और समय admin panel से बदला जा सकता है।</div>'
       + '<div class="row2" style="margin-top:10px"><select id="el"><option value="hi">हिंदी</option><option value="en">English</option></select><label><input type="checkbox" id="ety" checked> टाइपिंग टेस्ट भी</label></div><button class="btn gold block" id="ego" style="margin-top:10px">▶ परीक्षा शुरू करें</button></div>' + (owned() ? '' : '<div class="warnb small">Demo: free passages से चलेगा।</div>') + examHistory();
     page('🏁 Final Exam <span>Practice</span>', body);
     document.getElementById('ego').onclick = function () { examFlow(document.getElementById('el').value, st().exm.length, document.getElementById('ety').checked); };
@@ -487,7 +545,7 @@
       RUN.ct = setInterval(function () { var l = sec - (Date.now() - t0) / 1000, el = document.getElementById('ct'); if (el) el.textContent = mmss(l); if (l <= 0) { clearInterval(RUN.ct); next(); } }, 500);
     }
     function dictStep() {
-      page('🏁 <span>डिक्टेशन</span>', '<div class="card" style="text-align:center"><div class="phase">चरण 1: डिक्टेशन ' + wpm + ' WPM</div><div class="big" id="ct" style="font-size:64px">0:00</div><div class="bar" style="margin:10px 0"><i id="cb" style="width:0"></i></div><div class="small">कॉपी में shorthand लिखें। स्क्रीन पर पाठ नहीं दिखेगा।</div><button class="btn gold" id="cs" style="margin-top:10px">▶ डिक्टेशन शुरू</button></div><div class="muted small">Browser आवाज़ अभ्यास के लिए है, आधिकारिक रिकॉर्डिंग नहीं।</div>', true);
+      page('🏁 <span>डिक्टेशन</span>', '<div class="card" style="text-align:center"><div class="phase">चरण 2: डिक्टेशन ' + wpm + ' WPM</div><div class="big" id="ct" style="font-size:64px">0:00</div><div class="bar" style="margin:10px 0"><i id="cb" style="width:0"></i></div><div class="small">कॉपी में shorthand लिखें। स्क्रीन पर पाठ नहीं दिखेगा।</div><button class="btn gold" id="cs" style="margin-top:10px">▶ डिक्टेशन शुरू</button></div><div class="muted small">Browser आवाज़ अभ्यास के लिए है, आधिकारिक रिकॉर्डिंग नहीं।</div>', true);
       var dd = new Dictator(text, lang, wpm, (voicesFor(lang)[0] || {}).name, { tick: function (t) { var a = document.getElementById('ct'); if (a) { a.textContent = mmss(t); document.getElementById('cb').style.width = (t / dd.total * 100) + '%'; } }, end: function () { next(); } });
       RUN.d = dd; document.getElementById('cs').onclick = function () { this.remove(); dd.play(); };
     }
@@ -503,7 +561,7 @@
       page('🏁 Exam <span>Result</span>', '<div class="card"><table class="t"><tr><th>भाग</th><th>परिणाम</th><th>सीमा</th><th></th></tr><tr><td>आशुलिपि (ट्रांसक्रिप्शन)</td><td>गलती ' + sh.errPct + '% · शुद्धता ' + sh.acc + '%</td><td>≤ ' + lim + '%</td><td>' + (rec.shPass ? '✅' : '❌') + '</td></tr>' + (ty ? '<tr><td>टाइपिंग</td><td>' + ty.net + ' WPM · गलती ' + ty.errPct + '%</td><td>' + (e.typeWpm || 30) + ' WPM, ≤ ' + tl + '%</td><td>' + (rec.tyPass ? '✅' : '❌') + '</td></tr>' : '') + '</table><div class="muted small" style="margin-top:6px">यह अभ्यास अनुमान है, आधिकारिक परिणाम नहीं।</div></div><div class="card"><b>🔍 ट्रांसक्रिप्शन की गलतियाँ</b>' + diffHtml(sh) + '</div><div class="row2"><button class="btn gold" data-sr="exam">↻ नई परीक्षा</button><button class="btn ghost" data-sr="home">🎓 Skills</button></div>');
       R = 'exam';
     }
-    steps = [dictStep, function () { timerStep('चरण 2: नोट जाँच', (e.noteCheckMin || 1) * 60, 'अपने नोट्स पढ़ें। अभी टाइप न करें।', next); }, function () { timerStep('चरण 3: सुधार', (e.correctMin || 2) * 60, 'नोट्स में सुधार करें।', next); }, trStep].concat(withTyping ? [tyStep] : []).concat([result]);
+    steps = [function () { timerStep('चरण 1: प्रारंभिक समय', (e.noteCheckMin || 1) * 60, 'डिक्टेशन से पहले का अतिरिक्त समय: कॉपी, पेंसिल तैयार करें। इसके बाद डिक्टेशन शुरू होगा।', next); }, dictStep, function () { timerStep('चरण 3: सुधार', (e.correctMin || 2) * 60, 'अपनी shorthand कॉपी में सुधार करें। अभी टाइप न करें।', next); }, trStep].concat(withTyping ? [tyStep] : []).concat([result]);
     function next() { stop(); var f = steps[k++]; if (f) f(); }
     R = 'examrun'; next();
   }
