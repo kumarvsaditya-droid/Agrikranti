@@ -6,7 +6,7 @@
   "sub": "Hindi + English shorthand, typing, dictation aur skill test ki poori taiyari",
   "instructor": "Aditya Sir - Gold Medalist",
   "brand": "Agrikranti1928",
-  "paidReady": false
+  "paidReady": true
  },
  "exam": {
   "status": "reported",
@@ -30,15 +30,15 @@
   "इस ऐप में गलती की गणना शब्द-स्तर का अनुमान है; आयोग की आधिकारिक गणना विधि अधिसूचना में देखें।"
  ],
  "systems": {
-  "en": {
-   "name": "Pitman Shorthand",
-   "edition": "New Era / Instructor and Key (edition admin confirm karein)",
-   "label": "Course ka chuna hua instructional system - BSSC dwara nirdharit pranali nahi"
-  },
   "hi": {
    "name": "Hindi Shorthand (pranali abhi confirm hona baaki)",
    "edition": "",
    "label": "Admin panel mein apni book ki pranali ka naam likhein. Bina book ke koi chihn nahi dikhaye gaye."
+  },
+  "en": {
+   "name": "Pitman Shorthand",
+   "edition": "New Era / Instructor and Key (edition admin confirm karein)",
+   "label": "Course ka chuna hua instructional system - BSSC dwara nirdharit pranali nahi"
   }
  },
  "levels": [
