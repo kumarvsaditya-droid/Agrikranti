@@ -558,274 +558,274 @@
    "anim": []
   },
   {
+   "locked": true,
    "id": "EN-04",
    "lang": "en",
    "sys": "pitman",
    "level": 2,
    "title": "Consonant Strokes II: Curved Strokes and Remaining Consonants",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-05",
    "lang": "en",
    "sys": "pitman",
    "level": 2,
    "title": "Vowels: Dots, Dashes, Light, Heavy and Three Places",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-06",
    "lang": "en",
    "sys": "pitman",
    "level": 2,
    "title": "Diphthongs and Outline Position",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-07",
    "lang": "en",
    "sys": "pitman",
    "level": 3,
    "title": "Joining Strokes",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-08",
    "lang": "en",
    "sys": "pitman",
    "level": 3,
    "title": "Circles and Loops: S, Z, SES, SW, ST, STER",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-09",
    "lang": "en",
    "sys": "pitman",
    "level": 3,
    "title": "Hooks: Initial R and L, Final N, F/V and SHUN",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-10",
    "lang": "en",
    "sys": "pitman",
    "level": 3,
    "title": "Halving and Doubling",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-11",
    "lang": "en",
    "sys": "pitman",
    "level": 4,
    "title": "Grammalogues and Contractions",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-12",
    "lang": "en",
    "sys": "pitman",
    "level": 4,
    "title": "Phraseography",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-13",
    "lang": "en",
    "sys": "pitman",
    "level": 4,
    "title": "Prefixes and Suffixes",
-   "status": "needs-chart",
-   "locked": true
+   "status": "needs-chart"
   },
   {
+   "locked": true,
    "id": "EN-14",
    "lang": "en",
    "sys": "pitman",
    "level": 5,
    "title": "Sentence Practice: Writing Full Sentences",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "EN-15",
    "lang": "en",
    "sys": "pitman",
    "level": 6,
    "title": "Intermediate Dictation: 40 to 60 WPM",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "EN-16",
    "lang": "en",
    "sys": "pitman",
    "level": 7,
    "title": "Advanced Dictation: 60 to 80 WPM",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "EN-17",
    "lang": "en",
    "sys": "pitman",
    "level": 8,
    "title": "80 WPM Practice: The BSSC Target Speed",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "EN-18",
    "lang": "en",
    "sys": "pitman",
    "level": 9,
    "title": "100 WPM Practice: Building a Safety Margin",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "EN-19",
    "lang": "en",
    "sys": "pitman",
    "level": 10,
    "title": "Final Skill Test Simulation Guide",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "HI-03",
    "lang": "hi",
    "sys": "hindi",
    "level": 2,
    "title": "मूल रेखाएँ (व्यंजन चिह्न) और उनकी दिशा",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-04",
    "lang": "hi",
    "sys": "hindi",
    "level": 2,
    "title": "स्वर चिह्न और उनके स्थान",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-05",
    "lang": "hi",
    "sys": "hindi",
    "level": 3,
    "title": "चिह्न जोड़ने के नियम",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-06",
    "lang": "hi",
    "sys": "hindi",
    "level": 3,
    "title": "वृत्त, लूप और हुक (प्रणाली के अनुसार)",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-07",
    "lang": "hi",
    "sys": "hindi",
    "level": 3,
    "title": "अर्धीकरण और द्विगुणन (यदि प्रणाली में हों)",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-08",
    "lang": "hi",
    "sys": "hindi",
    "level": 4,
    "title": "शब्द-चिह्न (संकेताक्षर)",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-09",
    "lang": "hi",
    "sys": "hindi",
    "level": 4,
    "title": "वाक्यांश लेखन (Phraseography)",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-10",
    "lang": "hi",
    "sys": "hindi",
    "level": 4,
    "title": "उपसर्ग और प्रत्यय",
-   "status": "needs-source",
-   "locked": true
+   "status": "needs-source"
   },
   {
+   "locked": true,
    "id": "HI-11",
    "lang": "hi",
    "sys": "hindi",
    "level": 5,
    "title": "वाक्य अभ्यास",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "HI-12",
    "lang": "hi",
    "sys": "hindi",
    "level": 6,
    "title": "मध्यम डिक्टेशन: 40 से 60 WPM",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "HI-13",
    "lang": "hi",
    "sys": "hindi",
    "level": 7,
    "title": "उन्नत डिक्टेशन: 60 से 80 WPM",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "HI-14",
    "lang": "hi",
    "sys": "hindi",
    "level": 8,
    "title": "80 WPM अभ्यास: BSSC लक्ष्य गति",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "HI-15",
    "lang": "hi",
    "sys": "hindi",
    "level": 9,
    "title": "100 WPM अभ्यास: सुरक्षित बढ़त",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   },
   {
+   "locked": true,
    "id": "HI-16",
    "lang": "hi",
    "sys": "hindi",
    "level": 10,
    "title": "अंतिम स्किल टेस्ट सिमुलेशन गाइड",
-   "status": "draft",
-   "locked": true
+   "status": "draft"
   }
  ],
  "passages": [
@@ -924,6 +924,7 @@
    "src": "Agrikranti original practice passage"
   },
   {
+   "locked": true,
    "id": "HP03",
    "lang": "hi",
    "sys": "hindi",
@@ -935,10 +936,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "HP04",
    "lang": "hi",
    "sys": "hindi",
@@ -950,10 +951,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "HP05",
    "lang": "hi",
    "sys": "hindi",
@@ -965,10 +966,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "HP06",
    "lang": "hi",
    "sys": "hindi",
@@ -980,10 +981,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "HP07",
    "lang": "hi",
    "sys": "hindi",
@@ -995,10 +996,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "EP03",
    "lang": "en",
    "sys": "pitman",
@@ -1010,10 +1011,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "EP04",
    "lang": "en",
    "sys": "pitman",
@@ -1025,10 +1026,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "EP05",
    "lang": "en",
    "sys": "pitman",
@@ -1040,10 +1041,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "EP06",
    "lang": "en",
    "sys": "pitman",
@@ -1055,10 +1056,10 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   },
   {
+   "locked": true,
    "id": "EP07",
    "lang": "en",
    "sys": "pitman",
@@ -1070,8 +1071,7 @@
    "use": [
     "dict",
     "type"
-   ],
-   "locked": true
+   ]
   }
  ]
 }
