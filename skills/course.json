@@ -636,7 +636,7 @@
    "sys": "pitman",
    "level": 2,
    "title": "Consonant Strokes II: Curved Strokes and Remaining Consonants",
-   "status": "needs-chart"
+   "status": "verified"
   },
   {
    "locked": true,
@@ -645,7 +645,7 @@
    "sys": "pitman",
    "level": 2,
    "title": "Vowels: Dots, Dashes, Light, Heavy and Three Places",
-   "status": "needs-chart"
+   "status": "draft"
   },
   {
    "locked": true,
