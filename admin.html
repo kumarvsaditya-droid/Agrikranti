@@ -64,6 +64,7 @@ ol{padding-left:20px;margin:6px 0}
 <div class="toast" id="toast"></div>
 
 <script src="akcrypto.js"></script>
+<script src="admin-skills.js?v=1"></script>
 <script>
 var OWNER='kumarvsaditya-droid', REPO='Agrikranti', BRANCHES=['main','gh-pages'];
 var STATS_NS='agrikranti1928-app', STATS_API='https://abacus.jasoncameron.dev';
@@ -149,10 +150,10 @@ function boot(fresh){
 document.getElementById('logout').onclick=function(){ ls('ak_admin_token',null); TOKEN=null; loginView(); };
 
 /* ---------- Tabs ---------- */
-var TABS=[['dash','🏠 Dashboard'],['students','👥 Students'],['buyers','🧾 खरीदार'],['sales','💰 eBook बिक्री'],['banners','🖼️ Banners'],['notice','📢 सूचना'],['semester','🎓 Semester'],['ebooks','📚 eBooks'],['tests','📝 Tests'],['fsokey','🔑 Test Series Keys'],['stats','📊 Stats'],['settings','⚙️ Settings'],['backup','💾 Backup'],['help','❓ मदद']];
+var TABS=[['dash','🏠 Dashboard'],['students','👥 Students'],['buyers','🧾 खरीदार'],['sales','💰 eBook बिक्री'],['banners','🖼️ Banners'],['notice','📢 सूचना'],['semester','🎓 Semester'],['ebooks','📚 eBooks'],['tests','📝 Tests'],['skills','🎓 Skills'],['fsokey','🔑 Test Series Keys'],['stats','📊 Stats'],['settings','⚙️ Settings'],['backup','💾 Backup'],['help','❓ मदद']];
 function renderTabs(){ var n=document.getElementById('tabs'); n.innerHTML=TABS.map(function(t){ return '<button data-t="'+t[0]+'" class="'+(t[0]===TAB?'on':'')+'">'+t[1]+'</button>'; }).join('');
   n.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ TAB=b.getAttribute('data-t'); renderTabs(); show(TAB); }; }); }
-function show(t){ window.scrollTo(0,0); ({dash:dashView,banners:bannersView,backup:backupView,help:helpView,students:studentsView,buyers:buyersView,sales:salesView,stats:statsView,notice:noticeView,semester:semView,ebooks:ebookView,tests:testsView,fsokey:fsoKeyView,settings:settingsView}[t])(); }
+function show(t){ window.scrollTo(0,0); ({dash:dashView,banners:bannersView,backup:backupView,help:helpView,students:studentsView,buyers:buyersView,sales:salesView,stats:statsView,notice:noticeView,semester:semView,ebooks:ebookView,tests:testsView,skills:function(){ if(window.skillsView) skillsView(); else M.innerHTML='<div class="card warn">Skills editor लोड नहीं हुआ, page refresh करें।</div>'; },fsokey:fsoKeyView,settings:settingsView}[t])(); }
 
 /* ---------- Stats ---------- */
 function getCount(key){ return fetch(STATS_API+'/get/'+STATS_NS+'/'+key).then(function(r){ return r.ok?r.json():{value:0}; }).then(function(j){ return j.value||0; }).catch(function(){ return null; }); }
@@ -272,7 +273,7 @@ function drawStudents(q){
 /* ---------- eBooks ---------- */
 function ebookView(){
   var h='<div class="card"><h2>eBooks</h2><div class="warn">⚠️ <b>Paid eBook की PDF यहाँ upload करने पर वह अपने आप lock (encrypt) हो जाती है</b> - सिर्फ code वाले students ही app के अंदर पढ़ पाएंगे, download / share नहीं होगी। (पहले "💰 eBook बिक्री" में PIN डालें)</div></div>';
-  C.ebooks.forEach(function(b,i){
+  C.ebooks.forEach(function(b,i){ if(b.kind==='skills'||b.keyOf==='steno'){ h+='<div class="card"><b>🎓 '+esc(b.title)+'</b> <span class="muted small">₹'+b.price+' · इसे "🎓 Skills" tab से बदलें</span></div>'; return; }
     h+='<div class="card"><b>'+esc(b.title)+'</b> <span class="muted small">'+(b.price?'₹'+b.price:'Free')+' · '+b.pages+' पेज</span><div class="muted small">'+esc(b.sub)+'</div><div class="row" style="margin-top:8px"><button class="btn ghost small" data-e="'+i+'">Edit</button><button class="btn red small" data-d="'+i+'">हटाएं</button></div></div>';
   });
   h+='<button class="btn" id="add">+ नई eBook जोड़ें</button>';
@@ -436,7 +437,7 @@ function fsoKeyView(){
     M.innerHTML='<div class="card"><h2>Admin PIN डालें</h2><input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="Admin PIN"><div class="row" style="margin-top:10px"><button class="btn" id="pg">खोलें</button></div></div>';
     document.getElementById('pg').onclick=function(){ var v=document.getElementById('pin').value.trim(); pinUnlock(v).then(function(k){ PINK=k; ls('ak_admin_pin',v); fsoKeyView(); }).catch(function(){ toast('❌ PIN गलत है'); }); }; return; }
   M.innerHTML='<div class="card muted">Key बन रही है...</div>';
-  var packs=(C.ebooks||[]).filter(function(b){ return b.kind==='tests'; });
+  var packs=(C.ebooks||[]).filter(function(b){ return b.kind==='tests'||b.kind==='skills'; });
   payMasterKey().then(function(MK){ if(!MK) throw new Error('nomaster'); return Promise.all(packs.map(function(b){ return itemKey(MK,b.id); })); }).then(function(keys){
     M.innerHTML=packs.map(function(b,i){ var pre=(b.id==='fsots'?'FSO':b.id.toUpperCase())+'-KEY: '; return '<div class="card"><h2>🔑 '+esc(b.title)+'</h2><p class="muted small">यह key Claude को chat में भेजें। इसी से इस series के paid tests lock होंगे और ₹'+b.price+' payment के बाद student के फोन में अपने आप खुलेंगे। इसे किसी और को न दें।</p><textarea id="fk'+i+'" readonly style="width:100%;height:70px">'+pre+AK.b64e(keys[i])+'</textarea><div class="row" style="margin-top:8px"><button class="btn gold" data-fc="'+i+'">Copy करें</button></div></div>'; }).join('');
     M.querySelectorAll('[data-fc]').forEach(function(bt){ bt.onclick=function(){ var t=document.getElementById('fk'+bt.getAttribute('data-fc')); t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand('copy'); } toast('✅ Copy हो गई - अब Claude को भेजें'); }; });

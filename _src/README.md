@@ -29,3 +29,11 @@
 - CI (`.github/workflows/android.yml`) builds `Agrikranti.apk` + `.aab` into branch `android-build`. Permanent signing needs repo secrets `ANDROID_KEYSTORE_B64` + `ANDROID_KEY_PASS` (alias `agrikranti`); without them a throwaway test key is used (signing.txt says which). Admin app is still TWA.
 - Web: frame-busting (index + admin), job links only http(s) (`safeUrl`), copy/long-press/save/print/devtools shortcuts blocked (deterrent only).
 - OPEN: Gemini key is still shipped to browsers via content.json `gk`. Fix = deploy `ai_backend.gs` (Aditya's Google login), set `aiUrl`, then remove `gk` and rotate the key.
+
+## Skills tab - BSSC Stenographer course (15 Dec 2026)
+- `skills.js` = poora engine (dashboard, lessons, typing lab, dictation TTS 20-100 WPM, transcription compare, mock, exam simulation, analytics, homework). Nav button `data-go="skills"`, route `go('skills', 'lesson:EN-05')` etc. Deep link `?go=skills`.
+- `skills/course.json` = public: settings, exam config (reported values, verify with notification), free lessons/passages + locked stubs. `skills/steno.bin` = paid lessons/passages, AES-GCM with item key HMAC(master,'item|steno') (same key the Razorpay server gives buyers). Never commit paid content in plain text.
+- content.json ebooks entry `{id:'steno', kind:'skills', price:49}` = purchase item (payment server reads price from here). Theory PDF = ebooks entry `stenonotes` with `keyOf:'steno'`, `enc:'ebooks/enc/stenonotes.bin'` (uploaded + locked from admin Skills tab).
+- Admin: `admin-skills.js` (tab "🎓 Skills"): lessons, passages (audio upload), settings (price, paidReady = sale on/off, exam numbers), import starter/backup JSON, Theory PDF upload. Needs Admin PIN.
+- No shorthand symbol is drawn by us. Charts come only from Aditya's books via admin upload. Hindi system name still to be confirmed. Remington Gail in-app keymap not built (no verified chart yet).
+- Progress is per phone (ak_skills, saved per user on logout). No cross-device sync (no backend).
