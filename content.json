@@ -302,15 +302,74 @@
  },
  "sales": "egP8d7syp8ir1dMMTmClpQ2nJHL8dsovaFxABg6JkAzmDH0ZWkDvjM9AxOx08nBhsjlVn2lY6zImQCocv3MRxFBqkfl4kAsRw0bTIym0UMpWihXKuh6/1D8XbPPoPA7voY6q8CNv8dVlEspxIjJ6X8hiP47Hu8yUmQmniSLy2NgAMeOjwI1S2msbxecDpcQcoTWNLsVu",
  "licenses": {
-  "notes1": {},
-  "sem1": {},
+  "notes1": {
+   "1214a2adf04a2ec71f028e71": {
+    "w": "jqY6pDxwnmWEn56cQ8s/p9/0TISDhh8CdoLB+FHX94NqnRxc8gofecP6eB8kFGFfVHIJXSfF4Eqd9LMu"
+   }
+  },
+  "sem1": {
+   "06430e7a528571f1fc4df929": {
+    "w": "2jGBV6wlgxU9sGQGN8eEw9WFqvamK34izk/PThLogo+9DwqFKE+JKuIBy8m/+bxzgZbaU4G/fCkCjzUb"
+   }
+  },
   "bookmwdw1xzo": {
    "b22d1f2cebfe92381952727f": {
     "w": "4eSJ30zXMAMMJgEKBIo1LrWj3hx7qVtWDoMH+si9RgpYjpV9JrQttvg168QutDNWQcvayhv943p/hUQB"
+   },
+   "f02f361d78b16007b904598a": {
+    "w": "Y+aSsyu7ZA9+YA1/xrJg/I67j1ue/onF8tzsyLiiZaeXaH3vUqCiloE8UBuhNMDNwbd+5tATtyroIai1"
    }
   },
-  "bookmwq5t74e": {},
-  "srinst26all": {}
+  "bookmwq5t74e": {
+   "3cf12e893e896c1d28f57d30": {
+    "w": "x0gZOatFnm8p3JXdgyS9Xv6yuDy8TQlfnzFnY4vqe1rE/qTVPA97xtURHGNXQOuzjygdoAjM6EHN3MHZ"
+   }
+  },
+  "srinst26all": {
+   "9750b8ac5c39a830fe03bbe0": {
+    "w": "LjGssLuUYSdNqBlCmxd31s3gD2NZAimO7+zdr4BNQFCCH/MhVVrMWRbx/zb6ekeAKjjmEckGyuQIILWP"
+   }
+  },
+  "ccijce": {
+   "62813cc203887dc9751a4ceb": {
+    "w": "8C49K+bLdg2dN+uTq859TwOR8Z6dhbT4ybzmhvU/Iu/qQXanZ3ufosV0L5OJU6y0+tcE6MH2kDYRFXSF"
+   }
+  },
+  "fcits": {
+   "480536bf245be920c0e0af06": {
+    "w": "Z0VpSd1p+95XmHxZj5OwB0T/Mli6JdEjESsIbGwZ2VrLkSIqfO2ZtN2SUNiFiuLNnhytvRoNYSMlNCGH"
+   }
+  },
+  "nrsts": {
+   "c10a1e31d7f859daf73916b1": {
+    "w": "rmI0LdHd2Jc+mrz4fmAMrtFT6k0wNulGWSjew/tlMySnii6YwFKRij6FHuHO0Hi9y+lR75FK/Cpbmbs0"
+   }
+  },
+  "ugcevs": {
+   "d19e10cc651be8333991e46e": {
+    "w": "ElcJxf4guoafn6yhZVktBBKX/UzvZEY7hx1EYsX5tnwi6M1NpSalsDGSxvXKZZa0hthoFb6TRqynC/kW"
+   }
+  },
+  "iffcomains": {
+   "c9ae359cfa133b04dcee8077": {
+    "w": "U2Tq7eaVxOZcq78x7fUysfn4RnPN8qdYkR1dCpa9/YE2I6oh4Zauy6qnXBnmPU5Kxg1Rx/L3S3S9OOm8"
+   }
+  },
+  "icarts": {
+   "af9f20ba1313b079865c1449": {
+    "w": "ZJ3/1JtVaKJInrE4ge69XGW5cyzpg/DlgLeSk1UgIUZFBryN6NS1ofM0+UhlshdxrKaaZpSYUtZxGPmQ"
+   }
+  },
+  "fsots": {
+   "656f0941c3aed5ac4c3b86ca": {
+    "w": "xv0ECpc+TOWW5pIrDkiQSW1P85hGtMDO5cB/5ANfrk7ZvwkCK7xK78iKDkQ6P5JO/i0f/j7ue3ukPrZY"
+   }
+  },
+  "steno": {
+   "bdde09a2f0d3a4fe4c6929ce": {
+    "w": "goRSUyr5tIL/18HnTBMpoLz2aEYwFAnRJxWeK2pP9egDFyumjA6kd5B/BehtReziQiWjE7EO7YSpgAeO"
+   }
+  }
  },
  "series": [
   {
@@ -459,5 +518,6 @@
   "img": "img/banner-nrs-249.jpg",
   "go": "buy:nrsts",
   "until": "2026-12-07"
- }
+ },
+ "freeNumsW": "UmOwr597iTEHfLYbJu7VZQg+t2wExO0QCypNtAT5bSB01+6DwCX0N5VnlXp5ITtsfh0rZ1aKBkfBAD87"
 }
