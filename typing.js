@@ -106,7 +106,7 @@
     var body = '<div class="akt" style="display:flex;flex-direction:column;gap:14px">'
       + '<div class="akhero"><span class="badge">⌨️ AGRIKRANTI TYPING TEST · FREE</span><h1>Master Your<span>Typing Skills</span></h1>'
       + '<p>असली परीक्षा जैसे passages पर अभ्यास करें, अपनी speed और accuracy track करें। BSSC Steno, SSC CHSL, UPSSSC, RRB की पूरी तैयारी।</p>'
-      + '<div class="cta"><button class="btnY" data-sr="tx:list">' + PLAY + ' Start Practicing</button><button class="btnO" data-sr="tx:ins">📊 Typing Insights</button></div>'
+      + '<div class="cta"><button class="btnY" data-sr="tx:list">' + PLAY + ' Start Practicing</button><button class="btnO" data-sr="tx:ins">📊 Typing Insights</button><button class="btn" data-skshare="1" style="background:#25d366;color:#06240f;font-weight:800;border-color:#25d366">📲 Share करें</button></div>'
       + '<div class="akdemo"><b style="color:#fff">Live Typing Demo</b><div class="muted small" style="margin-bottom:8px">देखिए platform कैसे काम करता है</div><div class="term" id="demo"></div>'
       + '<div class="st3"><div><b style="color:var(--gold)" id="dw">0</b><span>WPM</span></div><div><b style="color:#3fcf5e" id="da">100%</b><span>Accuracy</span></div><div><b style="color:#c58cff" id="dt">0:00</b><span>Time</span></div></div></div></div>'
       + '<div class="nums"><div><b>' + (T.exams || []).length + '</b><span>Exam patterns</span></div><div><b>' + pool().filter(function (p) { return !p.locked; }).length + '</b><span>Practice passages</span></div><div><b>' + (best || '-') + '</b><span>आपकी Best Net WPM</span></div><div><b>' + tx.length + '</b><span>आपके Tests</span></div></div>'
