@@ -732,9 +732,19 @@ function adminPin(){ try{ return localStorage.getItem('ak_admin_pin')||''; }catc
 function adminPaidIds(){ var ids={}; (window.PAID_IDS||[]).forEach(function(i){ ids[i]=1; }); EBOOKS.forEach(function(b){ if(b.price) ids[b.id]=1; }); (window.TEST_PACKS||[]).forEach(function(p){ if(p.pack) ids[p.pack]=1; }); return Object.keys(ids); }
 /* ===== Free Number (admin panel se): is number par har paid course free - licenses mein code AKFREE ===== */
 var FREE_CODE='AKFREE', FREE_BUSY=false;
-function freeLicCheck(){ var p=profile(); if(!p||!p.mobile||!window.AK||!window.LIC||FREE_BUSY) return Promise.resolve(0); FREE_BUSY=true;
+function freeLicCheck(){ var p=profile(); if(!p||!p.mobile||!window.AK||FREE_BUSY) return Promise.resolve(0); FREE_BUSY=true;
+  /* Hamesha taaza content.json se jaancho; net na ho to kuch mat hatao (offline par free course band na ho) */
+  return fetch('content.json?fl='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }).then(function(cj){
+    var fresh=!!(cj&&cj.licenses&&typeof cj.licenses==='object'); if(fresh) window.LIC=cj.licenses; if(!window.LIC){ FREE_BUSY=false; return 0; }
+    return freeLicApply(p,fresh); }); }
+function freeLicApply(p,fresh){
   var u=unlocked(), n=0;
-  return Promise.all(Object.keys(LIC).map(function(id){ if(u[id]&&(u[id].k||u[id].c)) return; return AK.licId(id,p.mobile,FREE_CODE).then(function(lid){ if((LIC[id]||{})[lid]){ u[id]={m:p.mobile,c:FREE_CODE,p:'free'}; n++; } }); }))
+  /* Admin ne free course hata diya to is phone se bhi hatao (free unlock ki chaabi phone mein save nahi hoti, har baar licenses se aati hai) */
+  var gone=fresh?Object.keys(u).filter(function(id){ return u[id]&&(u[id].p==='free'||u[id].c===FREE_CODE)&&!u[id].k; }):[];
+  var ids=Object.keys(LIC).concat(gone.filter(function(id){ return !LIC[id]; }));
+  return Promise.all(ids.map(function(id){ return AK.licId(id,(u[id]&&u[id].m)||p.mobile,FREE_CODE).then(function(lid){ var has=!!(LIC[id]||{})[lid];
+      if(gone.indexOf(id)>=0){ if(!has){ delete u[id]; n++; (window.TEST_PACKS||[]).forEach(function(pk){ if(pk.pack!==id) return; var sid={}; (pk.stubs||[]).forEach(function(st){ sid[st.id]=1; }); if(window.TESTS) TESTS=TESTS.filter(function(t){ return !sid[t.id]; }); }); } return; }
+      if(u[id]&&(u[id].k||u[id].c)) return; if(has){ u[id]={m:p.mobile,c:FREE_CODE,p:'free'}; n++; } }); }))
    .then(function(){ FREE_BUSY=false; if(n){ set('unlocked',u); loadPacks().then(function(){ if(CURV==='tests') tests(); else if(CURV==='ebooks') ebooks(); else if(CURV==='semester') semester(); else if(CURV==='home') home(); }); } return n; })
    .catch(function(){ FREE_BUSY=false; return 0; }); }
 var ADMIN_FREE_BUSY=false;
