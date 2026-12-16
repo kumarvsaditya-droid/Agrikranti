@@ -216,6 +216,21 @@
     app.querySelectorAll('[data-sr]').forEach(function (b) { b.onclick = function () { nav(b.getAttribute('data-sr')); }; });
     app.querySelectorAll('[data-buy-steno]').forEach(function (b) { b.onclick = function () { if (typeof buyBook === 'function') buyBook(CID); }; });
   }
+  /* Course share: WhatsApp / Telegram / kisi bhi app par direct link (?go=skills) + banner photo */
+  function shareCourse() {
+    try { hit('skill-shares'); } catch (e) {}
+    var c = course(), link = (window.APP_URL || 'https://kumarvsaditya-droid.github.io/Agrikranti/') + '?go=skills';
+    var txt = '🎓 ' + ((D && D.course && D.course.title) || c.title) + '\n👨‍🏫 Aditya Sir - Gold Medalist\n📝 Hindi + English Shorthand · ⌨️ Typing Lab · 🎧 Dictation 20-100 WPM · 🏁 Mock Skill Test\n' + (window.IS_TWA ? '' : (c.price ? '💰 पूरा कोर्स सिर्फ ₹' + c.price + ' (एक बार)\n' : '')) + '✅ Free lessons और Typing Test अभी खुले हैं\n👉 Agrikranti App में अभी खोलें:';
+    var wa = function () { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + link), '_blank', 'noopener'); };
+    var plain = function () { if (navigator.share) return navigator.share({ title: c.title, text: txt, url: link }).catch(function (e) { if (e && e.name !== 'AbortError') wa(); }); wa(); };
+    if (window.IS_TWA || !navigator.canShare || !window.File) return plain();
+    fetch('img/banner-steno-49.jpg').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      var f = new File([b], 'BSSC-Stenographer-Agrikranti.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: c.title, text: txt + ' ' + link }).catch(function (e) { if (e && e.name !== 'AbortError') plain(); });
+      plain();
+    }).catch(plain);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-skshare]'); if (!b) return; e.preventDefault(); e.stopPropagation(); shareCourse(); }, true);
   function nav(r, replace) { if (!replace && R && R !== r) STACK.push(R); R = r; render(); }
   function back() { if (!STACK.length) { if (R !== 'home') { R = 'home'; render(); return true; } return false; } R = STACK.pop(); render(); return true; }
   function lockCard(what) {
@@ -257,7 +272,7 @@
       .concat(s.dic.map(function (x) { return { t: x.t, s: '🎧 ' + langName(x.lang) + ' ' + x.wpm + ' WPM · ' + x.errPct + '% गलती' }; }))
       .concat(s.exm.map(function (x) { return { t: x.t, s: '🏁 Mock exam (' + langName(x.lang) + ') · Shorthand ' + x.shErr + '% · Typing ' + (x.tyNet != null ? x.tyNet + ' WPM' : '-') }; }))
       .sort(function (a, b) { return b.t - a.t; }).slice(0, 5);
-    var body = '<div class="skh"><span class="badge">🎓 SKILLS · ' + esc((D.course && D.course.brand) || 'Agrikranti1928') + '</span><h1>' + esc((D.course && D.course.title) || c.title) + '</h1><div class="muted small">' + esc((D.course && D.course.sub) || '') + '</div><div class="small" style="margin:6px 0 10px">👨‍🏫 ' + esc((D.course && D.course.instructor) || 'Aditya Sir - Gold Medalist') + '</div>' + btn + '</div>'
+    var body = '<div class="skh"><span class="badge">🎓 SKILLS · ' + esc((D.course && D.course.brand) || 'Agrikranti1928') + '</span><h1>' + esc((D.course && D.course.title) || c.title) + '</h1><div class="muted small">' + esc((D.course && D.course.sub) || '') + '</div><div class="small" style="margin:6px 0 10px">👨‍🏫 ' + esc((D.course && D.course.instructor) || 'Aditya Sir - Gold Medalist') + '</div>' + btn + '<div class="row2" style="margin-top:10px"><button class="btn" data-skshare="1" style="background:#25d366;color:#06240f;font-weight:800;border-color:#25d366">📲 कोर्स शेयर करें</button></div></div>'
       + '<div class="card" style="display:flex;gap:14px;align-items:center">' + ring + '<div class="grow"><b>कोर्स प्रगति</b><div class="muted small">' + done + ' पाठ पूरे · ' + (all.length - done) + ' बाकी · 🔥 ' + streak() + ' दिन लगातार</div><div class="row2" style="margin-top:8px"><button class="iconbtn" data-sr="stats">📊 पूरा विश्लेषण</button></div></div></div>'
       + '<div class="tiles"><div class="tile"><b>' + (bestTyping('hi') || '-') + '</b><span>Best हिंदी WPM</span></div><div class="tile"><b>' + (bestTyping('en') || '-') + '</b><span>Best English WPM</span></div><div class="tile"><b>' + (ld ? ld.acc + '%' : '-') + '</b><span>आखिरी डिक्टेशन शुद्धता</span></div></div>'
       + '<button class="card" data-sr="tx" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;color:var(--ink);background:linear-gradient(135deg,#123d22,#2a2608);border-color:var(--gold-d)"><span style="font-size:34px">⌨️</span><span class="grow"><b style="color:var(--gold);font-size:17px">Agrikranti Typing Test · FREE</b><span class="muted small" style="display:block">BSSC Stenographer, SSC CHSL, UPSSSC JA, RRB NTPC - असली exam software जैसा test, Training mode + virtual keyboard</span></span><span style="font-size:22px">›</span></button>'
