@@ -278,9 +278,9 @@
     return '<div class="card" style="border-color:var(--gold-d)"><b>🧭 बिल्कुल Zero से शुरू करें</b><div class="muted small">कभी shorthand या typing नहीं सीखी? इसी क्रम में चलें:</div>' + steps.map(function (x, i) { return '<button class="li" style="margin-top:6px" data-sr="' + x[2] + '"><span class="n" style="min-width:26px">' + (i + 1) + '</span><span class="grow">' + x[0] + ' ' + esc(x[1]) + '</span><span>' + (x[3] && s.done[x[3]] ? '✅' : '›') + '</span></button>'; }).join('') + '</div>';
   }
   function notesCard() {
-    var b = (window.EBOOKS || []).filter(function (e) { return e.keyOf === CID && e.enc; })[0];
-    if (!b) return '';
-    return '<div class="card"><div class="row2"><span style="font-size:28px">📄</span><div class="grow"><b>' + esc(b.title) + '</b><div class="muted small">' + esc(b.sub || '') + (b.pages ? ' · ' + b.pages + ' पेज' : '') + '</div></div>' + (owned() ? '<button class="btn" data-notes="' + esc(b.id) + '">📖 पढ़ें</button>' : '<span class="pill w">🔒 कोर्स के साथ</span>') + '</div></div>';
+    var bs = (window.EBOOKS || []).filter(function (e) { return e.keyOf === CID && e.enc; });
+    if (!bs.length) return '';
+    return '<div class="card"><b>📄 Notes PDF (कोर्स के साथ FREE)</b>' + bs.map(function (b) { return '<div class="row2" style="margin-top:8px"><span style="font-size:26px">📘</span><div class="grow"><b>' + esc(b.title) + '</b><div class="muted small">' + (b.pages ? b.pages + ' पेज' : '') + '</div></div>' + (owned() ? '<button class="btn" data-notes="' + esc(b.id) + '">📖 पढ़ें</button>' : '<span class="pill w">🔒 कोर्स के साथ</span>') + '</div>'; }).join('') + '</div>';
   }
   function theory() {
     var e = ex(), sy = D.systems || {};

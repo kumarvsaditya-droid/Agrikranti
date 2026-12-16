@@ -63,7 +63,8 @@
       + '<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px">' + [['lessons', '📘 पाठ'], ['passages', '🎧 Passages'], ['settings', '⚙️ Course सेटिंग'], ['tools', '💾 Import / Backup']].map(function (t) { return '<button class="btn ' + (SUB === t[0] ? 'gold' : 'ghost') + ' small" data-sub="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div>';
   }
   function bindTabs() { M.querySelectorAll('[data-sub]').forEach(function (b) { b.onclick = function () { SUB = b.getAttribute('data-sub'); draw(); }; }); }
-  function notesBook() { return (C.ebooks || []).filter(function (x) { return x.id === 'stenonotes'; })[0]; }
+  function notesBooks() { return (C.ebooks || []).filter(function (x) { return x.keyOf === CID && x.enc; }); }
+  function notesBook() { return notesBooks()[0]; }
   function priceOf() { var e = (C.ebooks || []).filter(function (x) { return x.id === CID; })[0]; return e ? e.price : 49; }
   function draw() { ({ lessons: lessonsView, passages: passView, settings: settingsSk, tools: toolsView }[SUB] || lessonsView)(); }
 
@@ -177,15 +178,23 @@
 
   function toolsView() {
     M.innerHTML = tabs() + '<div class="card"><h2>📥 Starter / Backup file import</h2><p class="muted small">Claude द्वारा दी गई starter file (.json) या पहले लिया गया backup चुनें। उसके पाठ और passages जुड़ जाएँगे (same ID वाले बदल जाएँगे) और paid वाले अपने आप lock होकर save होंगे।</p><input type="file" id="imf" accept=".json,application/json"><div class="row" style="margin-top:8px"><button class="btn" id="imgo">Import + Save</button></div></div>'
-      + '<div class="card"><h2>📄 Theory Notes PDF (सिर्फ कोर्स खरीदने वालों के लिए)</h2><p class="muted small">PDF अपने आप lock (encrypt) होगी और ₹' + priceOf() + ' वाले students को Skills dashboard पर "📖 पढ़ें" बटन से app के अंदर खुलेगी। ' + (notesBook() ? 'अभी लगी है: <b>' + esc(notesBook().title) + '</b> (' + (notesBook().pages || '-') + ' पेज). नई PDF डालने पर पुरानी बदल जाएगी।' : 'अभी कोई PDF नहीं लगी।') + '</p><label>नाम</label><input id="ntt" value="' + esc((notesBook() || {}).title || 'BSSC Stenographer - Theory Notes (Basic to Advanced)') + '"><div class="grid2"><div><label>पेज</label><input id="npg" type="number" value="' + esc((notesBook() || {}).pages || '') + '"></div><div></div></div><input type="file" id="npf" accept="application/pdf"><div class="row" style="margin-top:8px"><button class="btn" id="nup">🔒 Lock करके upload</button></div></div>'
+      + '<div class="card"><h2>📄 Notes PDF (सिर्फ कोर्स खरीदने वालों के लिए)</h2><p class="muted small">PDF अपने आप lock (encrypt) होगी और ₹' + priceOf() + ' वाले students को Skills dashboard पर "📖 पढ़ें" बटन से app के अंदर खुलेगी। एक से ज़्यादा PDF लगा सकते हैं।</p>'
+      + (notesBooks().length ? '<div class="small">अभी लगी हैं: ' + notesBooks().map(function (b) { return '<br>• <b>' + esc(b.title) + '</b> (' + (b.pages || '-') + ' पेज)'; }).join('') + '</div>' : '<div class="small">अभी कोई PDF नहीं लगी।</div>')
+      + '<label>क्या करना है?</label><select id="nsl"><option value="">➕ नई PDF जोड़ें</option>' + notesBooks().map(function (b) { return '<option value="' + esc(b.id) + '">♻️ बदलें: ' + esc(b.title) + '</option>'; }).join('') + '</select>'
+      + '<label>नाम</label><input id="ntt" value=""><div class="grid2"><div><label>पेज</label><input id="npg" type="number" value=""></div><div></div></div><input type="file" id="npf" accept="application/pdf"><div class="row" style="margin-top:8px"><button class="btn" id="nup">🔒 Lock करके upload</button>' + (notesBooks().length ? '<button class="btn red" id="ndel">🗑 चुनी PDF हटाएं</button>' : '') + '</div></div>'
       + '<div class="card"><h2>💾 पूरा Backup</h2><p class="muted small">सभी पाठ और passages (paid सहित) की file इसी फोन में download होगी। इसे किसी को न भेजें।</p><button class="btn ghost" id="bk">Backup download</button></div>';
     bindTabs();
-    q('nup').onclick = function () { var f = q('npf').files[0]; if (!f) { toast('PDF चुनें'); return; } if (f.size > 45 * 1048576) { toast('PDF 45 MB से छोटी हो'); return; } var btn = this; btn.disabled = true; toast('PDF lock हो रही है...', 60000);
+    function cur() { var id = q('nsl').value; return notesBooks().filter(function (x) { return x.id === id; })[0]; }
+    function fill() { var c = cur(); q('ntt').value = c ? c.title : ''; q('npg').value = c ? (c.pages || '') : ''; }
+    q('nsl').onchange = fill; fill();
+    if (q('ndel')) q('ndel').onclick = function () { var c = cur(); if (!c) { toast('पहले ऊपर से कोई PDF चुनें'); return; } if (!confirm('"' + c.title + '" को app से हटाएं?')) return; C.ebooks.splice(C.ebooks.indexOf(c), 1); saveContent('steno notes removed ' + c.id).then(draw); };
+    q('nup').onclick = function () { var f = q('npf').files[0]; if (!f) { toast('PDF चुनें'); return; } if (f.size > 45 * 1048576) { toast('PDF 45 MB से छोटी हो'); return; } if (!q('ntt').value.trim()) { toast('नाम डालें'); return; }
+      var c = cur(), id = c ? c.id : (notesBooks().length ? 'stenonotes' + Date.now().toString(36) : 'stenonotes'), path = 'ebooks/enc/' + id + '.bin', btn = this; btn.disabled = true; toast('PDF lock हो रही है...', 120000);
       f.arrayBuffer().then(function (buf) { return AK.rawKey(SK).then(function (k) { return AK.aesEnc(k, new Uint8Array(buf)); }); })
-        .then(function (e) { return putFile('ebooks/enc/stenonotes.bin', AK.b64e(e), 'Admin: steno theory notes'); })
-        .then(function () { var nb = notesBook(), y = Object.assign({}, nb || {}, { id: 'stenonotes', title: q('ntt').value.trim() || 'BSSC Stenographer - Theory Notes', sub: 'Skills course के साथ FREE', pages: +q('npg').value || '', price: 0, keyOf: CID, enc: 'ebooks/enc/stenonotes.bin', v: Date.now(), cover: 'STENO<br>NOTES' });
-          if (nb) C.ebooks[C.ebooks.indexOf(nb)] = y; else C.ebooks.push(y); return saveContent('steno theory notes'); })
-        .then(function () { draw(); }).catch(function (e) { toast('❌ ' + e.message, 8000); btn.disabled = false; }); };
+        .then(function (e) { return putFile(path, AK.b64e(e), 'Admin: steno notes ' + id); })
+        .then(function () { var y = Object.assign({}, c || {}, { id: id, title: q('ntt').value.trim(), sub: 'Skills course के साथ FREE', pages: +q('npg').value || '', price: 0, keyOf: CID, enc: path, v: Date.now(), cover: 'STENO<br>NOTES' });
+          if (c) C.ebooks[C.ebooks.indexOf(c)] = y; else { var at = C.ebooks.map(function (x) { return x.id; }).lastIndexOf((notesBooks().slice(-1)[0] || { id: CID }).id); C.ebooks.splice(at >= 0 ? at + 1 : C.ebooks.length, 0, y); } return saveContent('steno notes ' + id); })
+        .then(function () { toast('✅ PDF lock होकर लग गई', 5000); draw(); }).catch(function (e) { toast('❌ ' + e.message, 8000); btn.disabled = false; }); };
     q('imgo').onclick = function () { var f = q('imf').files[0]; if (!f) { toast('File चुनें'); return; } var fr = new FileReader(); fr.onload = function () { var j; try { j = JSON.parse(fr.result); } catch (e) { toast('❌ JSON file सही नहीं'); return; }
       var L = allLessons(), P = allPass(), nl = 0, np = 0;
       (j.lessons || []).forEach(function (l) { if (!l.id || l.theory === undefined) return; var i = L.map(function (x) { return x.id; }).indexOf(l.id); if (i >= 0) L[i] = l; else L.push(l); nl++; });
