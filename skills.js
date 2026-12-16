@@ -216,22 +216,42 @@
     app.querySelectorAll('[data-sr]').forEach(function (b) { b.onclick = function () { nav(b.getAttribute('data-sr')); }; });
     app.querySelectorAll('[data-buy-steno]').forEach(function (b) { b.onclick = function () { if (typeof buyBook === 'function') buyBook(CID); }; });
   }
-  /* Course share: WhatsApp / Telegram / kisi bhi app par direct link (?go=skills) + banner photo */
-  function shareCourse() {
-    try { hit('skill-shares'); } catch (e) {}
+  /* Course + Typing Test share (ek hi message). Photo pehle se load rakhte hain taaki tap ke turant share sheet khule;
+     share sheet na khule to app ke andar WhatsApp / Telegram / Copy wali sheet dikhti hai (kabhi page nahi badalta). */
+  var SH_FILE = null;
+  function preShare() { if (SH_FILE || window.IS_TWA || !window.File || !window.fetch) return;
+    fetch('img/banner-steno-49.jpg').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { SH_FILE = new File([b], 'BSSC-Stenographer-Agrikranti.jpg', { type: 'image/jpeg' }); }).catch(function () {}); }
+  function shareData() {
     var c = course(), base = (window.APP_URL || 'https://kumarvsaditya-droid.github.io/Agrikranti/'), link = base + '?go=skills', tlink = base + '?go=typing';
     var txt = '🎓 ' + ((D && D.course && D.course.title) || c.title) + '\n👨‍🏫 Aditya Sir - Gold Medalist\n📝 Hindi + English Shorthand · 🎧 Dictation 20-100 WPM · 🏁 Mock Skill Test' + (window.IS_TWA ? '' : (c.price ? '\n💰 पूरा कोर्स सिर्फ ₹' + c.price + ' (एक बार)' : '')) + '\n👉 कोर्स खोलें: ' + link
-      + '\n\n⌨️ Agrikranti Typing Test - बिल्कुल FREE\nBSSC Steno, SSC CHSL, UPSSSC JA, RRB NTPC · असली exam software जैसा test · WPM + Accuracy result\n👉 टाइपिंग टेस्ट दें:';
-    link = tlink;
-    var wa = function () { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + link), '_blank', 'noopener'); };
-    var plain = function () { if (navigator.share) return navigator.share({ title: c.title, text: txt, url: link }).catch(function (e) { if (e && e.name !== 'AbortError') wa(); }); wa(); };
-    if (window.IS_TWA || !navigator.canShare || !window.File) return plain();
-    fetch('img/banner-steno-49.jpg').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-      var f = new File([b], 'BSSC-Stenographer-Agrikranti.jpg', { type: 'image/jpeg' });
-      if (navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: c.title, text: txt + ' ' + link }).catch(function (e) { if (e && e.name !== 'AbortError') plain(); });
-      plain();
-    }).catch(plain);
+      + '\n\n⌨️ Agrikranti Typing Test - बिल्कुल FREE\nBSSC Steno, SSC CHSL, UPSSSC JA, RRB NTPC · असली exam software जैसा test · WPM + Accuracy result\n👉 टाइपिंग टेस्ट दें: ' + tlink;
+    return { title: c.title, text: txt };
   }
+  function shareSheetSK(d) {
+    var o = document.createElement('div'); o.className = 'overlay';
+    o.innerHTML = '<div class="card" style="display:flex;flex-direction:column;gap:10px;max-width:440px;margin:auto"><div class="row" style="justify-content:space-between"><b>📲 कोर्स + Typing Test शेयर करें</b><button class="iconbtn" data-x="1">✕</button></div>'
+      + '<a class="btn block" style="text-align:center;text-decoration:none;background:#1fae54;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(d.text) + '">WhatsApp पर भेजें</a>'
+      + '<a class="btn block" style="text-align:center;text-decoration:none;background:#2aa1da;color:#fff" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent((window.APP_URL || '') + '?go=skills') + '&text=' + encodeURIComponent(d.text) + '">Telegram पर भेजें</a>'
+      + '<button class="btn ghost block" data-cp="1">Message कॉपी करें</button><textarea readonly style="font-size:13px;min-height:110px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px">' + esc(d.text) + '</textarea><div class="okmsg" data-m="1"></div></div>';
+    document.body.appendChild(o);
+    o.onclick = function (e) { if (e.target === o || (e.target.closest && e.target.closest('[data-x]'))) o.remove(); };
+    o.querySelector('[data-cp]').onclick = function () { var m = o.querySelector('[data-m]'), ta = o.querySelector('textarea');
+      var ok = function () { m.textContent = 'कॉपी हो गया, अब WhatsApp / Telegram पर paste करके भेजें।'; };
+      try { navigator.clipboard.writeText(d.text).then(ok, function () { ta.select(); document.execCommand('copy'); ok(); }); } catch (e) { ta.select(); try { document.execCommand('copy'); } catch (x) {} ok(); } };
+  }
+  function shareCourse() {
+    try { hit('skill-shares'); } catch (e) {}
+    var d = shareData();
+    if (!navigator.share) return shareSheetSK(d);
+    var p;
+    try {
+      if (SH_FILE && navigator.canShare && navigator.canShare({ files: [SH_FILE] })) p = navigator.share({ files: [SH_FILE], title: d.title, text: d.text });
+      else p = navigator.share({ title: d.title, text: d.text });
+    } catch (e) { return shareSheetSK(d); }
+    if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') shareSheetSK(d); });
+    preShare();
+  }
+  setTimeout(preShare, 1500);
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-skshare]'); if (!b) return; e.preventDefault(); e.stopPropagation(); shareCourse(); }, true);
   function nav(r, replace) { if (!replace && R && R !== r) STACK.push(R); R = r; render(); }
   function back() { if (!STACK.length) { if (R !== 'home') { R = 'home'; render(); return true; } return false; } R = STACK.pop(); render(); return true; }
