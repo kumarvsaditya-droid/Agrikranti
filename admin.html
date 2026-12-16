@@ -497,35 +497,53 @@ function fsoKeyView(){
     M.querySelectorAll('[data-fc]').forEach(function(bt){ bt.onclick=function(){ var t=document.getElementById('fk'+bt.getAttribute('data-fc')); t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand('copy'); } toast('✅ Copy हो गई - अब Claude को भेजें'); }; });
   }).catch(function(){ M.innerHTML='<div class="card warn">Master key नहीं मिली (payMasterW)। Claude को बताएं।</div>'; });
 }
-/* ===== Free Number: kisi bhi number par saare paid course (Books, Test Series, Skills) free - Admin Panel nahi milta =====
-   Har course ki chaabi us number + code AKFREE se lock karke content.json licenses mein jaati hai. Number list Admin PIN se locked (freeNumsW). */
+/* ===== Free Number: kisi number par chune hue paid course (ya sab) free - Admin Panel nahi milta =====
+   Har chune course ki chaabi us number + code AKFREE se lock karke content.json licenses mein jaati hai.
+   List Admin PIN se locked (freeNumsW): [{m:'98xxxxxxxx', ids:'all' | ['id1','id2']}]. 'all' wale numbers par naye course bhi apne aap free. */
 var FREE_CODE='AKFREE';
-function freeNums(){ if(!C.freeNumsW||!PINK) return Promise.resolve([]); return AK.aesDec(PINK,AK.b64d(C.freeNumsW)).then(function(u){ var a=JSON.parse(new TextDecoder().decode(u)); return Array.isArray(a)?a:[]; }).catch(function(){ return []; }); }
+function freeNums(){ if(!C.freeNumsW||!PINK) return Promise.resolve([]); return AK.aesDec(PINK,AK.b64d(C.freeNumsW)).then(function(u){ var a=JSON.parse(new TextDecoder().decode(u)); if(!Array.isArray(a)) return []; return a.map(function(x){ return typeof x==='string'?{m:x,ids:'all'}:x; }).filter(function(x){ return x&&x.m; }); }).catch(function(){ return []; }); }
 function freeNumsSave(list){ return AK.aesEnc(PINK,new TextEncoder().encode(JSON.stringify(list))).then(function(w){ C.freeNumsW=AK.b64e(w); }); }
 function freePaidIds(){ var ids={}; (C.ebooks||[]).forEach(function(b){ if(b&&b.id&&Number(b.price)>0) ids[b.id]=1; }); Object.keys(C.bookKeys||{}).forEach(function(i){ ids[i]=1; }); return Object.keys(ids); }
+function freeTitle(id){ var b=(C.ebooks||[]).filter(function(e){ return e.id===id; })[0]; if(b) return (b.kind==='tests'?'📝 ':b.kind==='skills'?'⌨️ ':'📘 ')+b.title+(b.price?' (₹'+b.price+')':''); return id==='sem1'?'🎓 Semester Pack (sem1)':id; }
 function freeItemKey(MK,id){ var bk=(C.bookKeys||{})[id]; if(bk) return AK.aesDec(PINK,AK.b64d(bk)); if(!MK) return Promise.reject(new Error('mk')); return itemKey(MK,id); }
-function freeGrant(nums){
-  return payMasterKey().then(function(MK){ var added=0, ids=freePaidIds(); C.licenses=C.licenses||{};
-    var chain=Promise.resolve();
-    nums.forEach(function(m){ ids.forEach(function(id){ chain=chain.then(function(){ return AK.licId(id,m,FREE_CODE).then(function(lid){ if(C.licenses[id]&&C.licenses[id][lid]) return;
-      return freeItemKey(MK,id).then(function(K){ return AK.licWrap(K,id,m,FREE_CODE); }).then(function(w){ C.licenses[id]=C.licenses[id]||{}; C.licenses[id][lid]={w:w}; added++; }).catch(function(){}); }); }); }); });
+function freeIdsOf(e){ var all=freePaidIds(); return e.ids==='all'?all:(e.ids||[]).filter(function(i){ return all.indexOf(i)>=0; }); }
+function freeGrant(entries){
+  return payMasterKey().then(function(MK){ var added=0; C.licenses=C.licenses||{}; var chain=Promise.resolve();
+    entries.forEach(function(e){ freeIdsOf(e).forEach(function(id){ chain=chain.then(function(){ return AK.licId(id,e.m,FREE_CODE).then(function(lid){ if(C.licenses[id]&&C.licenses[id][lid]) return;
+      return freeItemKey(MK,id).then(function(K){ return AK.licWrap(K,id,e.m,FREE_CODE); }).then(function(w){ C.licenses[id]=C.licenses[id]||{}; C.licenses[id][lid]={w:w}; added++; }).catch(function(){}); }); }); }); });
     return chain.then(function(){ return added; }); });
 }
-function freeRevoke(m){ var ids=Object.keys(C.licenses||{}); return Promise.all(ids.map(function(id){ return AK.licId(id,m,FREE_CODE).then(function(lid){ if(C.licenses[id]) delete C.licenses[id][lid]; }); })); }
-function freeCardHtml(){ return '<div class="card" style="border-color:var(--gold)"><h2>🎁 Free Number - सारे course free</h2><p class="muted small">मोबाइल नंबर डालें। उस नंबर से app में login करते ही सारी paid Books, Test Series और Skill Courses free खुल जाएँगी। आगे launch होने वाले course भी free होंगे (बस launch के बाद यह tab एक बार खोल लें)। उस नंबर को Admin Panel नहीं मिलेगा।</p><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="fnm" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"><button class="btn" type="button" id="fna" style="white-space:nowrap">🎁 Free करें</button></div><div id="fnl" class="small" style="margin-top:10px">लोड हो रहा है...</div></div>'; }
+function freeRevoke(m,ids){ ids=ids||Object.keys(C.licenses||{}); return Promise.all(ids.map(function(id){ return AK.licId(id,m,FREE_CODE).then(function(lid){ if(C.licenses&&C.licenses[id]) delete C.licenses[id][lid]; }); })); }
+function freeCardHtml(){
+  var opts=freePaidIds().map(function(id){ return '<label class="row" style="gap:8px;align-items:center;flex-wrap:nowrap;margin:4px 0;font-weight:normal"><input type="checkbox" class="fnc" value="'+esc(id)+'" style="width:auto"><span>'+esc(freeTitle(id))+'</span></label>'; }).join('');
+  return '<div class="card" style="border-color:var(--gold)"><h2>🎁 Student को Course Free करें</h2><p class="muted small">Student का मोबाइल नंबर डालें और जो course free करना है उस पर ✔ लगाएँ। उस नंबर से login करते ही सिर्फ वही course खुलेंगे। "सारे course" चुनने पर आगे launch होने वाले course भी free होंगे। उस नंबर को Admin Panel नहीं मिलेगा।</p>'
+   +'<label>Student का मोबाइल नंबर</label><input id="fnm" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">'
+   +'<label style="margin-top:10px">कौन सा course free करना है?</label><label class="row" style="gap:8px;align-items:center;flex-wrap:nowrap;margin:4px 0;color:var(--gold)"><input type="checkbox" id="fnall" style="width:auto"><b>⭐ सारे course (आगे आने वाले भी)</b></label><div id="fnopts" style="max-height:260px;overflow:auto;border:1px solid #2a3a2e;border-radius:10px;padding:6px 10px">'+opts+'</div>'
+   +'<div class="row" style="margin-top:10px"><button class="btn" type="button" id="fna">🎁 Free करें</button></div>'
+   +'<label style="margin-top:14px">Free किए गए नंबर</label><div id="fnl" class="small">लोड हो रहा है...</div></div>'; }
 function freeBind(){
-  var box=document.getElementById('fnl'), btn=document.getElementById('fna'); if(!box||!btn) return;
-  var draw=function(list){ box.innerHTML=list.length?list.map(function(m){ return '<div class="row" style="justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #2a3a2e"><span>✅ <b>'+esc(m)+'</b> · सब free</span><button class="btn ghost small" type="button" data-fnr="'+esc(m)+'">हटाएँ</button></div>'; }).join(''):'<span class="muted">अभी कोई free नंबर नहीं।</span>';
+  var box=document.getElementById('fnl'), btn=document.getElementById('fna'), all=document.getElementById('fnall'); if(!box||!btn) return;
+  var opts=function(){ return Array.prototype.slice.call(document.querySelectorAll('.fnc')); };
+  all.onchange=function(){ opts().forEach(function(c){ c.checked=all.checked; c.disabled=all.checked; }); };
+  var draw=function(list){ box.innerHTML=list.length?list.map(function(e){ var t=e.ids==='all'?'⭐ सारे course':freeIdsOf(e).map(freeTitle).join('<br>');
+      return '<div style="padding:8px 0;border-top:1px solid #2a3a2e"><div class="row" style="justify-content:space-between;align-items:center"><b>📱 '+esc(e.m)+'</b><span class="row" style="gap:6px"><button class="btn ghost small" type="button" data-fne="'+esc(e.m)+'">बदलें</button><button class="btn ghost small" type="button" data-fnr="'+esc(e.m)+'">हटाएँ</button></span></div><div class="muted" style="margin-top:4px">'+(t||'कोई course नहीं')+'</div></div>'; }).join(''):'<span class="muted">अभी कोई free नंबर नहीं।</span>';
+    box.querySelectorAll('[data-fne]').forEach(function(x){ x.onclick=function(){ var m=x.getAttribute('data-fne'), e=list.filter(function(v){ return v.m===m; })[0]; if(!e) return;
+      document.getElementById('fnm').value=m; all.checked=e.ids==='all'; opts().forEach(function(c){ c.checked=e.ids==='all'||(e.ids||[]).indexOf(c.value)>=0; c.disabled=all.checked; }); document.getElementById('fnm').scrollIntoView({behavior:'smooth',block:'center'}); toast('बदलाव करके "Free करें" दबाएँ'); }; });
     box.querySelectorAll('[data-fnr]').forEach(function(x){ x.onclick=function(){ var m=x.getAttribute('data-fnr'); if(!confirm(m+' का free access हटाएँ? (जो course उस फोन में पहले खुल चुके हैं, वे खुले रह सकते हैं)')) return; x.disabled=true;
-      freeNums().then(function(l){ l=l.filter(function(v){ return v!==m; }); return freeRevoke(m).then(function(){ return freeNumsSave(l); }).then(function(){ return saveContent('free number removed'); }).then(function(){ draw(l); }); }).catch(function(e){ x.disabled=false; toast('❌ '+e.message,8000); }); }; });
+      freeNums().then(function(l){ l=l.filter(function(v){ return v.m!==m; }); return freeRevoke(m).then(function(){ return freeNumsSave(l); }).then(function(){ return saveContent('free number removed'); }).then(function(){ draw(l); }); }).catch(function(e){ x.disabled=false; toast('❌ '+e.message,8000); }); }; });
   };
-  freeNums().then(function(list){ draw(list);
-    if(list.length) freeGrant(list).then(function(n){ if(n) return saveContent('free numbers: new courses unlocked',true); }).catch(function(){}); });
+  freeNums().then(function(list){ draw(list); var auto=list.filter(function(e){ return e.ids==='all'; });
+    if(auto.length) freeGrant(auto).then(function(n){ if(n) return saveContent('free numbers: new courses unlocked',true); }).catch(function(){}); });
   btn.onclick=function(){ var m=document.getElementById('fnm').value.replace(/\D/g,'').slice(-10);
     if(!/^[6-9]\d{9}$/.test(m)){ toast('सही 10 अंकों का मोबाइल नंबर लिखें'); return; }
-    btn.disabled=true; toast('Free किया जा रहा है... (30 - 60 सेकंड)',60000);
-    freeNums().then(function(list){ if(list.indexOf(m)<0) list.push(m);
-      return freeGrant([m]).then(function(n){ return freeNumsSave(list).then(function(){ return saveContent('free number '+m.slice(0,2)+'xxxxxx'+m.slice(-2)+' ('+n+' courses)'); }); }).then(function(){ btn.disabled=false; document.getElementById('fnm').value=''; draw(list); toast('✅ '+m+' पर सारे course free। 2 - 3 मिनट बाद उस नंबर से login करें।',8000); }); })
+    var ids=all.checked?'all':opts().filter(function(c){ return c.checked; }).map(function(c){ return c.value; });
+    if(ids!=='all'&&!ids.length){ toast('कम से कम एक course चुनें'); return; }
+    btn.disabled=true; toast('Free किया जा रहा है... (थोड़ा समय लगेगा)',60000);
+    freeNums().then(function(list){ var old=list.filter(function(v){ return v.m===m; })[0], e={m:m,ids:ids};
+      var newIds=freeIdsOf(e), drop=old?freeIdsOf(old).filter(function(i){ return newIds.indexOf(i)<0; }):[];
+      list=list.filter(function(v){ return v.m!==m; }); list.push(e);
+      return freeRevoke(m,drop).then(function(){ return freeGrant([e]); }).then(function(n){ return freeNumsSave(list).then(function(){ return saveContent('free courses for '+m.slice(0,2)+'xxxxxx'+m.slice(-2)+' ('+newIds.length+')'); }); })
+       .then(function(){ btn.disabled=false; document.getElementById('fnm').value=''; all.checked=false; opts().forEach(function(c){ c.checked=false; c.disabled=false; }); draw(list); toast('✅ '+m+' पर '+(ids==='all'?'सारे course':newIds.length+' course')+' free। 2 - 3 मिनट बाद उस नंबर से login करें।',8000); }); })
      .catch(function(e){ btn.disabled=false; toast('❌ '+e.message,8000); });
   };
 }
