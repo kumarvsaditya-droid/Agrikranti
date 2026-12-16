@@ -150,10 +150,26 @@ function boot(fresh){
 document.getElementById('logout').onclick=function(){ ls('ak_admin_token',null); TOKEN=null; loginView(); };
 
 /* ---------- Tabs ---------- */
-var TABS=[['dash','🏠 Dashboard'],['students','👥 Students'],['buyers','🧾 खरीदार'],['sales','💰 eBook बिक्री'],['banners','🖼️ Banners'],['notice','📢 सूचना'],['semester','🎓 Semester'],['ebooks','📚 eBooks'],['tests','📝 Tests'],['skills','🎓 Skills'],['fsokey','🔑 Test Series Keys'],['stats','📊 Stats'],['settings','⚙️ Settings'],['backup','💾 Backup'],['help','❓ मदद']];
+var TABS=[['dash','🏠 Dashboard'],['students','👥 Students'],['buyers','🧾 खरीदार'],['sales','💰 eBook बिक्री'],['banners','🖼️ Banners'],['notice','📢 सूचना'],['semester','🎓 Semester'],['ebooks','📚 eBooks'],['offers','🏷️ Price / Offer'],['tests','📝 Tests'],['skills','🎓 Skills'],['fsokey','🔑 Test Series Keys'],['stats','📊 Stats'],['settings','⚙️ Settings'],['backup','💾 Backup'],['help','❓ मदद']];
 function renderTabs(){ var n=document.getElementById('tabs'); n.innerHTML=TABS.map(function(t){ return '<button data-t="'+t[0]+'" class="'+(t[0]===TAB?'on':'')+'">'+t[1]+'</button>'; }).join('');
   n.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ TAB=b.getAttribute('data-t'); renderTabs(); show(TAB); }; }); }
-function show(t){ window.scrollTo(0,0); ({dash:dashView,banners:bannersView,backup:backupView,help:helpView,students:studentsView,buyers:buyersView,sales:salesView,stats:statsView,notice:noticeView,semester:semView,ebooks:ebookView,tests:testsView,skills:function(){ if(window.skillsView) skillsView(); else M.innerHTML='<div class="card warn">Skills editor लोड नहीं हुआ, page refresh करें।</div>'; },fsokey:fsoKeyView,settings:settingsView}[t])(); }
+function offPreview(mrp,price){ mrp=+mrp||0; price=+price||0; if(!price) return 'Free'; if(!mrp) return 'Student को ₹'+price+' दिखेगा (कोई offer नहीं)'; if(mrp<=price) return '⚠️ Original price, offer price से ज़्यादा होनी चाहिए'; return 'Student को दिखेगा: <s>₹'+mrp+'</s> <b>₹'+price+'</b> · <b style="color:#ff7a59">'+Math.round((mrp-price)/mrp*100)+'% OFF</b> (₹'+(mrp-price)+' की बचत)'; }
+document.addEventListener('input',function(e){ if(e.target&&(e.target.id==='bp'||e.target.id==='bm')){ var d=document.getElementById('bmp'); if(d) d.innerHTML=offPreview((document.getElementById('bm')||{}).value,(document.getElementById('bp')||{}).value); }
+  var r=e.target&&e.target.closest&&e.target.closest('[data-of]'); if(r){ var pv=r.querySelector('.ofp'); if(pv) pv.innerHTML=offPreview(r.querySelector('.ofm').value,r.querySelector('.ofq').value); } });
+function offersView(){
+  var items=(C.ebooks||[]).filter(function(b){ return !b.keyOf && (b.price>0 || b.kind==='tests' || b.kind==='skills' || b.pack); });
+  var kind=function(b){ return b.kind==='tests'?'📝 Test Series':b.kind==='skills'?'🎓 Skill Course':b.pack?'🎓 Semester Pack':'📚 eBook / Notes'; };
+  M.innerHTML='<div class="card"><h2>🏷️ Price / Offer</h2><p class="muted small">हर Test Series, Notes, eBook और Course के लिए <b>Original price (MRP)</b> और <b>Offer price</b> डालें। Student को कटी हुई original price, offer price और कितने % की छूट मिली, सब दिखेगा। Payment हमेशा <b>Offer price</b> का ही होगा। Original price खाली छोड़ें तो कोई offer नहीं दिखेगा।</p></div>'
+   +items.map(function(b){ return '<div class="card" data-of="'+esc(b.id)+'"><b>'+esc(b.title)+'</b><div class="muted small">'+kind(b)+'</div><div class="grid2"><div><label>Original price ₹ (MRP)</label><input class="ofm" type="number" min="0" value="'+esc(b.mrp||'')+'" placeholder="जैसे 249"></div><div><label>Offer price ₹ (यही pay होगा)</label><input class="ofq" type="number" min="1" value="'+esc(b.price)+'"></div></div><div class="ofp small" style="margin-top:6px">'+offPreview(b.mrp,b.price)+'</div></div>'; }).join('')
+   +'<div class="row"><button class="btn" id="ofs">💾 सभी Save करें</button></div>';
+  document.getElementById('ofs').onclick=function(){ var bad=[], ch=0;
+    M.querySelectorAll('[data-of]').forEach(function(r){ var b=(C.ebooks||[]).filter(function(x){ return x.id===r.getAttribute('data-of'); })[0]; if(!b) return; var m=+r.querySelector('.ofm').value||0, q=+r.querySelector('.ofq').value||0;
+      if(q<1){ bad.push(b.title+': offer price कम से कम ₹1'); return; } if(m&&m<=q){ bad.push(b.title+': original price offer से ज़्यादा हो'); return; }
+      if(b.price!==q){ b.price=q; ch++; } if(m){ if(b.mrp!==m){ b.mrp=m; ch++; } } else if(b.mrp){ delete b.mrp; ch++; } });
+    if(bad.length){ alert('ठीक करें:\n'+bad.join('\n')); return; } if(!ch){ toast('कोई बदलाव नहीं'); return; }
+    saveContent('price / offer update').then(function(){ toast('✅ Price / Offer save हो गए। 1 - 2 मिनट में app में दिखेंगे।',6000); offersView(); }); };
+}
+function show(t){ window.scrollTo(0,0); ({dash:dashView,banners:bannersView,backup:backupView,help:helpView,students:studentsView,buyers:buyersView,sales:salesView,stats:statsView,notice:noticeView,semester:semView,ebooks:ebookView,tests:testsView,offers:offersView,skills:function(){ if(window.skillsView) skillsView(); else M.innerHTML='<div class="card warn">Skills editor लोड नहीं हुआ, page refresh करें।</div>'; },fsokey:fsoKeyView,settings:settingsView}[t])(); }
 
 /* ---------- Stats ---------- */
 function getCount(key){ return fetch(STATS_API+'/get/'+STATS_NS+'/'+key).then(function(r){ return r.ok?r.json():{value:0}; }).then(function(j){ return j.value||0; }).catch(function(){ return null; }); }
@@ -335,7 +351,7 @@ function ebookForm(i){
   var b=i>=0?C.ebooks[i]:{id:'book'+Date.now().toString(36),title:'',sub:'',pages:'',price:0,cover:'NEW<br>BOOK'};
   M.innerHTML='<div class="card"><h2>'+(i>=0?'eBook Edit':'नई eBook')+'</h2>'
    +'<label>नाम</label><input id="bt" value="'+esc(b.title)+'"><label>छोटी जानकारी</label><input id="bs" value="'+esc(b.sub)+'">'
-   +'<div class="grid2"><div><label>कीमत ₹ (0 = Free)</label><input id="bp" type="number" min="0" value="'+esc(b.price)+'"></div><div><label>पेज</label><input id="bg" type="number" value="'+esc(b.pages)+'"></div></div>'
+   +'<div class="grid2"><div><label>Offer price ₹ (student यही pay करेगा, 0 = Free)</label><input id="bp" type="number" min="0" value="'+esc(b.price)+'"></div><div><label>Original price ₹ (MRP, वैकल्पिक)</label><input id="bm" type="number" min="0" value="'+esc(b.mrp||'')+'"></div></div><div id="bmp" class="muted small"></div><div class="grid2"><div><label>पेज</label><input id="bg" type="number" value="'+esc(b.pages)+'"></div><div></div></div>'
    +'<label>Cover पर लिखा (2 शब्द)</label><input id="bc" value="'+esc(String(b.cover||'').replace(/<br>/g,' '))+'">'
    +'<label>PDF (Free हो तो खुली, Paid हो तो lock होकर upload होगी) '+(b.file?'(अभी: '+esc(b.file)+')':'')+'</label><input id="bf" type="file" accept="application/pdf">'
    +'<div class="small" id="mkst" style="margin-top:6px;color:#9fb3a5">Paid PDF की चाबी जाँच हो रही है...</div>'
@@ -352,6 +368,7 @@ function ebookForm(i){
     var btn=this; btn.disabled=true;
     var w=document.getElementById('bc').value.trim().split(/\s+/);
     var y=Object.assign({},b,{title:document.getElementById('bt').value.trim(),sub:document.getElementById('bs').value.trim(),price:+document.getElementById('bp').value||0,pages:+document.getElementById('bg').value||0,cover:w.slice(0,1).join(' ')+(w.length>1?'<br>'+w.slice(1).join(' '):'')});
+    var bmv=+document.getElementById('bm').value||0; if(bmv&&bmv<=y.price){ toast('Original price, offer price से ज़्यादा होनी चाहिए।',7000); btn.disabled=false; return; } if(bmv&&y.price>0) y.mrp=bmv; else delete y.mrp;
     var f=document.getElementById('bf').files[0];
     var xf=document.getElementById('xf').files[0];
     if(xf){ if(!(y.price>0)){ toast('Extra PDF सिर्फ Paid book में जुड़ती है।',7000); btn.disabled=false; return; }
