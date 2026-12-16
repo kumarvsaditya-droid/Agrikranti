@@ -497,6 +497,38 @@ function fsoKeyView(){
     M.querySelectorAll('[data-fc]').forEach(function(bt){ bt.onclick=function(){ var t=document.getElementById('fk'+bt.getAttribute('data-fc')); t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand('copy'); } toast('✅ Copy हो गई - अब Claude को भेजें'); }; });
   }).catch(function(){ M.innerHTML='<div class="card warn">Master key नहीं मिली (payMasterW)। Claude को बताएं।</div>'; });
 }
+/* ===== Free Number: kisi bhi number par saare paid course (Books, Test Series, Skills) free - Admin Panel nahi milta =====
+   Har course ki chaabi us number + code AKFREE se lock karke content.json licenses mein jaati hai. Number list Admin PIN se locked (freeNumsW). */
+var FREE_CODE='AKFREE';
+function freeNums(){ if(!C.freeNumsW||!PINK) return Promise.resolve([]); return AK.aesDec(PINK,AK.b64d(C.freeNumsW)).then(function(u){ var a=JSON.parse(new TextDecoder().decode(u)); return Array.isArray(a)?a:[]; }).catch(function(){ return []; }); }
+function freeNumsSave(list){ return AK.aesEnc(PINK,new TextEncoder().encode(JSON.stringify(list))).then(function(w){ C.freeNumsW=AK.b64e(w); }); }
+function freePaidIds(){ var ids={}; (C.ebooks||[]).forEach(function(b){ if(b&&b.id&&Number(b.price)>0) ids[b.id]=1; }); Object.keys(C.bookKeys||{}).forEach(function(i){ ids[i]=1; }); return Object.keys(ids); }
+function freeItemKey(MK,id){ var bk=(C.bookKeys||{})[id]; if(bk) return AK.aesDec(PINK,AK.b64d(bk)); if(!MK) return Promise.reject(new Error('mk')); return itemKey(MK,id); }
+function freeGrant(nums){
+  return payMasterKey().then(function(MK){ var added=0, ids=freePaidIds(); C.licenses=C.licenses||{};
+    var chain=Promise.resolve();
+    nums.forEach(function(m){ ids.forEach(function(id){ chain=chain.then(function(){ return AK.licId(id,m,FREE_CODE).then(function(lid){ if(C.licenses[id]&&C.licenses[id][lid]) return;
+      return freeItemKey(MK,id).then(function(K){ return AK.licWrap(K,id,m,FREE_CODE); }).then(function(w){ C.licenses[id]=C.licenses[id]||{}; C.licenses[id][lid]={w:w}; added++; }).catch(function(){}); }); }); }); });
+    return chain.then(function(){ return added; }); });
+}
+function freeRevoke(m){ var ids=Object.keys(C.licenses||{}); return Promise.all(ids.map(function(id){ return AK.licId(id,m,FREE_CODE).then(function(lid){ if(C.licenses[id]) delete C.licenses[id][lid]; }); })); }
+function freeCardHtml(){ return '<div class="card" style="border-color:var(--gold)"><h2>🎁 Free Number - सारे course free</h2><p class="muted small">मोबाइल नंबर डालें। उस नंबर से app में login करते ही सारी paid Books, Test Series और Skill Courses free खुल जाएँगी। आगे launch होने वाले course भी free होंगे (बस launch के बाद यह tab एक बार खोल लें)। उस नंबर को Admin Panel नहीं मिलेगा।</p><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="fnm" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"><button class="btn" type="button" id="fna" style="white-space:nowrap">🎁 Free करें</button></div><div id="fnl" class="small" style="margin-top:10px">लोड हो रहा है...</div></div>'; }
+function freeBind(){
+  var box=document.getElementById('fnl'), btn=document.getElementById('fna'); if(!box||!btn) return;
+  var draw=function(list){ box.innerHTML=list.length?list.map(function(m){ return '<div class="row" style="justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #2a3a2e"><span>✅ <b>'+esc(m)+'</b> · सब free</span><button class="btn ghost small" type="button" data-fnr="'+esc(m)+'">हटाएँ</button></div>'; }).join(''):'<span class="muted">अभी कोई free नंबर नहीं।</span>';
+    box.querySelectorAll('[data-fnr]').forEach(function(x){ x.onclick=function(){ var m=x.getAttribute('data-fnr'); if(!confirm(m+' का free access हटाएँ? (जो course उस फोन में पहले खुल चुके हैं, वे खुले रह सकते हैं)')) return; x.disabled=true;
+      freeNums().then(function(l){ l=l.filter(function(v){ return v!==m; }); return freeRevoke(m).then(function(){ return freeNumsSave(l); }).then(function(){ return saveContent('free number removed'); }).then(function(){ draw(l); }); }).catch(function(e){ x.disabled=false; toast('❌ '+e.message,8000); }); }; });
+  };
+  freeNums().then(function(list){ draw(list);
+    if(list.length) freeGrant(list).then(function(n){ if(n) return saveContent('free numbers: new courses unlocked',true); }).catch(function(){}); });
+  btn.onclick=function(){ var m=document.getElementById('fnm').value.replace(/\D/g,'').slice(-10);
+    if(!/^[6-9]\d{9}$/.test(m)){ toast('सही 10 अंकों का मोबाइल नंबर लिखें'); return; }
+    btn.disabled=true; toast('Free किया जा रहा है... (30 - 60 सेकंड)',60000);
+    freeNums().then(function(list){ if(list.indexOf(m)<0) list.push(m);
+      return freeGrant([m]).then(function(n){ return freeNumsSave(list).then(function(){ return saveContent('free number '+m.slice(0,2)+'xxxxxx'+m.slice(-2)+' ('+n+' courses)'); }); }).then(function(){ btn.disabled=false; document.getElementById('fnm').value=''; draw(list); toast('✅ '+m+' पर सारे course free। 2 - 3 मिनट बाद उस नंबर से login करें।',8000); }); })
+     .catch(function(e){ btn.disabled=false; toast('❌ '+e.message,8000); });
+  };
+}
 function salesView(){
   var paid=(C.ebooks||[]).filter(function(b){ return b.price>0 && b.enc; });
   if(!PINK){
@@ -507,7 +539,7 @@ function salesView(){
     return;
   }
   var bpHtml=paid.map(function(b){ return (C.bookPassAdmin||{})[b.id]?'<div class="item" data-bpb="'+esc(b.id)+'"><b>'+esc(b.title)+'</b> · Password: <b class="bpv" style="color:var(--gold);font-size:22px;letter-spacing:1px">…</b><div class="grid2" style="margin-top:6px"><div><input class="bpn" placeholder="Student का नाम"></div><div><input class="bpm" inputmode="numeric" maxlength="10" placeholder="Student का मोबाइल नंबर"></div></div><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn gold bps">WhatsApp पर Password भेजें</button><button class="btn ghost small bpc">Password बदलें</button></div></div>':''; }).join('');
-  bpHtml=''; M.innerHTML=(bpHtml?'<div class="card" style="border-color:var(--gold)"><h2>🔑 सबसे आसान: Book Password भेजें</h2><p class="muted small">हर book का <b>एक ही password</b> है - जो भी student payment करे, उसे यही password भेज दें। कुछ बनाना या save नहीं करना। Student app में "🔑 Password डालें" में अपना नंबर + यह password लिखेगा, book खुल जाएगी। हर पेज पर उसका नाम-नंबर रहेगा।</p>'+bpHtml+'</div>':'')+'<div class="card"><h2>💰 eBook बेचें - जन्मतिथि वाला Password</h2><p class="muted small">Student का payment screenshot देखकर उसका <b>नाम, मोबाइल नंबर और जन्मतिथि</b> डालें। उस student का password उसकी <b>जन्मतिथि</b> होगा (जैसे 19/07/2001 → <b>19072001</b>)। Student app में अपना नंबर + जन्मतिथि लिखेगा और book खुल जाएगी। (Save होने के 2 - 3 मिनट बाद चालू)</p>'
+  bpHtml=''; M.innerHTML=freeCardHtml()+(bpHtml?'<div class="card" style="border-color:var(--gold)"><h2>🔑 सबसे आसान: Book Password भेजें</h2><p class="muted small">हर book का <b>एक ही password</b> है - जो भी student payment करे, उसे यही password भेज दें। कुछ बनाना या save नहीं करना। Student app में "🔑 Password डालें" में अपना नंबर + यह password लिखेगा, book खुल जाएगी। हर पेज पर उसका नाम-नंबर रहेगा।</p>'+bpHtml+'</div>':'')+'<div class="card"><h2>💰 eBook बेचें - जन्मतिथि वाला Password</h2><p class="muted small">Student का payment screenshot देखकर उसका <b>नाम, मोबाइल नंबर और जन्मतिथि</b> डालें। उस student का password उसकी <b>जन्मतिथि</b> होगा (जैसे 19/07/2001 → <b>19072001</b>)। Student app में अपना नंबर + जन्मतिथि लिखेगा और book खुल जाएगी। (Save होने के 2 - 3 मिनट बाद चालू)</p>'
    +(paid.length?'':'<div class="warn">अभी कोई locked (paid) eBook नहीं है।</div>')
    +'<label>Book</label><select id="sb">'+paid.map(function(b){ return '<option value="'+esc(b.id)+'">'+esc(b.title)+' (₹'+b.price+')</option>'; }).join('')+'</select>'
    +'<div class="grid2"><div><label>Student का नाम</label><input id="sn" placeholder="जैसे: Rahul Kumar"></div><div><label>Student का मोबाइल नंबर</label><input id="sm" inputmode="numeric" maxlength="10" placeholder="10 अंक"></div></div>'
@@ -538,7 +570,7 @@ function salesView(){
        .then(function(x){ C.bookPass=C.bookPass||{}; C.bookPassAdmin=C.bookPassAdmin||{}; C.bookPass[bid]=x[0]; C.bookPassAdmin[bid]=AK.b64e(x[1]); return saveContent('book password changed'); })
        .then(salesView).catch(function(e){ toast('❌ '+e.message,8000); }); };
   });
-  drawList();
+  drawList(); freeBind();
   document.getElementById('sg').onclick=function(){
     var btn=this, bid=document.getElementById('sb').value, n=document.getElementById('sn').value.trim(), m=document.getElementById('sm').value.replace(/\D/g,'');
     if(!bid){ toast('Book चुनें'); return; } if(n.length<2){ toast('नाम लिखें'); return; } if(!/^[6-9]\d{9}$/.test(m)){ toast('सही 10 अंकों का मोबाइल नंबर लिखें'); return; }
@@ -727,7 +759,7 @@ function backupView(){
   gh('/commits?path=content.json&per_page=25').then(function(list){ var el=document.getElementById('hl'); if(!el) return; if(!list||!list.length){ el.textContent='कोई इतिहास नहीं।'; return; }
     el.innerHTML=list.map(function(c,i){ var d=new Date(c.commit.author.date); return '<div class="item" style="padding:6px 10px;display:flex;gap:8px;align-items:center"><div style="flex:1"><b>'+esc(niceMsg(c.commit.message))+'</b><div class="muted small">'+d.toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'})+(i===0?' · <b style="color:#8EE05A">अभी यही चालू</b>':'')+'</div></div>'+(i?'<button class="btn ghost small" data-rv="'+c.sha+'">इस पर वापस</button>':'')+'</div>'; }).join('');
     el.querySelectorAll('[data-rv]').forEach(function(b){ b.onclick=function(){ var sha=b.getAttribute('data-rv'); if(!confirm('App का content इस पुराने version पर वापस करें? (Tests पर असर नहीं)')) return;
-      toast('पुराना version लाया जा रहा है...',20000); gh('/contents/content.json?ref='+sha).then(function(j){ var old=JSON.parse(unb64(j.content)); old.licenses=C.licenses; old.sales=C.sales; old.bookKeys=C.bookKeys; old.bookPass=C.bookPass; old.bookPassAdmin=C.bookPassAdmin; old.payMasterW=C.payMasterW; C=old; return saveContent('restore '+sha.slice(0,7)); }).then(backupView).catch(function(e){ toast('❌ '+e.message,8000); }); }; }); })
+      toast('पुराना version लाया जा रहा है...',20000); gh('/contents/content.json?ref='+sha).then(function(j){ var old=JSON.parse(unb64(j.content)); old.licenses=C.licenses; old.sales=C.sales; old.bookKeys=C.bookKeys; old.bookPass=C.bookPass; old.bookPassAdmin=C.bookPassAdmin; old.payMasterW=C.payMasterW; old.freeNumsW=C.freeNumsW; C=old; return saveContent('restore '+sha.slice(0,7)); }).then(backupView).catch(function(e){ toast('❌ '+e.message,8000); }); }; }); })
    .catch(function(){ var el=document.getElementById('hl'); if(el) el.textContent='इतिहास नहीं खुला।'; });
 }
 

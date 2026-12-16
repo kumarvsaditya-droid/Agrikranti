@@ -605,7 +605,7 @@ function loginPage(msg){
    +(srv?'<div class="muted small" style="text-align:center">एक ID एक समय में एक ही फोन पर चलेगी।</div>':'')+'</form><div class="muted small" style="text-align:center;line-height:2"><a href="contact.html" style="color:var(--gold)">About & Contact</a> · <a href="privacy.html" style="color:var(--gold)">Privacy</a> · <a href="terms.html" style="color:var(--gold)">Terms</a> · <a href="refund.html" style="color:var(--gold)">Refund</a> · <a href="shipping.html" style="color:var(--gold)">Delivery</a></div></main>';
   var stage=1, n='', m='', er=document.getElementById('le'), btn=document.getElementById('lb'), timer=null;
   var em3='';
-  var done=function(name){ set('profile',{name:name||n,mobile:m,email:em3||(document.getElementById('le2')||{}).value||''}); regUser(true); restoreUser(m); set('sess',devId()); hit('logins'); if(!deepTest() && !deepBook()){ var gs2=/[?&]go=tests/.test(location.search)?(location.search.match(/[?&]s=([\w-]+)/)||[])[1]:null; if(gs2){ set('series',gs2); go('tests',gs2); } else go('home'); } setTimeout(processUnlockLink,800); setTimeout(function(){ syncMine(false); },1500); setTimeout(function(){ adminFreeAll('',true); },900); };
+  var done=function(name){ set('profile',{name:name||n,mobile:m,email:em3||(document.getElementById('le2')||{}).value||''}); regUser(true); restoreUser(m); set('sess',devId()); hit('logins'); if(!deepTest() && !deepBook()){ var gs2=/[?&]go=tests/.test(location.search)?(location.search.match(/[?&]s=([\w-]+)/)||[])[1]:null; if(gs2){ set('series',gs2); go('tests',gs2); } else go('home'); } setTimeout(processUnlockLink,800); setTimeout(function(){ syncMine(false); },1500); setTimeout(function(){ adminFreeAll('',true); },900); setTimeout(freeLicCheck,1000); };
   function cooldown(){ var rs=document.getElementById('rs'), t=60; rs.disabled=true; clearInterval(timer); timer=setInterval(function(){ t--; rs.textContent=t>0?'दोबारा भेजें ('+t+')':'OTP दोबारा भेजें'; if(t<=0){ clearInterval(timer); rs.disabled=false; } },1000); }
   function sendOtp(){
     var em=document.getElementById('le2').value.trim();
@@ -724,12 +724,19 @@ function home(){
   var d=document.getElementById('discard'); if(d) d.onclick=function(){ del('progress'); home(); };
 }
 /* ===== Drawer (side menu) ===== */
-var ADMIN_MOBILES=['7903496971','7488991853'];
+var ADMIN_MOBILES=['7903496971'];
 function isAdminUser(){ var p=profile(); return !!(p && ADMIN_MOBILES.indexOf(String(p.mobile))>=0); }
 /* ===== Admin (owner) number: har paid Test Series / Book apne aap free - aaj ki aur aage launch hone wali bhi =====
    Chaabi Admin PIN se banti hai (wahi PIN jo admin panel mein dalta hai, isi phone mein save rehta hai). Students par koi asar nahi. */
 function adminPin(){ try{ return localStorage.getItem('ak_admin_pin')||''; }catch(e){ return ''; } }
 function adminPaidIds(){ var ids={}; (window.PAID_IDS||[]).forEach(function(i){ ids[i]=1; }); EBOOKS.forEach(function(b){ if(b.price) ids[b.id]=1; }); (window.TEST_PACKS||[]).forEach(function(p){ if(p.pack) ids[p.pack]=1; }); return Object.keys(ids); }
+/* ===== Free Number (admin panel se): is number par har paid course free - licenses mein code AKFREE ===== */
+var FREE_CODE='AKFREE', FREE_BUSY=false;
+function freeLicCheck(){ var p=profile(); if(!p||!p.mobile||!window.AK||!window.LIC||FREE_BUSY) return Promise.resolve(0); FREE_BUSY=true;
+  var u=unlocked(), n=0;
+  return Promise.all(Object.keys(LIC).map(function(id){ if(u[id]&&(u[id].k||u[id].c)) return; return AK.licId(id,p.mobile,FREE_CODE).then(function(lid){ if((LIC[id]||{})[lid]){ u[id]={m:p.mobile,c:FREE_CODE,p:'free'}; n++; } }); }))
+   .then(function(){ FREE_BUSY=false; if(n){ set('unlocked',u); loadPacks().then(function(){ if(CURV==='tests') tests(); else if(CURV==='ebooks') ebooks(); else if(CURV==='semester') semester(); else if(CURV==='home') home(); }); } return n; })
+   .catch(function(){ FREE_BUSY=false; return 0; }); }
 var ADMIN_FREE_BUSY=false;
 function adminFreeAll(pin,silent){
   var p=profile(); pin=pin||adminPin();
@@ -2057,7 +2064,7 @@ if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navig
 /* start */
 /* Play Store (TWA) mode: Google Play policy ke kaaran app ke andar paid eBook / payment nahi dikhte */
 var IS_TWA=false; try{ localStorage.removeItem('ak_twa'); }catch(e){} /* App Play Store par nahi hai: installed app (Chrome) mein bhi sab paid books dikhein */
-loadContent().then(function(){ if(/[?&]go=skills/.test(location.search)&&profile()) setTimeout(function(){ go('skills'); },300); seriesSeenList(); seriesToSW(); setTimeout(processUnlockLink,800); setTimeout(function(){ adminFreeAll('',true); },600); loadPacks().then(function(){ if(CURV==='tests') tests(); }); if(autoPay()){ setTimeout(retryPending,2500); setTimeout(function(){ syncMine(false); },4000); } regUser(false); if(IS_TWA){ EBOOKS=EBOOKS.filter(function(b){ return !b.price || b.twa; }); } trackOpen(); if(!profile()) return loginPage(); if(location.hash==='#admin' && CONFIG.backendUrl) go('admin'); else if(deepTest()){} else if(deepBook()){} else if(/[?&]go=updates/.test(location.search)||location.hash==='#updates') go('updates'); else if(/[?&]go=tests/.test(location.search)){ var gs=(location.search.match(/[?&]s=([\w-]+)/)||[])[1]; if(gs) set('series',gs); go('tests',gs); } else if(/[?&]go=nf/.test(location.search)) go('nf',(location.search.match(/[?&]t=(syl|notes)/)||[])[1]); else if(/[?&]go=syllabus/.test(location.search)||/^#syllabus/.test(location.hash)) go('syllabus',(location.search.match(/[?&]s=([\w-]+)/)||location.hash.match(/#syllabus-([\w-]+)/)||[])[1]); else go('home'); sessionCheck(); loadSyl(); loadJobs(); setInterval(loadJobs,15*60*1000); });
+loadContent().then(function(){ if(/[?&]go=skills/.test(location.search)&&profile()) setTimeout(function(){ go('skills'); },300); seriesSeenList(); seriesToSW(); setTimeout(processUnlockLink,800); setTimeout(function(){ adminFreeAll('',true); },600); setTimeout(freeLicCheck,700); loadPacks().then(function(){ if(CURV==='tests') tests(); }); if(autoPay()){ setTimeout(retryPending,2500); setTimeout(function(){ syncMine(false); },4000); } regUser(false); if(IS_TWA){ EBOOKS=EBOOKS.filter(function(b){ return !b.price || b.twa; }); } trackOpen(); if(!profile()) return loginPage(); if(location.hash==='#admin' && CONFIG.backendUrl) go('admin'); else if(deepTest()){} else if(deepBook()){} else if(/[?&]go=updates/.test(location.search)||location.hash==='#updates') go('updates'); else if(/[?&]go=tests/.test(location.search)){ var gs=(location.search.match(/[?&]s=([\w-]+)/)||[])[1]; if(gs) set('series',gs); go('tests',gs); } else if(/[?&]go=nf/.test(location.search)) go('nf',(location.search.match(/[?&]t=(syl|notes)/)||[])[1]); else if(/[?&]go=syllabus/.test(location.search)||/^#syllabus/.test(location.hash)) go('syllabus',(location.search.match(/[?&]s=([\w-]+)/)||location.hash.match(/#syllabus-([\w-]+)/)||[])[1]); else go('home'); sessionCheck(); loadSyl(); loadJobs(); setInterval(loadJobs,15*60*1000); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) sessionCheck(); });
 </script>
 </body>
