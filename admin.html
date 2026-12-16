@@ -276,9 +276,10 @@ function ebookView(){
   C.ebooks.forEach(function(b,i){ if(b.kind==='skills'||b.keyOf==='steno'){ h+='<div class="card"><b>🎓 '+esc(b.title)+'</b> <span class="muted small">₹'+b.price+' · इसे "🎓 Skills" tab से बदलें</span></div>'; return; }
     h+='<div class="card"><b>'+esc(b.title)+'</b> <span class="muted small">'+(b.price?'₹'+b.price:'Free')+' · '+b.pages+' पेज</span><div class="muted small">'+esc(b.sub)+'</div><div class="row" style="margin-top:8px"><button class="btn ghost small" data-e="'+i+'">Edit</button><button class="btn red small" data-d="'+i+'">हटाएं</button></div></div>';
   });
-  h+='<button class="btn" id="add">+ नई eBook जोड़ें</button>';
+  h+='<button class="btn" id="add">+ नई eBook जोड़ें</button> <button class="btn gold" id="addn" style="margin-top:8px">🎁 Test Series के साथ FREE Notes जोड़ें</button>';
   M.innerHTML=h;
-  M.querySelectorAll('[data-e]').forEach(function(b){ b.onclick=function(){ ebookForm(+b.getAttribute('data-e')); }; });
+  M.querySelectorAll('[data-e]').forEach(function(b){ b.onclick=function(){ var k=+b.getAttribute('data-e'); if(C.ebooks[k]&&C.ebooks[k].keyOf) notesForm(k); else ebookForm(k); }; });
+  document.getElementById('addn').onclick=function(){ notesForm(-1); };
   M.querySelectorAll('[data-d]').forEach(function(b){ b.onclick=function(){ if(!confirm('यह eBook हटाएं?')) return; C.ebooks.splice(+b.getAttribute('data-d'),1); saveContent('ebook removed').then(ebookView); }; });
   document.getElementById('add').onclick=function(){ ebookForm(-1); };
 }
@@ -294,6 +295,42 @@ function payMasterKey(){
 }
 /* Har paid item ki apni chaabi = HMAC-SHA256(master, 'item|'+id) - yahi payment server deta hai (v4 aur v5 dono) */
 function itemKey(MK,id){ return crypto.subtle.importKey('raw',MK,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(k){ return crypto.subtle.sign('HMAC',k,new TextEncoder().encode('item|'+id)); }).then(function(b){ return new Uint8Array(b); }); }
+/* Test Series खरीदने वालों के लिए FREE Notes: PDF उसी test series की payment चाबी (itemKey(master, pack id)) से lock होती है,
+   इसलिए जिसने test series खरीदी है उसके app में notes अपने आप खुल जाते हैं। */
+function notesForm(i){
+  var packs=C.ebooks.filter(function(e){ return e.kind==='tests'; });
+  var b=i>=0?C.ebooks[i]:{id:'notes'+Date.now().toString(36),title:'',sub:'',pages:'',price:0,cover:'FREE<br>NOTES',keyOf:(packs[0]||{}).id};
+  M.innerHTML='<div class="card"><h2>🎁 Test Series के साथ FREE Notes</h2>'
+   +'<div class="warn">PDF अपने आप lock होगी। सिर्फ वही students पढ़ पाएँगे जिन्होंने चुनी हुई Test Series खरीदी है। (पहले "💰 eBook बिक्री" में Admin PIN डालें)</div>'
+   +'<label>किस Test Series के साथ?</label><select id="np">'+packs.map(function(p){ return '<option value="'+esc(p.id)+'"'+(p.id===b.keyOf?' selected':'')+'>'+esc(p.title)+' (₹'+p.price+')</option>'; }).join('')+'</select>'
+   +'<label>Notes का नाम</label><input id="nt" value="'+esc(b.title)+'"><label>छोटी जानकारी</label><input id="ns" value="'+esc(b.sub)+'">'
+   +'<div class="grid2"><div><label>पेज</label><input id="ng" type="number" value="'+esc(b.pages)+'"></div><div><label>Cover पर लिखा (2 शब्द)</label><input id="nc" value="'+esc(String(b.cover||'').replace(/<br>/g,' '))+'"></div></div>'
+   +'<label>PDF '+(b.enc?'(अभी upload है; नई चुनें तो बदल जाएगी)':'')+'</label><input id="nf" type="file" accept="application/pdf">'
+   +'<div class="small" id="nmk" style="margin-top:6px;color:#9fb3a5">चाबी जाँच हो रही है...</div>'
+   +'<div class="row" style="margin-top:12px"><button class="btn gold" id="nsv">Save करें</button><button class="btn ghost" id="nbk">वापस</button></div></div>';
+  document.getElementById('nbk').onclick=ebookView;
+  payMasterKey().then(function(MK){ var el=document.getElementById('nmk'); if(!el) return;
+    el.innerHTML=MK?'✅ <b style="color:#4fd36a">Notes test series वाली चाबी से lock होंगे</b> - खरीदारों के app में अपने आप खुलेंगे।'
+      :(!PINK?'⚠️ <b style="color:#f2b705">पहले "💰 eBook बिक्री" tab में Admin PIN डालें</b>, फिर यहाँ आएँ।':'⚠️ <b style="color:#ff6b6b">Master चाबी नहीं मिली</b> - upload न करें।'); });
+  document.getElementById('nsv').onclick=function(){
+    var btn=this; btn.disabled=true;
+    var w=document.getElementById('nc').value.trim().split(/\s+/);
+    var y=Object.assign({},b,{keyOf:document.getElementById('np').value,title:document.getElementById('nt').value.trim(),sub:document.getElementById('ns').value.trim(),pages:+document.getElementById('ng').value||0,price:0,cover:w.slice(0,1).join(' ')+(w.length>1?'<br>'+w.slice(1).join(' '):'')});
+    delete y.file;
+    var f=document.getElementById('nf').files[0];
+    if(!y.title||!y.keyOf){ toast('नाम और Test Series चुनें।',6000); btn.disabled=false; return; }
+    if(!f){ if(!y.enc){ toast('PDF चुनें।',6000); btn.disabled=false; return; }
+      if(i>=0) C.ebooks[i]=y; return saveContent('notes edit '+y.title).then(ebookView); }
+    if(!PINK){ toast('पहले "💰 eBook बिक्री" tab में Admin PIN डालें।',7000); btn.disabled=false; return; }
+    toast('Notes lock (encrypt) होकर upload हो रहे हैं... (बड़ी PDF में 1-2 मिनट)',120000);
+    var path='ebooks/enc/'+y.id+'.bin';
+    payMasterKey().then(function(MK){ if(!MK) throw new Error('Master चाबी नहीं मिली - Admin PIN दोबारा डालें (page refresh करें)।'); return Promise.all([itemKey(MK,y.keyOf),f.arrayBuffer()]); })
+     .then(function(r){ return AK.rawKey(r[0]).then(function(k){ return AK.aesEnc(k,new Uint8Array(r[1])); }); })
+     .then(function(encd){ return putFile(path,AK.b64e(encd),'Admin: free notes '+y.id+' for '+y.keyOf); })
+     .then(function(){ y.enc=path; y.v=Date.now(); if(i>=0) C.ebooks[i]=y; else { var at=C.ebooks.findIndex(function(e){ return e.id===y.keyOf; }); C.ebooks.splice(at>=0?at+1:C.ebooks.length,0,y); } return saveContent('free notes '+y.title); })
+     .then(ebookView).catch(function(e){ toast('❌ '+e.message,8000); btn.disabled=false; });
+  };
+}
 function ebookForm(i){
   var b=i>=0?C.ebooks[i]:{id:'book'+Date.now().toString(36),title:'',sub:'',pages:'',price:0,cover:'NEW<br>BOOK'};
   M.innerHTML='<div class="card"><h2>'+(i>=0?'eBook Edit':'नई eBook')+'</h2>'

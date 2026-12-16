@@ -184,11 +184,12 @@
   {
    "id": "iffcomains",
    "kind": "tests",
-   "title": "IFFCO AGT 2026 Mains Mock Test Series - 10 Full Length Mains Mock",
-   "sub": "Final Online Test (Mains) · 70 Agri Science + 30 Numerical/Reasoning/GK/Safety · तुरंत हल + Related Facts · Hindi + English · Powered by Aditya Kumar (Gold Medalist)",
+   "title": "IFFCO AGT 2026 Mains Mock Test Series (10 Full Mock + FREE Brahmastra Book)",
+   "sub": "10 Full Length Mains Mock · Hindi + English · FREE: BRAHMASTRA IFFCO AGT Master Edition (222 पेज Notes + 1024 MCQ) - Series लेते ही App में खुलेगी · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
    "price": 99,
-   "cover": "IFFCO<br>MAINS"
+   "cover": "IFFCO<br>MAINS",
+   "mrp": 199
   },
   {
    "id": "icarts",
@@ -315,7 +316,7 @@
   },
   {
    "id": "iffco-mains",
-   "name": "IFFCO AGT 2026 Mains Mock Test (₹99)"
+   "name": "IFFCO AGT 2026 Mains Mock (₹99) + FREE Brahmastra Book"
   },
   {
    "id": "ganna10",
@@ -387,7 +388,7 @@
    "go": "tests:ugc-evs"
   },
   {
-   "img": "img/banner-iffco-mains.jpg",
+   "img": "img/banner-iffco-mains-book.jpg",
    "go": "tests:iffco-mains"
   },
   {
