@@ -278,7 +278,7 @@ function ebookView(){
   });
   h+='<button class="btn" id="add">+ नई eBook जोड़ें</button> <button class="btn gold" id="addn" style="margin-top:8px">🎁 Test Series के साथ FREE Notes जोड़ें</button>';
   M.innerHTML=h;
-  M.querySelectorAll('[data-e]').forEach(function(b){ b.onclick=function(){ var k=+b.getAttribute('data-e'); if(C.ebooks[k]&&C.ebooks[k].keyOf) notesForm(k); else ebookForm(k); }; });
+  M.querySelectorAll('[data-e]').forEach(function(b){ b.onclick=function(){ var k=+b.getAttribute('data-e'); if(C.ebooks[k]&&C.ebooks[k].keyOf) notesForm(k); else if(C.ebooks[k]&&C.ebooks[k].kind==='tests') notesForm(-1,C.ebooks[k].id); else ebookForm(k); }; });
   document.getElementById('addn').onclick=function(){ notesForm(-1); };
   M.querySelectorAll('[data-d]').forEach(function(b){ b.onclick=function(){ if(!confirm('यह eBook हटाएं?')) return; C.ebooks.splice(+b.getAttribute('data-d'),1); saveContent('ebook removed').then(ebookView); }; });
   document.getElementById('add').onclick=function(){ ebookForm(-1); };
@@ -297,9 +297,9 @@ function payMasterKey(){
 function itemKey(MK,id){ return crypto.subtle.importKey('raw',MK,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(k){ return crypto.subtle.sign('HMAC',k,new TextEncoder().encode('item|'+id)); }).then(function(b){ return new Uint8Array(b); }); }
 /* Test Series खरीदने वालों के लिए FREE Notes: PDF उसी test series की payment चाबी (itemKey(master, pack id)) से lock होती है,
    इसलिए जिसने test series खरीदी है उसके app में notes अपने आप खुल जाते हैं। */
-function notesForm(i){
+function notesForm(i,pk){
   var packs=C.ebooks.filter(function(e){ return e.kind==='tests'; });
-  var b=i>=0?C.ebooks[i]:{id:'notes'+Date.now().toString(36),title:'',sub:'',pages:'',price:0,cover:'FREE<br>NOTES',keyOf:(packs[0]||{}).id};
+  var b=i>=0?C.ebooks[i]:{id:'notes'+Date.now().toString(36),title:'',sub:'',pages:'',price:0,cover:'FREE<br>NOTES',keyOf:pk||(packs[0]||{}).id};
   M.innerHTML='<div class="card"><h2>🎁 Test Series के साथ FREE Notes</h2>'
    +'<div class="warn">PDF अपने आप lock होगी। सिर्फ वही students पढ़ पाएँगे जिन्होंने चुनी हुई Test Series खरीदी है। (पहले "💰 eBook बिक्री" में Admin PIN डालें)</div>'
    +'<label>किस Test Series के साथ?</label><select id="np">'+packs.map(function(p){ return '<option value="'+esc(p.id)+'"'+(p.id===b.keyOf?' selected':'')+'>'+esc(p.title)+' (₹'+p.price+')</option>'; }).join('')+'</select>'
