@@ -1651,7 +1651,14 @@ function openReader(id,again,pi){
   readerOpen(pt?(pt.title||b.title):b.title,pt?pt.enc:b.enc,keyFor(kid),(p.name?p.name+' · ':'')+u.m,!again?function(){ var uu=unlocked(); if(uu[kid]&&uu[kid].c&&uu[kid].k){ delete uu[kid].k; set('unlocked',uu); return openReader(id,1,pi); } if(!autoPay()) return openReader(id,1,pi); MINE_T=Date.now(); return syncMine(true).then(function(){ openReader(id,1,pi); }); }:null);
 }
 function rtoast(ov,m){ var t=document.createElement('div'); t.textContent=m; t.style.cssText='position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:9;max-width:90%;text-align:center'; ov.appendChild(t); setTimeout(function(){ t.remove(); },3500); }
+/* Steno notes PDF me galti se gulabi (pink) background aa gaya tha: render ke baad pink ko safed / halka kar dete hain, text aur rang theek rehte hain */
+function unpinkCanvas(ctx,w,h){ try{ var d=ctx.getImageData(0,0,w,h), a=d.data, n=a.length, hit=0, st=Math.max(4,(Math.floor(n/4/600))*4);
+  for(var j=0;j<n;j+=st){ var r=a[j],g=a[j+1],b=a[j+2]; if(r>240&&g>140&&g<180&&b>180&&b<215){ hit++; if(hit>5) break; } } if(hit<=5) return;
+  var mr=255/254, mg=255/159, mb=255/199;
+  for(var i=0;i<n;i+=4){ var R=a[i],G=a[i+1],B=a[i+2]; if(R>=110&&R>=G+25&&B>=G+8){ a[i]=Math.min(255,R*mr); a[i+1]=Math.min(255,G*mg); a[i+2]=Math.min(255,B*mb); } }
+  ctx.putImageData(d,0,0); }catch(e){} }
 function readerOpen(title,encUrl,keyP,wm,onBadKey){
+  var unpink=/stenonotes/.test(encUrl||'');
   var p=profile()||{}; wm=wm===false?'':(wm||((p.name?p.name+' · ':'')+(p.mobile||'')));
   var ov=document.createElement('div'); ov.className='reader';
   ov.innerHTML='<div class="rbar"><button class="iconbtn" id="rx">✕ बंद करें</button><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</b><span class="muted small" id="rp"></span><button class="iconbtn" id="rzo" title="Zoom कम करें" style="min-width:36px;font-size:18px">−</button><button class="iconbtn" id="rzi" title="Zoom बढ़ाएँ" style="min-width:36px;font-size:18px">+</button><button class="iconbtn" id="rpen" title="Pen से PDF पर लिखें">✏️</button><button class="iconbtn" id="rrot" title="Landscape / Portrait">↻</button></div><div class="rtools" id="rtools"><button class="dot on" data-pc="#e53935" style="--c:#e53935" title="लाल"></button><button class="dot" data-pc="#1e63d6" style="--c:#1e63d6" title="नीला"></button><button class="dot" data-pc="#1b9e3a" style="--c:#1b9e3a" title="हरा"></button><button class="dot" data-pc="#111111" style="--c:#111" title="काला"></button><button data-pt="hl" title="Highlighter">🖍</button><button data-pt="er" title="Eraser - मिटाएँ">🧽</button><button data-pt="sc" title="Scroll - 1 उँगली से पेज ऊपर / नीचे करें">✋</button><button data-pt="un" title="Undo">↶</button><button data-pt="cl" title="इस पेज की लिखावट साफ़ करें">🗑</button><button data-pt="dn" title="Pen बंद करें">✓ बंद</button></div><div class="rbody" id="rb"><div class="card muted" style="margin:16px">Book खुल रही है... (पहली बार थोड़ा समय लगेगा)</div></div>';
@@ -1726,6 +1733,7 @@ function readerOpen(title,encUrl,keyP,wm,onBadKey){
         var cv=document.createElement('canvas'); cv.width=v.width; cv.height=v.height; if(Wd!==W) return; cv.style.width=Wd+'px'; cv.style.height=(v.height/dpr)+'px';
         var ctx=cv.getContext('2d');
         pg.render({canvasContext:ctx,viewport:v}).promise.then(function(){
+          if(unpink) unpinkCanvas(ctx,cv.width,cv.height);
           if(wm){ ctx.save(); ctx.globalAlpha=0.13; ctx.fillStyle='#b00020'; ctx.font='bold '+Math.round(22*dpr)+'px sans-serif'; ctx.translate(cv.width/2,cv.height/2); ctx.rotate(-Math.PI/5);
           for(var y=-cv.height;y<cv.height;y+=170*dpr){ for(var x=-cv.width;x<cv.width;x+=420*dpr){ ctx.fillText(wm,x,y); } } ctx.restore();
           ctx.globalAlpha=0.5; ctx.fillStyle='#444'; ctx.font=Math.round(10*dpr)+'px sans-serif'; ctx.fillText('Agrikranti 1928 · '+wm+' · Page '+n,10*dpr,cv.height-8*dpr); }
