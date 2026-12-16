@@ -724,7 +724,7 @@ function home(){
   var d=document.getElementById('discard'); if(d) d.onclick=function(){ del('progress'); home(); };
 }
 /* ===== Drawer (side menu) ===== */
-var ADMIN_MOBILES=['7903496971'];
+var ADMIN_MOBILES=['7903496971','7488991853'];
 function isAdminUser(){ var p=profile(); return !!(p && ADMIN_MOBILES.indexOf(String(p.mobile))>=0); }
 /* ===== Admin (owner) number: har paid Test Series / Book apne aap free - aaj ki aur aage launch hone wali bhi =====
    Chaabi Admin PIN se banti hai (wahi PIN jo admin panel mein dalta hai, isi phone mein save rehta hai). Students par koi asar nahi. */
@@ -1458,6 +1458,8 @@ function bindBooks(){
   app.querySelectorAll('[data-read]').forEach(function(x){ x.onclick=function(){ var pt=x.getAttribute('data-part'); openReader(x.getAttribute('data-read'),0,pt==null?null:+pt); }; });
 }
 function buyBook(id){
+  /* Admin number: naye phone/laptop par PIN save nahi hota, isliye Buy dabane par seedha Admin PIN maango aur sab free kholo */
+  if(isAdminUser()){ var ap=window.prompt('🛡️ Admin number: इस device पर एक बार Admin PIN डालें - सारी Books और Test Series free खुल जाएँगी।',''); if(ap&&ap.trim()){ adminFreeAll(ap.trim(),false); } return; }
   hit('buy-clicks');
   var bk=EBOOKS.filter(function(e){return e.id===id;})[0];
   if(autoPay() && bk && (bk.enc||bk.kind==='tests'||bk.kind==='skills')) return payForm(bk);
