@@ -47,7 +47,8 @@
    "sub": "₹99 में पूरी Series · 10 Full Mock × 120 प्रश्न = 1200 प्रश्न · असली CCI JCE 2025 पैटर्न (English 15, Reasoning 15, Quant 15, GK 15, Agri + Cotton 60) · -0.25 · 120 मिनट · Close options वाले concept-trap प्रश्न · Hindi + English हल · स्वतंत्र तैयारी मंच, CCI से संबद्ध नहीं · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
    "price": 99,
-   "cover": "CCI<br>JCE 2027"
+   "cover": "CCI<br>JCE 2027",
+   "mrp": 199
   },
   {
    "id": "fcits",
@@ -103,7 +104,8 @@
     "ganna10",
     "sugarcane"
    ],
-   "twa": true
+   "twa": true,
+   "mrp": 99
   },
   {
    "id": "nrsts",
@@ -132,7 +134,8 @@
    "pages": 60,
    "price": 99,
    "cover": "FULL<br>NOTES",
-   "enc": "ebooks/enc/notes1.bin"
+   "enc": "ebooks/enc/notes1.bin",
+   "mrp": 199
   },
   {
    "id": "sample1",
@@ -150,7 +153,8 @@
    "pages": 156,
    "price": 99,
    "cover": "BHUMI<br>SUPOSHAN",
-   "enc": "ebooks/enc/bookmwdw1xzo.bin"
+   "enc": "ebooks/enc/bookmwdw1xzo.bin",
+   "mrp": 199
   },
   {
    "id": "ugcevs",
@@ -159,7 +163,8 @@
    "sub": "Paper I के 10 + Paper II के 10 टेस्ट · 1500 Unique प्रश्न · Hindi + English · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
    "price": 99,
-   "cover": "UGC NET<br>EVS"
+   "cover": "UGC NET<br>EVS",
+   "mrp": 199
   },
   {
    "id": "evsp2n01",
@@ -209,7 +214,8 @@
    "sub": "ASRB 2026-27 · हर टेस्ट में Paper I + Paper II · Hindi + English · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
    "price": 149,
-   "cover": "ICAR<br>T-3 T-4"
+   "cover": "ICAR<br>T-3 T-4",
+   "mrp": 249
   },
   {
    "id": "fsots",
@@ -248,7 +254,8 @@
    "sub": "Hindi + English (Pitman) shorthand, Hindi/English typing lab, dictation 20-100 WPM, transcription analysis, mock skill test",
    "pages": "",
    "price": 49,
-   "cover": "STENO<br>COURSE"
+   "cover": "STENO<br>COURSE",
+   "mrp": 249
   },
   {
    "id": "stenonotesmxqa93hz",
