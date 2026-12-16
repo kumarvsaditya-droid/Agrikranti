@@ -252,7 +252,7 @@
     var ring = '<svg viewBox="0 0 120 120" width="96" height="96"><circle cx="60" cy="60" r="50" stroke="#2b3b30" stroke-width="12" fill="none"/><circle cx="60" cy="60" r="50" stroke="#3fcf5e" stroke-width="12" fill="none" stroke-dasharray="' + (314 * pct / 100).toFixed(1) + ' 314" transform="rotate(-90 60 60)" stroke-linecap="round"/><text x="60" y="68" text-anchor="middle" fill="#f2b705" font-size="26" font-family="Teko,sans-serif">' + pct + '%</text></svg>';
     var hw = homework(), ld = lastDict(), be = bestExam();
     var btn = owned() ? '<span class="pill g">✅ आप इस कोर्स में enrolled हैं</span>' : canBuy() ? ((window.offLine && offLine(c)) || '') + '<button class="btn gold" data-buy-steno="1">🔓 ' + (window.pr ? pr(c) : '₹' + c.price) + ' में पूरा कोर्स खोलें</button><div class="muted small">एक बार payment · UPI / Card · payment server पर verify होते ही कोर्स खुलेगा</div>' : (window.IS_TWA ? '' : '<span class="pill w">🚀 पूरा कोर्स जल्द launch · ₹' + c.price + '</span><div class="muted small">तब तक free lessons, typing lab और dictation studio खुले हैं।</div>');
-    var M = [['📝', 'Hindi Shorthand', 'हिंदी आशुलिपि पाठ', 'lessons:hi'], ['✒️', 'English Shorthand', 'Pitman lessons', 'lessons:en'], ['⌨️', 'Hindi Typing', 'Mangal · Remington Gail', 'type:hi'], ['🔤', 'English Typing', '30 WPM target', 'type:en'], ['📚', 'Shorthand Theory', 'नियम, स्तर, परीक्षा पैटर्न', 'theory'], ['🎧', 'Dictation Practice', '20 से 100 WPM', 'dict:hi'], ['✍️', 'Transcription Practice', 'मिलान + गलती विश्लेषण', 'trans'], ['🚀', 'Speed Building', 'WPM ladder', 'speed'], ['🧪', 'Mock Skill Tests', 'Shorthand + Typing', 'mock'], ['🏁', 'Final Exam Practice', 'BSSC पूरा सिमुलेशन', 'exam']];
+    var M = [['📝', 'Hindi Shorthand', 'हिंदी आशुलिपि पाठ', 'lessons:hi'], ['✒️', 'English Shorthand', 'Pitman lessons', 'lessons:en'], ['⌨️', 'Hindi Typing', 'Mangal · Remington Gail', 'type:hi'], ['🔤', 'English Typing', '30 WPM target', 'type:en'], ['📚', 'Shorthand Theory', 'नियम, स्तर, परीक्षा पैटर्न', 'theory'], ['🎧', 'Dictation Practice', '20 से 100 WPM', 'dict:hi'], ['✍️', 'Transcription Practice', 'मिलान + गलती विश्लेषण', 'trans'], ['🚀', 'Speed Building', 'WPM ladder', 'speed'], ['🧪', 'Mock Skill Tests', 'Shorthand + Typing', 'mock'], ['🏁', 'Final Exam Practice', 'BSSC पूरा सिमुलेशन', 'exam'], ['🖥️', 'Typing Test (Exam Software)', 'BSSC, SSC, UPSSSC, RRB · FREE', 'tx'], ['📄', 'Notes PDF', 'BSSC Steno Complete Notes', 'notes']];
     var hist = s.typ.map(function (x) { return { t: x.t, s: '⌨️ ' + langName(x.lang) + ' typing · ' + x.net + ' WPM · ' + x.errPct + '% गलती' }; })
       .concat(s.dic.map(function (x) { return { t: x.t, s: '🎧 ' + langName(x.lang) + ' ' + x.wpm + ' WPM · ' + x.errPct + '% गलती' }; }))
       .concat(s.exm.map(function (x) { return { t: x.t, s: '🏁 Mock exam (' + langName(x.lang) + ') · Shorthand ' + x.shErr + '% · Typing ' + (x.tyNet != null ? x.tyNet + ' WPM' : '-') }; }))
@@ -260,6 +260,7 @@
     var body = '<div class="skh"><span class="badge">🎓 SKILLS · ' + esc((D.course && D.course.brand) || 'Agrikranti1928') + '</span><h1>' + esc((D.course && D.course.title) || c.title) + '</h1><div class="muted small">' + esc((D.course && D.course.sub) || '') + '</div><div class="small" style="margin:6px 0 10px">👨‍🏫 ' + esc((D.course && D.course.instructor) || 'Aditya Sir - Gold Medalist') + '</div>' + btn + '</div>'
       + '<div class="card" style="display:flex;gap:14px;align-items:center">' + ring + '<div class="grow"><b>कोर्स प्रगति</b><div class="muted small">' + done + ' पाठ पूरे · ' + (all.length - done) + ' बाकी · 🔥 ' + streak() + ' दिन लगातार</div><div class="row2" style="margin-top:8px"><button class="iconbtn" data-sr="stats">📊 पूरा विश्लेषण</button></div></div></div>'
       + '<div class="tiles"><div class="tile"><b>' + (bestTyping('hi') || '-') + '</b><span>Best हिंदी WPM</span></div><div class="tile"><b>' + (bestTyping('en') || '-') + '</b><span>Best English WPM</span></div><div class="tile"><b>' + (ld ? ld.acc + '%' : '-') + '</b><span>आखिरी डिक्टेशन शुद्धता</span></div></div>'
+      + '<button class="card" data-sr="tx" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;color:var(--ink);background:linear-gradient(135deg,#123d22,#2a2608);border-color:var(--gold-d)"><span style="font-size:34px">⌨️</span><span class="grow"><b style="color:var(--gold);font-size:17px">Agrikranti Typing Test · FREE</b><span class="muted small" style="display:block">BSSC Stenographer, SSC CHSL, UPSSSC JA, RRB NTPC - असली exam software जैसा test, Training mode + virtual keyboard</span></span><span style="font-size:22px">›</span></button>'
       + zeroCard(s)
       + notesCard()
       + '<div class="card"><div class="row2"><b class="grow">📅 आज का होमवर्क</b><select id="hwl"><option value="hi"' + (hw.lang === 'hi' ? ' selected' : '') + '>हिंदी</option><option value="en"' + (hw.lang === 'en' ? ' selected' : '') + '>English</option></select></div>' + hw.items.map(function (x) { return '<button class="li" style="margin-top:8px" ' + (x.go ? 'data-sr="' + esc(x.go) + '"' : '') + '><span>' + (x.ok ? '✅' : '⬜') + '</span><span class="grow">' + esc(x.txt) + '</span></button>'; }).join('') + '</div>'
@@ -281,6 +282,14 @@
     var bs = (window.EBOOKS || []).filter(function (e) { return e.keyOf === CID && e.enc; });
     if (!bs.length) return '';
     return '<div class="card"><b>📄 Notes PDF (कोर्स के साथ FREE)</b>' + bs.map(function (b) { return '<div class="row2" style="margin-top:8px"><span style="font-size:26px">📘</span><div class="grow"><b>' + esc(b.title) + '</b><div class="muted small">' + (b.pages ? b.pages + ' पेज' : '') + '</div></div>' + (owned() ? '<button class="btn" data-notes="' + esc(b.id) + '">📖 पढ़ें</button>' : '<span class="pill w">🔒 कोर्स के साथ</span>') + '</div>'; }).join('') + '</div>';
+  }
+  function notesPage() {
+    var bs = (window.EBOOKS || []).filter(function (e) { return e.keyOf === CID && e.enc; });
+    var body = '<div class="card"><b>📄 BSSC Stenographer Notes</b><div class="muted small">Aditya Sir (Gold Medalist) के बनाए notes। BSSC Steno कोर्स खरीदने वालों के लिए FREE, app में ही पढ़ें।</div></div>'
+      + (bs.length ? bs.map(function (b) { return '<div class="card" style="display:flex;gap:12px;align-items:center"><span style="font-size:40px">📘</span><div class="grow"><b>' + esc(String(b.title).replace(/^"|"$/g, '')) + '</b><div class="muted small">' + (b.pages ? b.pages + ' पेज · ' : '') + esc(b.sub || '') + '</div></div>' + (owned() ? '<button class="btn" data-notes="' + esc(b.id) + '">📖 पढ़ें</button>' : '<span class="pill w">🔒 कोर्स के साथ</span>') + '</div>'; }).join('') : '<div class="card muted">Notes जल्द जोड़े जाएँगे।</div>')
+      + lockCard('Notes PDF');
+    page('📄 Notes <span>PDF</span>', body);
+    app.querySelectorAll('[data-notes]').forEach(function (b) { b.onclick = function () { if (typeof openReader === 'function') openReader(b.getAttribute('data-notes')); }; });
   }
   function theory() {
     var e = ex(), sy = D.systems || {};
@@ -593,14 +602,18 @@
   function draw() {
     var a = R.split(':');
     try {
-      ({ home: home, theory: theory, lessons: function () { lessonList(a[1] || 'hi'); }, lesson: function () { lesson(a.slice(1).join(':')); }, type: function () { typing(a[1] || 'hi', a[2], a[3]); }, dict: function () { dictation(a[1], a[2], a[3]); }, trans: transPick, transrun: function () { transRun(a[1], a[2]); }, speed: speed, mock: mock, exam: exam, stats: stats, examrun: exam }[a[0]] || home)();
+      ({ home: home, theory: theory, lessons: function () { lessonList(a[1] || 'hi'); }, lesson: function () { lesson(a.slice(1).join(':')); }, type: function () { typing(a[1] || 'hi', a[2], a[3]); }, dict: function () { dictation(a[1], a[2], a[3]); }, trans: transPick, transrun: function () { transRun(a[1], a[2]); }, speed: speed, mock: mock, exam: exam, stats: stats, examrun: exam, notes: notesPage, tx: function () { if (window.AKT) AKT.route(a); else home(); } }[a[0]] || home)();
     } catch (e) { try { console.log('skills render', e); } catch (x) {} R = 'home'; STACK = []; home(); }
   }
 
   window.SKL = {
     view: function (arg) { if (typeof activeTab === 'function') activeTab('skills'); if (arg) { STACK = []; R = arg; } render(); },
-    back: function () { if (R === 'examrun' && !confirm('परीक्षा छोड़ें?')) return true; stop(); return back(); },
+    back: function () { if (R === 'examrun' && !confirm('परीक्षा छोड़ें?')) return true; if (R === 'tx:run' && window.AKT && AKT.guard(R)) return true; stop(); return back(); },
     stop: stop, reload: function () { D = null; PAID = null; PAID_TRY = 0; },
-    _compare: compare
+    _compare: compare,
+    _h: { page: page, nav: nav, back: back, stop: stop, st: st, save: save, rgLoad: rgLoad, rgAttach: rgAttach, rgChart: rgChart, rg: function () { return RG; },
+      compare: compare, diffHtml: diffHtml, resTable: resTable, run: function (k, v) { RUN[k] = v; }, coursePass: function () { return merged('passages'); },
+      usable: usable, owned: owned, canBuy: canBuy, langName: langName, spark: spark,
+      R: function () { return R; }, setR: function (r) { R = r; }, pushR: function (r) { if (R && R !== r) STACK.push(R); R = r; } }
   };
 })();
