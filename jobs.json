@@ -1,5 +1,5 @@
 {
- "updated": 1797772948,
+ "updated": 1797791166,
  "count": 152,
  "items": [
   {
@@ -1217,12 +1217,12 @@
    "region": "Bihar",
    "uni": "RPCAU Pusa",
    "added": 1797747826,
-   "dtry": 2,
-   "durl": "https://rpcau.ac.in/admission-to-post-graduate-diploma-courses-2026-27/",
    "d": {
     "post_name": "Post Graduate Diploma Courses 2026-27",
     "summary": "डा. राजेन्द्र प्रसाद केन्द्रीय कृषि विश्वविद्यालय (RPCAU) पूसा में Post Graduate Diploma Courses 2026-27 में प्रवेश के लिए सूचना जारी की गई है। अभ्यर्थी संबंधित जानकारी और आवेदन फॉर्म के लिए आधिकारिक वेबसाइट देख सकते हैं।"
    },
+   "dtry": 2,
+   "durl": "https://rpcau.ac.in/admission-to-post-graduate-diploma-courses-2026-27/",
    "dv": 2
   },
   {
@@ -1474,12 +1474,36 @@
    "title": "NABARD Grade A Recruitment Notification 2026-27 Out for 158 Vacancies, Apply from 23 Dec",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBldUt0YUJUNlRLRVJSanhWc3l1alljeHFOQjhTUUZOQjlpODZUd2NjOVpIWGk5VmFtX2s1QjVoZGs2RU5JaTdWZTZwdkJsc3pjaHBmTjVkVHJGUQ?oc=5",
    "source": "Career Power",
-   "ts": 1797770964,
+   "ts": 1797781705,
    "tag": "Notification",
    "region": "",
    "uni": "",
    "added": 1797772948,
-   "dtry": 1
+   "dtry": 2
+  },
+  {
+   "id": "edd4a281dd",
+   "title": "NTA ने बदला यूजीसी नेट परीक्षा का शेड्यूल, 21 दिसंबर को दो पालियों में एग्जाम, राजस्थान का री-एग्जाम कब",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbHpHUlVndEtGWl9Eb1dDZ183cW1Va2x5cUJ6dTctMHY5OG4tZmVGY3Brc1NyeWVua2pFME5EWmRKaEFiMTdwZWdyLWlPX1ExakVIem5HU3JyeDBQbkxiRTNLZWpod3RlWllGUEllZHZtRnZwT1lCUkJsOE5HVzlQUGtnZ2dRX3hyVGNPRmRjT3lKQXVhbEdtZG91My1XdHRoY2xuSWExT0lReFNONnE0bTZNbXhxb2V5MUt2TmFOaGx1QdIBxwFBVV95cUxOX0pJZjN1WjYwYnpMRUNNWXJFR3hwSzlMUV9XRl80NUd3b3FQU2NhMWVhZHhRVDZvZHpKb3daaVRQd1g2WmFGclNNckM2U0JLbzRHak5jcHVYTmhOcHF4cUlmVGs5MFh5VzlVV1luSHZDRjhaMW5aX2hzYklNZ1JNMDJYRVE4TFlld1JtZnZNWUMxNmN6Vkp3SWk2SHNoZ2R0OG94Y2FlSDBxcDdQZFRIV194Z2hId0lHRG94Rm1iSE4yUzA0aWpz?oc=5",
+   "source": "Hindustan",
+   "ts": 1797780715,
+   "tag": "Exam Date",
+   "region": "",
+   "uni": "",
+   "added": 1797791166,
+   "dtry": 1,
+   "durl": "https://www.livehindustan.com/career/ugc-net-december-2026-21-december-exam-schedule-rajasthani-re-exam-201797779951920.html",
+   "d": {
+    "post_name": "यूजीसी नेट दिसंबर 2026",
+    "admit_card": "उपलब्ध",
+    "exam_date": "21-12-2026",
+    "selection": "सीबीटी परीक्षा",
+    "syllabus": "अर्थशास्त्र | पर्यावरण विज्ञान | हिंदू अध्ययन | मानव विज्ञान | राजस्थानी",
+    "how_to_apply": "ऑनलाइन",
+    "official_site": "ugcnet.nta.nic.in",
+    "summary": "एनटीए ने यूजीसी नेट दिसंबर 2026 परीक्षा का संशोधित शेड्यूल जारी कर दिया है। परीक्षा 21 दिसंबर को दो पालियों में कंप्यूटर आधारित मोड में होगी। इसी दिन राजस्थानी विषय का री-एग्जाम भी आयोजित किया जाएगा। उम्मीदवार आधिकारिक वेबसाइट से एडमिट कार्ड डाउनलोड कर सकते हैं।"
+   },
+   "dv": 2
   },
   {
    "id": "0dea03d663",
@@ -1491,8 +1515,6 @@
    "region": "",
    "uni": "",
    "added": 1797772948,
-   "dtry": 1,
-   "durl": "https://www.educationtimes.com/news/csir-ugc-net-december-2026-exam-city-slip-released-check-steps-to-download/articleshow/136238385.cms",
    "d": {
     "post_name": "Joint CSIR-UGC NET December 2026",
     "admit_card": "Exam city slip जारी",
@@ -1500,6 +1522,31 @@
     "syllabus": "Life Sciences and Biotechnology | Chemical Sciences | Earth, Atmospheric, Ocean and Planetary Sciences | Mathematical Sciences | Physical Sciences",
     "official_site": "csirnet.nta.nic.in",
     "summary": "NTA ने Joint CSIR-UGC NET December 2026 परीक्षा के लिए एग्जाम सिटी स्लिप जारी कर दी है। यह परीक्षा 19, 22 और 27 December 2026 को आयोजित होगी। अभ्यर्थी अपने Application Number और Date of Birth के माध्यम से आधिकारिक वेबसाइट पर जाकर सिटी स्लिप डाउनलोड कर सकते हैं।"
+   },
+   "dtry": 1,
+   "durl": "https://www.educationtimes.com/news/csir-ugc-net-december-2026-exam-city-slip-released-check-steps-to-download/articleshow/136238385.cms",
+   "dv": 2
+  },
+  {
+   "id": "df091ee1f2",
+   "title": "CSIR UGC NET December 2026 exam schedule released; check subject-wise exam dates",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNdVhJYmJEOG13ME1TSHpLdzNwd2FZa3FTUjJDMS1TSUxRT1JZSXBqTFgwM056dnJPd1dnMTBYSTl3dzEwbDdRbEdIN0FTY3J5bHd6YjBOMjBKczd5RmdpZi04ZE1URmdIVjRLdTdPLWJZbzBPRHMzcGtkMkttdXVCSllUbHFoWmhQR2hUcFlsY0dOblJRZlA2NUpTVXczT0JkRWkwZFNNb3BaUnlTOVg4RFhOZEZELWlDSHhLSVExMDgzb1F5TGxyLUtDV1Q?oc=5",
+   "source": "India Today",
+   "ts": 1797757139,
+   "tag": "Exam Date",
+   "region": "",
+   "uni": "",
+   "added": 1797791166,
+   "dtry": 1,
+   "durl": "https://bestcolleges.indiatoday.in/latest-news/csir-ugc-net-december-2026-exam-schedule-released-check-subject-wise-exam-dates-12681",
+   "d": {
+    "post_name": "CSIR UGC NET December 2026",
+    "admit_card": "जारी होने की तारीख अभी घोषित नहीं",
+    "exam_date": "19-12-2026, 22-12-2026, 27-12-2026",
+    "selection": "ऑनलाइन परीक्षा (Online Exam)",
+    "syllabus": "Life Sciences and Biotechnology | Chemical Sciences | Earth, Atmospheric, Ocean and Planetary Sciences | Mathematical Sciences | Physical Sciences",
+    "official_site": "csirnet.nta.nic.in",
+    "summary": "NTA ने CSIR UGC NET December 2026 परीक्षा का विषयवार शेड्यूल जारी कर दिया है। यह परीक्षा 19, 22 और 27 दिसंबर 2026 को दो शिफ्टों में ऑनलाइन आयोजित की जाएगी। एडमिट कार्ड और सिटी स्लिप की तारीख अभी घोषित नहीं हुई है। छात्र आधिकारिक वेबसाइट csirnet.nta.nic.in पर विवरण देख सकते हैं।"
    },
    "dv": 2
   },
@@ -1534,8 +1581,6 @@
    "region": "",
    "uni": "",
    "added": 1797772948,
-   "dtry": 1,
-   "durl": "https://www.jagranjosh.com/articles/rajasthan-agriculture-department-issued-appointment-orders-491-direct-recruitment-posts-1800020907-2",
    "d": {
     "post_name": "सहायक अभियंता, सहायक कृषि अधिकारी व अन्य",
     "total_posts": "491",
@@ -1543,20 +1588,20 @@
     "selection": "सीधी भर्ती",
     "summary": "राजस्थान कृषि विभाग ने 491 पदों पर सीधी भर्ती के तहत नियुक्ति आदेश जारी कर दिए हैं। इसमें सहायक अभियंता के 272, सहायक कृषि अधिकारी के 124, सहायक कृषि अनुसंधान अधिकारी के 72 और कृषि अनुसंधान अधिकारी के 23 पद हैं। चयनित अभ्यर्थी पोस्टिंग और रिपोर्टिंग शेड्यूल के लिए विभाग के आधिकारिक आदेश की पुष्टि करें।"
    },
+   "dtry": 1,
+   "durl": "https://www.jagranjosh.com/articles/rajasthan-agriculture-department-issued-appointment-orders-491-direct-recruitment-posts-1800020907-2",
    "dv": 2
   },
   {
    "id": "784289a726",
    "title": "UGC NET Dec 2026 exam schedule revised for Dec 21; Check updated subject list & shift timing here",
-   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPZ1c3cWgwZDF2dU9jOU1JdGdXZ2J3VlNUdjBsRlNyS3ZaazNNejc0cUlpOHg4aHpCdDJrU285TzQ2VTFNaHVpMENWTmpiZ3I2RWR2c2NpdkFWY3V1Q3ZNYnMzOWFZQmxGdUpxVGNSZVVKWURaWEhsZ19SalpKR2FwUzVjSnVpUVZvcEJBRUR0WVJTZXZVWjlkWWllTE9nTE9NODc1N2hCc2ZTX3E4UDUtR2d1UnZadDhtR19kdXNtRE1sM2Z2NFVyWGlXVjFsRzNGR3pMRTZFS0tkX1BYNjJKWGNkOHAzb2luLXNicdIB8gFBVV95cUxQS3BWbTVZU3Y3M1RXX05tTktrRU9xLXdLV212SjY5RTZWRndYSWY4V1NHc3pkeE91T1VYZ2xPaUFWdWs2ZjN1eTVhZTY0c2FJY0FSWDdZaFpDUldVdkNoM3VkM09mN1lQd2dqaHlXN050V3dTdmh5V0ktZVBTbEpITHFWWmxoV3o3ODdJQzVBWW1NY2MyTE5ZZTc3VWltWGt5MVFYMTJfZWE4RDI3TEJMQlVNRWdZQWhsX01KVGxKMWMxVDZ3X0RnRDVuckZ3YngyaGlSSnhFVzlLbUNZS2hLd1RhZ2FYaXFOaWgxZmVVT2UwZw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNU3pjUUd5SmJBWFNKVThnLVo2QTZLQl9udy1EVGpBZy1OMVM0d0U2cHROb1paODVCWkNSTmJXcy1wYUxTM2ZudnZoOWZTbExsVjliN1g5RzQ0MkMtd1lMazIyeHE3U1FjX3p6cFZJb2RwQTY1aDMtUFF1MGIxeENzM0FIMjZsRi13Y2YxR1E4YV80NkxIc2FreVFteEJXcEVVTGV4bHN3aTl2NVkzOUo3WXkwVGs4ZjYyOFBlVUJWeVpYQ2hZZnp4WEtUdnAzd3EwUDMxVDYxcTBsVzRiMHlVS1FEN3M0Zm1tNElTNNIB8gFBVV95cUxQS3BWbTVZU3Y3M1RXX05tTktrRU9xLXdLV212SjY5RTZWRndYSWY4V1NHc3pkeE91T1VYZ2xPaUFWdWs2ZjN1eTVhZTY0c2FJY0FSWDdZaFpDUldVdkNoM3VkM09mN1lQd2dqaHlXN050V3dTdmh5V0ktZVBTbEpITHFWWmxoV3o3ODdJQzVBWW1NY2MyTE5ZZTc3VWltWGt5MVFYMTJfZWE4RDI3TEJMQlVNRWdZQWhsX01KVGxKMWMxVDZ3X0RnRDVuckZ3YngyaGlSSnhFVzlLbUNZS2hLd1RhZ2FYaXFOaWgxZmVVT2UwZw?oc=5",
    "source": "Education Times",
    "ts": 1797748740,
    "tag": "Exam Date",
    "region": "",
    "uni": "",
    "added": 1797772948,
-   "dtry": 1,
-   "durl": "https://www.educationtimes.com/news-ugc-net-dec-2026-exam-schedule-revised-for-dec-21-check-updated-subject-list-shift-timing-here/articleshow/136891137.cms",
    "d": {
     "post_name": "UGC NET Dec 2026",
     "exam_date": "21-12-2026",
@@ -1564,6 +1609,8 @@
     "official_site": "ugcnet.nta.nic.in",
     "summary": "NTA ने UGC NET Dec 2026 परीक्षा का संशोधित शेड्यूल जारी कर दिया है। परीक्षा 21-12-2026 को दो शिफ्ट में होगी और इसमें राजस्थानी विषय की री-एग्जाम भी शामिल है। उम्मीदवार एडमिट कार्ड और अपडेटेड विषय सूची ऑफिशियल वेबसाइट पर देख सकते हैं।"
    },
+   "dtry": 1,
+   "durl": "https://www.educationtimes.com/news-ugc-net-dec-2026-exam-schedule-revised-for-dec-21-check-updated-subject-list-shift-timing-here/articleshow/136891137.cms",
    "dv": 2
   },
   {
@@ -1576,18 +1623,6 @@
    "region": "",
    "uni": "",
    "added": 1797747826,
-   "dtry": 2
-  },
-  {
-   "id": "991e922a92",
-   "title": "CSIR NET December 2026: NTA Extends Registration Deadline Till November 09; Apply at csirnet.nta.nic",
-   "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOd082LW9jdnRBVlBnTVJ3b2xOUFY5TERBWlprVnNzR2IyTkg5bW53clVFYTl3SEczOXhCT1Viakpoa2FOZ0FJa2xjRU9QOUIzaWtGeV95QldyUEZRS2t4UzVZbEo5TTZGWnlTRXNXbDdtTWR5REZsNkFrLVF4Z3JlR1hFYjR1VkdTX1ZQUlFzbWticUhFd0lFSlg0dExIWFZTaDRhVFVRUVVQOWQxLUpiQ3FDS1EzYVV1UkxjZE9FUUNJVzVJMUcwV2xUUWlPcThVLUVsS250MG45VktsOXFRLXRha2RQSFZpUEs3UlBXYw?oc=5",
-   "source": "Shiksha.com",
-   "ts": 1797710155,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1797718344,
    "dtry": 3
   },
   {
@@ -1690,27 +1725,6 @@
    },
    "dtry": 1,
    "durl": "https://www.freejobalert.com/articles/nta-ugc-net-time-table-2026-3092307",
-   "dv": 2
-  },
-  {
-   "id": "8ef548256e",
-   "title": "UGC NET 2026 पर बड़ी अपडेट, 21 दिसंबर के लिए नया शेड्यूल जारी, राजस्थानी पेपर का री-टेस्ट भी शामिल",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeERuT3dUYXJBbV83OXUtc19Nc1FQOENtd0NqdWl2N3U2QkkxRG1hSTE4TVYzWXNUaUkzQjBLaWZhSWlSVDI0b3F6RlVfU3pCRnVJVmVOeWFOQUFRR1ZYYnRhbVVrOFdnT2JjS2VNRGtmYlpnbHJseGhVVlJ0dDY5Q2pTR05uemNNNGdtdXJVcFNzNG1qMDdFdXJiWlVpSFpseVBfcldFVHBOZw?oc=5",
-   "source": "MP Breaking News",
-   "ts": 1797676593,
-   "tag": "Exam Date",
-   "region": "",
-   "uni": "",
-   "added": 1797689656,
-   "d": {
-    "post_name": "UGC NET 2026",
-    "exam_date": "21-12-2026",
-    "selection": "कंप्यूटर बेस्ड टेस्ट",
-    "how_to_apply": "आधिकारिक वेबसाइट",
-    "summary": "एनटीए ने यूजीसी नेट 2026 का नया संशोधित शेड्यूल जारी किया है। 21 दिसंबर को राजस्थानी पेपर का री-टेस्ट सहित कई परीक्षाएं दो शिफ्टों में होंगी। उम्मीदवार आधिकारिक वेबसाइट से नया टाइम टेबल डाउनलोड कर सकते हैं। परीक्षा केंद्र पर पुराने एडमिट कार्ड और जरूरी दस्तावेज के साथ समय पर पहुंचे।"
-   },
-   "dtry": 1,
-   "durl": "https://www.mpbreakingnews.in/career/ugc-net-schedule-revised-nta-announces-rajasthani-paper-retest-948838",
    "dv": 2
   },
   {
@@ -2131,7 +2145,7 @@
    "region": "",
    "uni": "",
    "added": 1797772948,
-   "dtry": 1
+   "dtry": 2
   },
   {
    "id": "1e643d3f0c",
@@ -2653,6 +2667,32 @@
    "uni": "",
    "added": 1797424383,
    "dtry": 3
+  },
+  {
+   "id": "ce9955f1d4",
+   "title": "ICAR-CTCRI Field/Lab Assistant Recruitment 2026 – Walkin",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNQ2cwdWZ4ejFTRGRpMFdHSHRiQkJwSE11MTZQSUMzWEExbnEtOU9QWUhyTUNnWkZMWmx0RGlabmd3QUtBZlFfQVg5bk85OUlUZ0h3VTlzdWRlTnJXYVJidjVvUVdjTnQ2NUVqWjRFNXZMY0tzRUZpMG1wd0lCQ0xjYkRNODBfMmw3S2VPRVM2b1UxWTZnaFZrbQ?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1797412823,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1797791166,
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/icar-ctcri-field-lab-assistant-recruitment-2026-3091038",
+   "d": {
+    "post_name": "Field/Lab Assistant",
+    "total_posts": "1",
+    "qualification": "Graduate in Agriculture / Any Life Science graduate",
+    "age_limit": "21 से 45 वर्ष",
+    "salary": "Rs. 18,000 प्रति माह",
+    "last_date": "06-01-2027",
+    "exam_date": "06-01-2027",
+    "selection": "Written exam, Walk-in interview, Document verification",
+    "how_to_apply": "Walk-in (Regional Centre, ICAR-CTCRI, Bhubaneswar)",
+    "summary": "ICAR-CTCRI, भुवनेश्वर ने Field/Lab Assistant के 1 पद पर भर्ती निकाली है। इसके लिए Agriculture या Life Science में ग्रेजुएट उम्मीदवार पात्र हैं। इच्छुक अभ्यर्थी 06-01-2027 को सुबह 10:00 बजे बायोडाटा और जरूरी डॉक्यूमेंट्स के साथ वॉक-इन इंटरव्यू में उपस्थित हो सकते हैं।"
+   },
+   "dv": 2
   },
   {
    "id": "04c347598a",
@@ -3221,28 +3261,6 @@
    },
    "dtry": 2,
    "durl": "https://www.thesummitexpress.com/2026/12/full-results-december-2026-agle-agriculture-board-exam.html",
-   "dv": 2
-  },
-  {
-   "id": "6743783825",
-   "title": "Top 10 Passers: December 2026 Agriculture Board Exam Results",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWU5zczdfdTZFMkpiX2ZLNURQeURDNW9KcFhWWm4wQnppek1FTE44ZUhGX0h0SEtZVkx5WkFJWnV3dW5BZWxUVWJfck9TWHp2MnZBUk9uM1hoWTBUQlZqVFp6alBHdmh2OXh3Y2ZFdGE2UXZGTWZZZ1F5MVQtLUhIT1ZKYmZ5RlpURlh0eUNSOEVrNi1zOVhzdWx2UnBxQQ?oc=5",
-   "source": "The Summit Express",
-   "ts": 1796889600,
-   "tag": "Result",
-   "region": "",
-   "uni": "",
-   "added": 1797772948,
-   "dtry": 1,
-   "durl": "https://www.thesummitexpress.com/2026/12/top-10-december-2026-agriculture-board-exam-results.html",
-   "d": {
-    "post_name": "Agriculturist Licensure Examination",
-    "qualification": "Graduation in Agriculture",
-    "exam_date": "01-12-2026, 02-12-2026, 03-12-2026",
-    "result_date": "10-12-2026",
-    "selection": "Written Exam",
-    "summary": "यह दिसंबर 2026 एग्रीकल्चर बोर्ड परीक्षा के रिजल्ट और टॉप 10 पासर्स की घोषणा से जुड़ी खबर है। परीक्षा 1, 2 और 3 दिसंबर 2026 को आयोजित की गई थी। रिजल्ट 10 दिसंबर 2026 को या उससे पहले आने की उम्मीद है। छात्र अधिक जानकारी के लिए आधिकारिक वेबसाइट चेक कर सकते हैं।"
-   },
    "dv": 2
   }
  ],
