@@ -31,7 +31,8 @@
    "sub": "PRE-BOOKING: Tests और Notes जल्द जुड़ेंगे · 20 Mock × 100 प्रश्न · Hindi + English · साथ में FREE: Agriculture, Computer, UP GK Notes, One Liner Notes, Brahmastra Series Book · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
    "price": 49,
-   "cover": "AGTA<br>2027"
+   "cover": "AGTA<br>2027",
+   "mrp": 199
   },
   {
    "id": "srinst26all",
@@ -489,7 +490,7 @@
  ],
  "banners": [
   {
-   "img": "img/banner-agta-2027-49.jpg",
+   "img": "img/banner-agta-2027-49-v2.jpg",
    "go": "tests:agta-2027",
    "new": true
   },
