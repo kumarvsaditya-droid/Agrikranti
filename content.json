@@ -25,6 +25,15 @@
  },
  "ebooks": [
   {
+   "id": "agta27",
+   "kind": "tests",
+   "title": "UPSSSC AGTA 2027 - 20 Full Mock Test Series (Pre-booking)",
+   "sub": "PRE-BOOKING: Tests और Notes जल्द जुड़ेंगे · 20 Mock × 100 प्रश्न · Hindi + English · साथ में FREE: Agriculture, Computer, UP GK Notes, One Liner Notes, Brahmastra Series Book · Powered by Aditya Kumar (Gold Medalist)",
+   "pages": 0,
+   "price": 49,
+   "cover": "AGTA<br>2027"
+  },
+  {
    "id": "srinst26all",
    "title": "UPSSSC Senior Instructor (Jyeshtha Anudeshak) 2026 - Rural Development Complete Notes (Chapter 1-12)",
    "sub": "Part-1 (50 अंक) Rural Development का पूरा syllabus, topic (i) से (x) · 12 chapters: Economy, Soil & Water, Cooperatives, SDGs, Extension, Health & Sanitation, RD Schemes (VB-G RAM G Act), Panchayati Raj, Agri & Animal Husbandry, Women & Child, Welfare Schemes · 720 One-liners · 504 MCQ (A-E, UPSSSC 2026 pattern) हल सहित · Latest data Dec 2026 · 100% English · Powered by Aditya Kumar (Gold Medalist)",
@@ -434,6 +443,10 @@
  },
  "series": [
   {
+   "id": "agta-2027",
+   "name": "UPSSSC AGTA 2027 Test Series (₹49)"
+  },
+  {
    "id": "cci-jce",
    "name": "CCI JCE 2027 Full Mock Test Series (₹99)"
   },
@@ -475,6 +488,11 @@
   }
  ],
  "banners": [
+  {
+   "img": "img/banner-agta-2027-49.jpg",
+   "go": "tests:agta-2027",
+   "new": true
+  },
   {
    "img": "img/banner-steno-49.jpg",
    "go": "skills",
