@@ -537,13 +537,13 @@
    "new": true
   },
   {
-   "img": "img/banner-free-ebooks.jpg",
-   "go": "ebooks",
+   "img": "img/banner-ny27v2-icar.jpg",
+   "go": "tests:icar-t3t4",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-icar.jpg",
-   "go": "tests:icar-t3t4",
+   "img": "img/banner-free-ebooks.jpg",
+   "go": "ebooks",
    "new": true
   },
   {
