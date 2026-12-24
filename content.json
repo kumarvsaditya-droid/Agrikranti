@@ -565,8 +565,9 @@
    "new": true
   },
   {
-   "img": "img/banner-ganna.jpg",
-   "go": "tests:ganna10"
+   "img": "img/banner-ny27-ganna10.jpg",
+   "go": "tests:ganna10",
+   "new": true
   },
   {
    "img": "img/banner-icar.jpg",
