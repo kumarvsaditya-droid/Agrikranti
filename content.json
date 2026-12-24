@@ -542,13 +542,13 @@
    "new": true
   },
   {
-   "img": "img/banner-bpsc-ts-soon.jpg",
-   "go": "updates"
-  },
-  {
    "img": "img/banner-ny27v2-icar.jpg",
    "go": "tests:icar-t3t4",
    "new": true
+  },
+  {
+   "img": "img/banner-bpsc-ts-soon.jpg",
+   "go": "updates"
   },
   {
    "img": "img/banner-ganna-book.jpg",
