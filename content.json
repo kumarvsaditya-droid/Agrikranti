@@ -527,13 +527,13 @@
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-cci.jpg",
-   "go": "tests:cci-jce",
+   "img": "img/banner-ny27v2-fso.jpg",
+   "go": "tests:bihar-fso",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-fso.jpg",
-   "go": "tests:bihar-fso",
+   "img": "img/banner-ny27v2-cci.jpg",
+   "go": "tests:cci-jce",
    "new": true
   },
   {
