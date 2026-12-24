@@ -575,8 +575,9 @@
    "new": true
   },
   {
-   "img": "img/banner-ganna-tests.jpg",
-   "go": "tests:sugarcane"
+   "img": "img/banner-ny27-sugarcane.jpg",
+   "go": "tests:sugarcane",
+   "new": true
   },
   {
    "img": "img/banner-ny27-fso.jpg",
