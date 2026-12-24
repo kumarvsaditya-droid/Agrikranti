@@ -561,13 +561,13 @@
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-iffcoshift.jpg",
-   "go": "tests:iffco-agt",
+   "img": "img/banner-ny27v2-fso.jpg",
+   "go": "tests:bihar-fso",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-fso.jpg",
-   "go": "tests:bihar-fso",
+   "img": "img/banner-ny27v2-iffcoshift.jpg",
+   "go": "tests:iffco-agt",
    "new": true
   },
   {
