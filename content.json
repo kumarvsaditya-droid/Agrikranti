@@ -523,13 +523,13 @@
    "new": true
   },
   {
+   "img": "img/banners/b1796529215491.jpg",
+   "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
+  },
+  {
    "img": "img/banner-ny27v2-cci.jpg",
    "go": "tests:cci-jce",
    "new": true
-  },
-  {
-   "img": "img/banners/b1796529215491.jpg",
-   "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
   },
   {
    "img": "img/banner-fast-revision-3pdf.jpg",
