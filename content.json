@@ -547,13 +547,13 @@
    "new": true
   },
   {
-   "img": "img/banner-free-ebooks.jpg",
-   "go": "ebooks",
+   "img": "img/banner-ny27v2-ugc.jpg",
+   "go": "tests:ugc-evs",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-ugc.jpg",
-   "go": "tests:ugc-evs",
+   "img": "img/banner-free-ebooks.jpg",
+   "go": "ebooks",
    "new": true
   },
   {
