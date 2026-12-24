@@ -542,13 +542,13 @@
    "new": true
   },
   {
-   "img": "img/banner-free-ebooks.jpg",
-   "go": "ebooks",
+   "img": "img/banner-ny27v2-fso.jpg",
+   "go": "tests:bihar-fso",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-fso.jpg",
-   "go": "tests:bihar-fso",
+   "img": "img/banner-free-ebooks.jpg",
+   "go": "ebooks",
    "new": true
   },
   {
