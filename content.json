@@ -508,13 +508,13 @@
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-fci.jpg",
-   "go": "tests:fci-ag3",
+   "img": "img/banner-ny27v2-icar.jpg",
+   "go": "tests:icar-t3t4",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-icar.jpg",
-   "go": "tests:icar-t3t4",
+   "img": "img/banner-ny27v2-fci.jpg",
+   "go": "tests:fci-ag3",
    "new": true
   },
   {
