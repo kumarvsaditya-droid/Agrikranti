@@ -560,8 +560,9 @@
    "new": true
   },
   {
-   "img": "img/banner-iffco2.jpg",
-   "go": "tests:iffco-agt"
+   "img": "img/banner-ny27-iffcoshift.jpg",
+   "go": "tests:iffco-agt",
+   "new": true
   },
   {
    "img": "img/banner-ganna.jpg",
