@@ -498,7 +498,7 @@
  ],
  "banners": [
   {
-   "img": "img/banner-agta-2027-49-v2.jpg",
+   "img": "img/banner-ny27-agta.jpg",
    "go": "tests:agta-2027",
    "new": true
   },
