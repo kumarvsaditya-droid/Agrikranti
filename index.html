@@ -352,6 +352,7 @@ body.ntam{background:#f2f4f7}
 <script src="tests-ccijce.js?v=1797383375c"></script>
 <script src="tests-agta.js?v=2"></script>
 <script src="akcrypto.js"></script>
+<script src="cms-app.js?v=1"></script>
 <script>
 /* ================= SETTINGS (yahin badlein) ================= */
 var CONFIG = {
@@ -410,6 +411,7 @@ function applyContent(c){
   window.PAY_MW=c.payMasterW||''; window.BOOK_KW=c.bookKeys||{}; window.PAID_IDS=(c.ebooks||[]).filter(function(b){return b&&b.price;}).map(function(b){return b.id;});
   if(c.series&&c.series.length) SERIES=c.series;
   window.PUSH=c.push||null;
+  if(window.CMS) CMS.apply(c);
 }
 function loadContent(){
   var done=false;
@@ -479,7 +481,7 @@ function loadPacks(){ var jobs=[];
   return Promise.all(jobs); }
 function relDate(d){ var x=new Date(d+'T00:00:00'); return x.getDate()+' '+['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'][x.getMonth()]; }
 function stubCard(st,p){
-  var open=packOpen(p.pack), later=st.rel>todayIST()||!st.ready, n=st.id.replace(/^[A-Z]+/,'');
+  var open=packOpen(p.pack), later=st.rel>todayIST()||!st.ready, n=/^CMS/.test(st.id)?st.num:st.id.replace(/^[A-Z]+/,'');
   var due=!st.ready&&st.rel<=todayIST(), dchip=due?'⏳ जल्द जुड़ रहा है':'📅 '+relDate(st.rel)+(open?' को खुलेगा':'');
   var chip=open?(later?'<span class="chip">'+dchip+'</span>':'<span class="chip">⏳ खुल रहा है...</span>'):'<span class="chip" style="color:var(--gold)">🔒 '+pr(p)+' Series में</span><span class="chip">'+dchip+'</span>';
   var btn=(!open&&!IS_TWA)?'<div class="row"><button class="btn gold" data-buy="'+esc(p.pack)+'">🔓 '+pr(p)+' में पूरी Series खोलें</button></div>':'';
@@ -1091,6 +1093,7 @@ function tests(sid){
   var ta=document.getElementById('tsAll'); if(ta) ta.onclick=function(){ TS_OPEN=null; window.scrollTo(0,0); seriesHub(); };
   app.querySelectorAll('[data-buy]').forEach(function(x){ x.onclick=function(){ buyBook(x.getAttribute('data-buy')); }; });
   if(pk && packOpen(pk.pack) && pk.stubs.some(function(st){ return st.ready&&st.rel<=todayIST()&&!testById(st.id)&&!PACK_LOADING[st.id]&&!(PACK_TRIED[st.id]>2); })) loadPacks().then(function(){ if(CURV==='tests') tests(cur); });
+  if(window.CMS) CMS.decorate(cur);
 }
 function bindCommon(){
   app.querySelectorAll('[data-start]').forEach(function(b){ b.onclick=function(){ go('register',b.getAttribute('data-start')); }; });
