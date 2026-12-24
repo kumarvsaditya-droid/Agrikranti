@@ -609,5 +609,33 @@
   "go": "buy:nrsts",
   "until": "2026-12-07"
  },
- "freeNumsW": "r3lH6cBBt1O0CnvxMAR1UUjMo7w7u0QIMUG1bAXc184ViqQf5o5qYkaRuDVRFBtsaGIcoK59EJWpJh4RpwVtgzp0abUaUjcmgWG0ziRBYQf9wgPhXaSw7PA3Cw=="
+ "freeNumsW": "r3lH6cBBt1O0CnvxMAR1UUjMo7w7u0QIMUG1bAXc184ViqQf5o5qYkaRuDVRFBtsaGIcoK59EJWpJh4RpwVtgzp0abUaUjcmgWG0ziRBYQf9wgPhXaSw7PA3Cw==",
+ "cms": {
+  "series": {},
+  "items": [
+   {
+    "id": "CMSmy1e2pa1dkni",
+    "type": "note",
+    "series": "icar-t3t4",
+    "title": "ICAR T-3/T-4 Sample Notes",
+    "desc": "",
+    "subject": "Sample Notes Agriculture",
+    "lang": "hi",
+    "access": "free",
+    "status": "live",
+    "order": 1,
+    "cat": "Sample Notes",
+    "chapter": "1",
+    "path": "cms/icar-t3t4/CMSmy1e2pa1dkni-my1e2pdiktqd.pdf",
+    "v": 1798106323350,
+    "enc": null
+   }
+  ],
+  "log": [
+   {
+    "t": "2026-12-24T09:58:44.117Z",
+    "a": "add ICAR T-3/T-4 Sample Notes [live, free]"
+   }
+  ]
+ }
 }
