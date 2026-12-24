@@ -45,10 +45,14 @@
     sec('📗 Free Sample Notes', notes.filter(function (x) { return x.access !== 'paid' && !x.chapter; }));
     sec('📘 Premium Notes', notes.filter(function (x) { return x.access === 'paid' && !x.chapter; }));
     sec('📚 Chapter-wise Study Material', notes.filter(function (x) { return x.chapter; }));
-    if (h) main.insertAdjacentHTML('beforeend', h);
+    if (h) main.insertAdjacentHTML('beforeend', '<div id="cmsBox">' + h + '</div>');
     var info = [s.exam, s.subject, s.validity ? 'Validity: ' + s.validity : ''].filter(Boolean).join(' · ');
     var back = document.getElementById('tsAll');
     if (back && (s.desc || info)) back.insertAdjacentHTML('afterend', '<div class="card" style="padding:12px 14px"><b>Overview</b>' + (s.desc ? '<div class="small">' + esc(s.desc) + '</div>' : '') + '<div class="muted small">' + esc(info) + '</div></div>');
+    if (h && back) {   /* notes / papers list ke neeche hote hain, isliye upar se seedha jaane ka button */
+      back.insertAdjacentHTML('afterend', '<button class="btn gold" id="cmsJump" style="width:100%;margin:6px 0">📚 Notes / Sample Papers (' + all.length + ') देखें ↓</button>');
+      document.getElementById('cmsJump').onclick = function () { document.getElementById('cmsBox').scrollIntoView({ behavior: 'smooth' }); };
+    }
     main.querySelectorAll('[data-cmsbuy]').forEach(function (b) { b.onclick = function () { buyBook(b.getAttribute('data-cmsbuy')); }; });
     main.querySelectorAll('[data-cmsread]').forEach(function (b) { b.onclick = function () {
       var x = D.items.filter(function (y) { return y.id === b.getAttribute('data-cmsread'); })[0], u = unlocked()[pid], p = profile() || {};
