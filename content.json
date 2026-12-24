@@ -551,13 +551,13 @@
    "go": "book:bookmwq5t74e"
   },
   {
-   "img": "img/banner-ny27v2-ugc.jpg",
-   "go": "tests:ugc-evs",
+   "img": "img/banner-ny27v2-fso.jpg",
+   "go": "tests:bihar-fso",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-fso.jpg",
-   "go": "tests:bihar-fso",
+   "img": "img/banner-ny27v2-ugc.jpg",
+   "go": "tests:ugc-evs",
    "new": true
   },
   {
