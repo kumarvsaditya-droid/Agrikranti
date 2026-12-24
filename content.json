@@ -555,8 +555,9 @@
    "new": true
   },
   {
-   "img": "img/banner-iffco-mains-book.jpg",
-   "go": "tests:iffco-mains"
+   "img": "img/banner-ny27-iffcomains.jpg",
+   "go": "tests:iffco-mains",
+   "new": true
   },
   {
    "img": "img/banner-iffco2.jpg",
