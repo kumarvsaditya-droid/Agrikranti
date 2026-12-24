@@ -508,7 +508,7 @@
    "new": true
   },
   {
-   "img": "img/banner-ny27-fci.jpg",
+   "img": "img/banner-ny27v2-fci.jpg",
    "go": "tests:fci-ag3",
    "new": true
   },
