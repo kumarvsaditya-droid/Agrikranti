@@ -575,13 +575,13 @@
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-sugarcane.jpg",
-   "go": "tests:sugarcane",
+   "img": "img/banner-ny27v2-fso.jpg",
+   "go": "tests:bihar-fso",
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-fso.jpg",
-   "go": "tests:bihar-fso",
+   "img": "img/banner-ny27v2-sugarcane.jpg",
+   "go": "tests:sugarcane",
    "new": true
   },
   {
