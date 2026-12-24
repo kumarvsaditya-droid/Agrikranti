@@ -579,7 +579,7 @@
    "go": "tests:sugarcane"
   },
   {
-   "img": "img/banner-fso-99.jpg",
+   "img": "img/banner-ny27-fso.jpg",
    "go": "tests:bihar-fso",
    "new": true
   },
