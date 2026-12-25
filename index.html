@@ -1518,8 +1518,8 @@ function pendSave(id,x){ var a=pendAll(); if(x) a[id]=x; else delete a[id]; set(
 function verifyPend(oid,tries,delay){
   var x=pendAll()[oid]; if(!x||!x.pid) return Promise.reject(new Error('nopid'));
   var b=EBOOKS.filter(function(e){return e.id===x.b;})[0]; if(!b) return Promise.reject(new Error('nobook'));
-  return payApi({action:'verify',book:x.b,mobile:x.m,name:x.n,order_id:oid,payment_id:x.pid,signature:x.sig}).then(function(v){
-    if(v&&v.ok&&v.key){ pendSave(oid,null); grant(b,x.m,v.key,x.pid,x.n); return true; }
+  return payApi({action:'verify',book:x.b,mobile:x.m,name:x.n,device:devId(),order_id:oid,payment_id:x.pid,signature:x.sig}).then(function(v){
+    if(v&&v.ok&&v.key){ pendSave(oid,null); grant(b,x.m,v.key,x.pid,x.n); setTimeout(function(){ alert('आपकी Payment ID: '+x.pid+'\nइसे save कर लें (screenshot ले लें)। नया phone लेने या app दोबारा install करने पर इसी से book खुलेगी।'); },800); return true; }
     var er=String(v&&v.error||'');
     if(/signature|mismatch/i.test(er)){ pendSave(oid,null); throw new Error('bad'); }
     throw new Error(er||'verify');
@@ -1567,7 +1567,7 @@ function payForm(b){
     var n=o.querySelector('#pn2').value.replace(/\s+/g,' ').trim(), m=o.querySelector('#pm2').value.replace(/\D/g,''), er=o.querySelector('#pe2'), btn=o.querySelector('#pb2');
     if(n.length<2){ er.textContent='कृपया नाम लिखें।'; return; } if(!/^[6-9]\d{9}$/.test(m)){ er.textContent='सही 10 अंकों का मोबाइल नंबर लिखें।'; return; }
     btn.disabled=true; er.className='muted small'; er.textContent='Payment खुल रहा है...';
-    Promise.all([loadRzp(),payApi({action:'order',book:b.id,mobile:m,name:n})]).then(function(r){
+    Promise.all([loadRzp(),payApi({action:'order',book:b.id,mobile:m,name:n,device:devId()})]).then(function(r){
       var od=r[1]; if(!od.order_id) throw new Error(od.error||'order');
       o.remove(); pendSave(od.order_id,{b:b.id,m:m,n:n,t:Date.now()});
       var rz=new Razorpay({key:od.key_id||CONFIG.rzpKey,amount:od.amount,currency:'INR',order_id:od.order_id,name:'Agrikranti 1928',description:b.title,image:location.href.replace(/[^/]*$/,'')+'icons/icon-192.png',
@@ -1589,7 +1589,7 @@ function restoreBox(b){
   var p=profile()||{}, o=document.createElement('div'); o.className='overlay';
   o.innerHTML='<form class="card" id="rf2" style="display:flex;flex-direction:column;gap:10px"><b>पहले खरीदी book खोलें</b><div class="muted small">'+esc(b.title)+'</div>'
    +'<label class="small" for="rm2">जिस मोबाइल नंबर से खरीदा</label><input id="rm2" inputmode="numeric" maxlength="10" value="'+esc(p.mobile||'')+'">'
-   +'<label class="small" for="rc2">Payment ID (pay_...) या Unlock Code - <b>ज़रूरी नहीं</b></label><input id="rc2" autocomplete="off" placeholder="खाली छोड़ें - नंबर से अपने आप मिलेगी">'
+   +'<label class="small" for="rc2">Payment ID (pay_...) या Unlock Code - <b>पुरानी खरीद के लिए ज़रूरी नहीं</b></label><input id="rc2" autocomplete="off" placeholder="खाली छोड़ें - नंबर से अपने आप मिलेगी">'
    +'<div class="err" id="re2"></div><div class="row"><button class="btn" type="submit" id="rb2">खोलें</button><button class="btn ghost" type="button" id="rx2">रद्द करें</button></div></form>';
   document.body.appendChild(o);
   o.querySelector('#rx2').onclick=function(){ o.remove(); };
@@ -1602,7 +1602,7 @@ function restoreBox(b){
     if(!/^pay_/i.test(v)){ o.remove(); codeBox(b.id,m,v); return; }
     btn.disabled=true; er.className='muted small'; er.textContent='जाँच हो रही है...';
     var po=Object.keys(pendAll()).filter(function(k){ return pendAll()[k].pid===v; })[0];
-    (po?verifyPend(po,1,2000).then(function(){ return {done:1}; }).catch(function(){ return payApi({action:'restore',book:b.id,mobile:m,payment_id:v}); }):payApi({action:'restore',book:b.id,mobile:m,payment_id:v}))
+    (po?verifyPend(po,1,2000).then(function(){ return {done:1}; }).catch(function(){ return payApi({action:'restore',book:b.id,mobile:m,payment_id:v,device:devId()}); }):payApi({action:'restore',book:b.id,mobile:m,payment_id:v,device:devId()}))
      .then(function(r){ if(r.done){ o.remove(); return; } if(!r.ok||!r.key) throw new Error('nf'); o.remove(); grant(b,m,r.key,v); })
       .catch(function(){ btn.disabled=false; er.className='err'; er.textContent='इस नंबर और Payment ID से खरीद नहीं मिली। दोबारा जाँचें या Telegram पर संपर्क करें।'; });
   };
