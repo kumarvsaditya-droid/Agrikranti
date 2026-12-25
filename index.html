@@ -258,7 +258,16 @@ sup{font-size:.7em}
 .rtools .dot{width:28px;min-width:28px;height:28px;border-radius:50%;padding:0;background:var(--c);border:3px solid #141c16;box-shadow:0 0 0 2px #445}
 .rtools .dot.on{box-shadow:0 0 0 3px var(--gold)}
 .rpage canvas{display:block;pointer-events:none}
-@media print{body *{display:none!important}}
+#akprint{display:none}
+@media print{body *{display:none!important}
+html{background:#fff!important}
+body.akprinting{visibility:visible!important}
+body.akprinting~.shield{display:none!important}
+body.akprinting{background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important}
+body.akprinting #akprint,body.akprinting #akprint img{display:block!important}
+#akprint img{width:100%;height:99vh;object-fit:contain;break-after:page;page-break-after:always}
+#akprint img:last-child{break-after:auto;page-break-after:auto}}
+@page{margin:0}
 .pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .pills::-webkit-scrollbar{display:none}
 .pill{flex:none;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
@@ -405,6 +414,7 @@ function applyContent(c){
   if(c.semester) SEMESTER=c.semester;
   if(c.naturalFarming) NF=c.naturalFarming;
   if(c.nfSyllabus) NFSYL=c.nfSyllabus;
+  window.PRINT_OK=c.printAllow||[];
   NOTICE=(c.notice&&c.notice.text)?c.notice:null;
   window.BANNERS=(c.banners||[]).filter(function(b){ if(!b||!b.img) return false; if(window.IS_TWA && b.go && b.go.indexOf('buy:')===0) return false; if(window.IS_TWA && b.go && b.go.indexOf('book:')===0){ var bid=b.go.slice(5), bk=(c.ebooks||[]).filter(function(e){return e.id===bid;})[0]; if(!bk||(bk.price&&!bk.twa)) return false; } return true; });
   window.LIC=c.licenses||{}; window.BPASS=c.bookPass||{};
@@ -734,7 +744,7 @@ function isAdminUser(){ var p=profile(); return !!(p && ADMIN_MOBILES.indexOf(St
 /* ===== PDF download / print / file share sirf Admin number par; baaki students app ke reader me padhte hain ===== */
 document.addEventListener('click',function(e){
   if(isAdminUser()) return;
-  var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.closest('.tcard')) return; /* test PDF sabke liye */
   var u; try{ u=new URL(a.getAttribute('href'),location.href); }catch(x){ return; }
   if(!/\.pdf$/i.test(u.pathname)) return;
   var own=u.origin===location.origin||/\/kumarvsaditya-droid\/Agrikranti\//i.test(u.pathname);
@@ -1376,7 +1386,7 @@ function pdfLibs(){ if(window.jspdf&&window.html2canvas) return Promise.resolve(
   PDFLIB_P=Promise.all([ld('lib/jspdf.umd.min.js'),ld('lib/html2canvas.min.js')]).catch(function(e){ PDFLIB_P=null; throw e; }); return PDFLIB_P; }
 function pdfName(t,res){ return ('Agrikranti_'+t.id+'_Solution_'+(res.name||'')).replace(/[^A-Za-z0-9]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,80)+'.pdf'; }
 function paidT(t){ return !!(t&&(t.enc||t.pack)); }
-function pdfCard(t,res){ if(!isAdminUser()) return ''; var pd=paidT(t); return '<div class="card" style="background:radial-gradient(120% 140% at 0% 0%,#123a1c 0%,var(--card) 65%);border:1px solid rgba(63,207,94,.35)"><b style="font-size:17px">📄 पूरा टेस्ट PDF में (Test PDF with Solutions)</b>'
+function pdfCard(t,res){ var pd=paidT(t); return '<div class="card" style="background:radial-gradient(120% 140% at 0% 0%,#123a1c 0%,var(--card) 65%);border:1px solid rgba(63,207,94,.35)"><b style="font-size:17px">📄 पूरा टेस्ट PDF में (Test PDF with Solutions)</b>'
   +'<div class="muted small" style="margin:2px 0 10px">सभी प्रश्न, आपका उत्तर, सही उत्तर और पूरी व्याख्या एक PDF में। '+(pd?'अपने फ़ोन में Save करें या Print निकलवाएँ।':'Share करें, Save करें या Print निकलवाएँ।')+'</div>'
   +'<div class="grid2" style="grid-template-columns:'+(pd?'1fr 1fr':'1fr 1fr 1fr')+'">'+(pd?'':'<button class="btn" data-pdf="share">📤 Share</button>')+'<button class="btn gold" data-pdf="save">⬇️ Download</button><button class="btn ghost" data-pdf="print">🖨️ Print</button></div>'
   +(pd?'<div class="small muted" style="margin-top:6px">🔒 यह Paid Test है, इसलिए इसका PDF सिर्फ़ आपके अपने उपयोग के लिए है (Share बंद)।</div>':'')
@@ -1436,7 +1446,7 @@ function pdfGet(t,res,msg){ var key=res.id+'_'+t.id; if(PDF_CACHE[key]) return P
   return pdfBuild(t,res,function(a,b){ msg('PDF बन रहा है... पेज '+a+' / '+b); }).then(function(bl){ PDF_CACHE[key]=bl; hit('pdf-test'); return bl; }); }
 function b64Of(blob){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(',')[1]||''); }; r.onerror=no; r.readAsDataURL(blob); }); }
 function pdfDo(kind,t,res,btn){
-  if(!isAdminUser()||(kind==='share'&&paidT(t))) return;
+  if(kind==='share'&&paidT(t)) return;
   var box=document.getElementById('pdfmsg'), all=app.querySelectorAll('[data-pdf]');
   function msg(m){ if(box){ box.style.display=m?'block':'none'; box.textContent=m||''; } }
   all.forEach(function(b){ b.disabled=true; }); msg('PDF बन रहा है, थोड़ा रुकें...');
@@ -1673,6 +1683,26 @@ function unpinkCanvas(ctx,w,h){ try{ var d=ctx.getImageData(0,0,w,h), a=d.data, 
   var mr=255/254, mg=255/159, mb=255/199;
   for(var i=0;i<n;i+=4){ var R=a[i],G=a[i+1],B=a[i+2]; if(R>=110&&R>=G+25&&B>=G+8){ a[i]=Math.min(255,R*mr); a[i+1]=Math.min(255,G*mg); a[i+2]=Math.min(255,B*mb); } }
   ctx.putImageData(d,0,0); }catch(e){} }
+/* ===== Print permission: admin panel > Print Permission (content.json printAllow) ===== */
+function pdfKey(u){ try{ var p=decodeURIComponent(new URL(u,location.href).pathname), m=p.match(/(?:^|\/)((?:ebooks|papers|syllabus|cms)\/.*)$/); return m?m[1]:p; }catch(e){ return String(u||''); } }
+function canPrint(u){ return isAdminUser()||(window.PRINT_OK||[]).indexOf(pdfKey(u))>=0; }
+function printCleanup(){ document.body.classList.remove('akprinting'); var h=document.getElementById('akprint'); if(h){ h.querySelectorAll('img').forEach(function(i){ URL.revokeObjectURL(i.src); }); h.remove(); } }
+function printPdf(pdf,ov,btn,wm,unpink){
+  if(window.AKNative){ rtoast(ov,'Print के लिए app को Chrome में खोलें'); return; }
+  printCleanup(); btn.disabled=true;
+  var host=document.createElement('div'); host.id='akprint'; document.body.appendChild(host);
+  var n=1, stop=function(){ return !document.body.contains(ov); };
+  function step(){ if(stop()) return Promise.reject(new Error('closed')); if(n>pdf.numPages) return Promise.resolve();
+    rtoast(ov,'Print तैयार हो रहा है... पेज '+n+' / '+pdf.numPages);
+    return pdf.getPage(n).then(function(pg){ var v=pg.getViewport({scale:1}), vp=pg.getViewport({scale:Math.min(2.2,1300/v.width)}), cv=document.createElement('canvas'); cv.width=Math.round(vp.width); cv.height=Math.round(vp.height); var x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+      return pg.render({canvasContext:x,viewport:vp,intent:'print'}).promise.then(function(){
+        if(unpink) unpinkCanvas(x,cv.width,cv.height);
+        if(wm){ x.save(); x.globalAlpha=0.12; x.fillStyle='#000'; x.font='700 '+Math.round(cv.width/22)+'px sans-serif'; x.textAlign='center'; x.translate(cv.width/2,cv.height/2); x.rotate(-Math.PI/6); x.fillText(wm,0,0); x.restore(); }
+        return new Promise(function(ok,no){ cv.toBlob(function(b){ cv.width=cv.height=0; if(!b) return no(new Error('blob')); var im=new Image(); im.onload=ok; im.onerror=no; im.src=URL.createObjectURL(b); host.appendChild(im); },'image/jpeg',0.88); }); }); })
+      .then(function(){ n++; return step(); }); }
+  step().then(function(){ if(stop()) return printCleanup(); btn.disabled=false; document.body.classList.add('akprinting'); window.print(); })
+    .catch(function(){ printCleanup(); btn.disabled=false; if(!stop()) rtoast(ov,'Print तैयार नहीं हो पाया, दोबारा कोशिश करें'); });
+}
 function saveAdminPdf(title,bytes){
   if(!isAdminUser()) return;
   var name=(String(title||'').replace(/[^A-Za-z0-9\u0900-\u097F]+/g,'_').replace(/^_|_$/g,'').slice(0,60)||'Agrikranti')+'.pdf';
@@ -1683,7 +1713,7 @@ function readerOpen(title,encUrl,keyP,wm,onBadKey){
   var unpink=/stenonotes/.test(encUrl||'');
   var p=profile()||{}; wm=wm===false?'':(wm||((p.name?p.name+' · ':'')+(p.mobile||'')));
   var ov=document.createElement('div'); ov.className='reader';
-  ov.innerHTML='<div class="rbar"><button class="iconbtn" id="rx">✕ बंद करें</button><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</b><span class="muted small" id="rp"></span><button class="iconbtn" id="rzo" title="Zoom कम करें" style="min-width:36px;font-size:18px">−</button><button class="iconbtn" id="rzi" title="Zoom बढ़ाएँ" style="min-width:36px;font-size:18px">+</button>'+(isAdminUser()?'<button class="iconbtn" id="rdl" title="PDF Download (Admin)" style="min-width:36px">⬇️</button>':'')+'<button class="iconbtn" id="rpen" title="Pen से PDF पर लिखें">✏️</button><button class="iconbtn" id="rrot" title="Landscape / Portrait">↻</button></div><div class="rtools" id="rtools"><button class="dot on" data-pc="#e53935" style="--c:#e53935" title="लाल"></button><button class="dot" data-pc="#1e63d6" style="--c:#1e63d6" title="नीला"></button><button class="dot" data-pc="#1b9e3a" style="--c:#1b9e3a" title="हरा"></button><button class="dot" data-pc="#111111" style="--c:#111" title="काला"></button><button data-pt="hl" title="Highlighter">🖍</button><button data-pt="er" title="Eraser - मिटाएँ">🧽</button><button data-pt="sc" title="Scroll - 1 उँगली से पेज ऊपर / नीचे करें">✋</button><button data-pt="un" title="Undo">↶</button><button data-pt="cl" title="इस पेज की लिखावट साफ़ करें">🗑</button><button data-pt="dn" title="Pen बंद करें">✓ बंद</button></div><div class="rbody" id="rb"><div class="card muted" style="margin:16px">Book खुल रही है... (पहली बार थोड़ा समय लगेगा)</div></div>';
+  ov.innerHTML='<div class="rbar"><button class="iconbtn" id="rx">✕ बंद करें</button><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</b><span class="muted small" id="rp"></span><button class="iconbtn" id="rzo" title="Zoom कम करें" style="min-width:36px;font-size:18px">−</button><button class="iconbtn" id="rzi" title="Zoom बढ़ाएँ" style="min-width:36px;font-size:18px">+</button>'+(isAdminUser()?'<button class="iconbtn" id="rdl" title="PDF Download (Admin)" style="min-width:36px">⬇️</button>':'')+''+(canPrint(encUrl)?'<button class="iconbtn" id="rprn" title="Print" style="min-width:36px" disabled>🖨️</button>':'')+'<button class="iconbtn" id="rpen" title="Pen से PDF पर लिखें">✏️</button><button class="iconbtn" id="rrot" title="Landscape / Portrait">↻</button></div><div class="rtools" id="rtools"><button class="dot on" data-pc="#e53935" style="--c:#e53935" title="लाल"></button><button class="dot" data-pc="#1e63d6" style="--c:#1e63d6" title="नीला"></button><button class="dot" data-pc="#1b9e3a" style="--c:#1b9e3a" title="हरा"></button><button class="dot" data-pc="#111111" style="--c:#111" title="काला"></button><button data-pt="hl" title="Highlighter">🖍</button><button data-pt="er" title="Eraser - मिटाएँ">🧽</button><button data-pt="sc" title="Scroll - 1 उँगली से पेज ऊपर / नीचे करें">✋</button><button data-pt="un" title="Undo">↶</button><button data-pt="cl" title="इस पेज की लिखावट साफ़ करें">🗑</button><button data-pt="dn" title="Pen बंद करें">✓ बंद</button></div><div class="rbody" id="rb"><div class="card muted" style="margin:16px">Book खुल रही है... (पहली बार थोड़ा समय लगेगा)</div></div>';
   document.body.appendChild(ov); document.body.style.overflow='hidden';
   var stop=function(e){ e.preventDefault(); return false; };
   ov.addEventListener('contextmenu',stop); ov.addEventListener('dragstart',stop); ov.addEventListener('selectstart',stop);
@@ -1702,7 +1732,7 @@ function readerOpen(title,encUrl,keyP,wm,onBadKey){
         .catch(function(){ land=true; rot.textContent='↺'; rtoast(ov,'फ़ोन को आड़ा (sideways) घुमाएँ - Auto-rotate चालू रखें'); });
     } else { land=false; rot.textContent='↻'; unlock(); }
   };
-  var close=function(){ unlock(); window.removeEventListener('resize',onResize); window.removeEventListener('orientationchange',onResize); ov.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',keyBlock); };
+  var close=function(){ unlock(); printCleanup(); window.removeEventListener('resize',onResize); window.removeEventListener('orientationchange',onResize); ov.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',keyBlock); };
   ov.querySelector('#rx').onclick=close;
   /* ===== Pen / drawing: lines saved on this phone per PDF (normalized to page width) ===== */
   var INKK='akink:'+encUrl, INK={}, HIST=[], PEN={on:false,c:'#e53935',mode:'pen'};
@@ -1749,6 +1779,7 @@ function readerOpen(title,encUrl,keyP,wm,onBadKey){
     return pdfjsLib.getDocument({data:bytes,disableAutoFetch:true}).promise; })
   .then(function(pdf){
     var rb=ov.querySelector('#rb'); rb.innerHTML=''; ov.querySelector('#rp').textContent=pdf.numPages+' पेज';
+    var pb=ov.querySelector('#rprn'); if(pb){ pb.disabled=false; pb.onclick=function(){ if(canPrint(encUrl)) printPdf(pdf,ov,pb,wm,unpink); }; }
     var W=Math.min(rb.clientWidth-16,1400), AR=1.414, obs=null;
     function mkObs(){ return new IntersectionObserver(function(es){ es.forEach(function(en){ var t=en.target; if(en.isIntersecting && !t.dataset.done){ t.dataset.done=1; draw(+t.dataset.p,t); } else if(!en.isIntersecting && t.dataset.done){ delete t.dataset.done; t.innerHTML=''; } }); },{root:rb,rootMargin:'1500px 0px'}); }
     function draw(n,box){ var Wd=W;

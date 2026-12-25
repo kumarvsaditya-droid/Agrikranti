@@ -152,7 +152,7 @@ function boot(fresh){
 document.getElementById('logout').onclick=function(){ ls('ak_admin_token',null); TOKEN=null; loginView(); };
 
 /* ---------- Tabs ---------- */
-var TABS=[['dash','🏠 Dashboard'],['cms','🗂️ CMS'],['students','👥 Students'],['buyers','🧾 खरीदार'],['sales','💰 eBook बिक्री'],['banners','🖼️ Banners'],['notice','📢 सूचना'],['semester','🎓 Semester'],['ebooks','📚 eBooks'],['offers','🏷️ Price / Offer'],['tests','📝 Tests'],['skills','🎓 Skills'],['fsokey','🔑 Test Series Keys'],['stats','📊 Stats'],['settings','⚙️ Settings'],['backup','💾 Backup'],['help','❓ मदद']];
+var TABS=[['dash','🏠 Dashboard'],['cms','🗂️ CMS'],['students','👥 Students'],['buyers','🧾 खरीदार'],['sales','💰 eBook बिक्री'],['banners','🖼️ Banners'],['notice','📢 सूचना'],['semester','🎓 Semester'],['ebooks','📚 eBooks'],['print','🖨️ Print Permission'],['offers','🏷️ Price / Offer'],['tests','📝 Tests'],['skills','🎓 Skills'],['fsokey','🔑 Test Series Keys'],['stats','📊 Stats'],['settings','⚙️ Settings'],['backup','💾 Backup'],['help','❓ मदद']];
 function renderTabs(){ var n=document.getElementById('tabs'); n.innerHTML=TABS.map(function(t){ return '<button data-t="'+t[0]+'" class="'+(t[0]===TAB?'on':'')+'">'+t[1]+'</button>'; }).join('');
   n.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ TAB=b.getAttribute('data-t'); renderTabs(); show(TAB); }; }); }
 function offPreview(mrp,price){ mrp=+mrp||0; price=+price||0; if(!price) return 'Free'; if(!mrp) return 'Student को ₹'+price+' दिखेगा (कोई offer नहीं)'; if(mrp<=price) return '⚠️ Original price, offer price से ज़्यादा होनी चाहिए'; return 'Student को दिखेगा: <s>₹'+mrp+'</s> <b>₹'+price+'</b> · <b style="color:#ff7a59">'+Math.round((mrp-price)/mrp*100)+'% OFF</b> (₹'+(mrp-price)+' की बचत)'; }
@@ -171,7 +171,7 @@ function offersView(){
     if(bad.length){ alert('ठीक करें:\n'+bad.join('\n')); return; } if(!ch){ toast('कोई बदलाव नहीं'); return; }
     saveContent('price / offer update').then(function(){ toast('✅ Price / Offer save हो गए। 1 - 2 मिनट में app में दिखेंगे।',6000); offersView(); }); };
 }
-function show(t){ window.scrollTo(0,0); ({cms:function(){ cmsView(); },dash:dashView,banners:bannersView,backup:backupView,help:helpView,students:studentsView,buyers:buyersView,sales:salesView,stats:statsView,notice:noticeView,semester:semView,ebooks:ebookView,tests:testsView,offers:offersView,skills:function(){ if(window.skillsView) skillsView(); else M.innerHTML='<div class="card warn">Skills editor लोड नहीं हुआ, page refresh करें।</div>'; },fsokey:fsoKeyView,settings:settingsView}[t])(); }
+function show(t){ window.scrollTo(0,0); ({cms:function(){ cmsView(); },dash:dashView,banners:bannersView,backup:backupView,help:helpView,students:studentsView,buyers:buyersView,sales:salesView,stats:statsView,notice:noticeView,semester:semView,print:printView,ebooks:ebookView,tests:testsView,offers:offersView,skills:function(){ if(window.skillsView) skillsView(); else M.innerHTML='<div class="card warn">Skills editor लोड नहीं हुआ, page refresh करें।</div>'; },fsokey:fsoKeyView,settings:settingsView}[t])(); }
 
 /* ---------- Stats ---------- */
 function getCount(key){ return fetch(STATS_API+'/get/'+STATS_NS+'/'+key).then(function(r){ return r.ok?r.json():{value:0}; }).then(function(j){ return j.value||0; }).catch(function(){ return null; }); }
@@ -197,6 +197,35 @@ function noticeView(){
    +'<div class="row" style="margin-top:10px"><button class="btn gold" id="sv">Save करें</button><button class="btn red" id="cl">सूचना हटाएं</button></div></div>';
   document.getElementById('sv').onclick=function(){ C.notice={text:document.getElementById('nt').value.trim(),link:document.getElementById('nl').value.trim(),linkText:document.getElementById('nb').value.trim()}; saveContent('notice update'); };
   document.getElementById('cl').onclick=function(){ C.notice={text:'',link:'',linkText:''}; saveContent('notice removed').then(noticeView); };
+}
+
+/* ---------- Print Permission: kis eBook / notes / sample paper par students ko Print mile ---------- */
+function pdfKey(u){ try{ var p=decodeURIComponent(new URL(u,location.href).pathname), m=p.match(/(?:^|\/)((?:ebooks|papers|syllabus|cms)\/.*)$/); return m?m[1]:p; }catch(e){ return String(u||''); } }
+function printItems(syl){
+  var out=[], seen={};
+  function add(group,title,u){ if(!u||!/\.(pdf|bin)($|\?)/i.test(u)) return; var k=pdfKey(u); if(seen[k]) return; seen[k]=1; out.push({g:group,t:title,k:k}); }
+  (C.ebooks||[]).forEach(function(b){ add('📚 eBooks / Notes',b.title,b.enc); add('📚 eBooks / Notes',b.title,b.file); (b.parts||[]).forEach(function(p){ add('📚 eBooks / Notes',b.title+' - '+(p.title||'Part'),p.enc||p.file); }); });
+  [['🎓 Semester',C.semester],['🌿 Natural Farming',C.naturalFarming]].forEach(function(s){ (s[1]||[]).forEach(function(g){ (g.papers||[]).forEach(function(x){
+    [['notes','Notes'],['paper','Model Paper'],['solution','Solution']].forEach(function(f){ add(s[0],x.code+' '+x.subject+' - '+f[1],x[f[0]]||x[f[0]+'Enc']); }); }); }); });
+  ((C.cms&&C.cms.items)||[]).forEach(function(x){ if(x.type!=='mock') add('🗂️ CMS Notes / Sample Papers',x.title+' ('+(x.access==='paid'?'Paid':'Free')+(x.status==='live'?'':', '+x.status)+')',x.path); });
+  (C.nfSyllabus||[]).concat(syl||[]).forEach(function(x){ add('📄 Syllabus',x.title,x.pdf); });
+  return out;
+}
+function printView(){
+  M.innerHTML='<div class="card muted">लोड हो रहा है...</div>';
+  readFile('syllabus/index.json').then(function(t){ return JSON.parse(t).items; }).catch(function(){ return []; }).then(function(syl){
+    if(TAB!=='print') return;
+    var list=printItems(syl), on={}, last='', h='<div class="card"><h2>🖨️ Print Permission</h2><p class="muted small">जिस पर ✔ लगाएँगे, उसे students app के reader में Print कर सकेंगे (फोन के print menu से "Save as PDF" भी हो सकता है)। बिना ✔ वाले में Print बंद रहेगा। नई upload हुई file यहाँ अपने आप आएगी और शुरू में बंद रहेगी। आपके नंबर पर Print हमेशा चालू है।</p><input id="pq" placeholder="नाम से खोजें"></div><div class="card">';
+    (C.printAllow||[]).forEach(function(k){ on[k]=1; });
+    list.forEach(function(x){ if(x.g!==last){ last=x.g; h+='<h3>'+esc(x.g)+'</h3>'; }
+      h+='<label class="pr" style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #2a3a2e"><input type="checkbox" style="width:22px;height:22px;flex:none" data-pk="'+esc(x.k)+'"'+(on[x.k]?' checked':'')+'><span>'+esc(x.t)+'</span></label>'; });
+    M.innerHTML=h+'<div class="row" style="margin-top:12px"><button class="btn gold" id="psv">Save करें</button></div></div>';
+    document.getElementById('pq').oninput=function(){ var q=this.value.toLowerCase(); M.querySelectorAll('label.pr').forEach(function(l){ l.style.display=l.textContent.toLowerCase().indexOf(q)>=0?'flex':'none'; }); };
+    document.getElementById('psv').onclick=function(){
+      var shown={}, keep=[]; M.querySelectorAll('[data-pk]').forEach(function(c){ shown[c.getAttribute('data-pk')]=1; if(c.checked) keep.push(c.getAttribute('data-pk')); });
+      C.printAllow=(C.printAllow||[]).filter(function(k){ return !shown[k]; }).concat(keep);
+      saveContent('print permission update').catch(function(){}); };
+  });
 }
 
 /* ---------- Semester ---------- */
