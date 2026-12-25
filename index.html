@@ -731,6 +731,18 @@ function home(){
 /* ===== Drawer (side menu) ===== */
 var ADMIN_MOBILES=['7903496971'];
 function isAdminUser(){ var p=profile(); return !!(p && ADMIN_MOBILES.indexOf(String(p.mobile))>=0); }
+/* ===== PDF download / print / file share sirf Admin number par; baaki students app ke reader me padhte hain ===== */
+document.addEventListener('click',function(e){
+  if(isAdminUser()) return;
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+  var u; try{ u=new URL(a.getAttribute('href'),location.href); }catch(x){ return; }
+  if(!/\.pdf$/i.test(u.pathname)) return;
+  var own=u.origin===location.origin||/\/kumarvsaditya-droid\/Agrikranti\//i.test(u.pathname);
+  if(!own) return; /* sarkari / bahari website ki notification PDF par koi rok nahi */
+  e.preventDefault();
+  var c=a.closest('.card'), h=c&&c.querySelector('h3,b');
+  readerOpen(h?h.textContent:'Agrikranti PDF',u.href,null,false);
+});
 /* ===== Admin (owner) number: har paid Test Series / Book apne aap free - aaj ki aur aage launch hone wali bhi =====
    Chaabi Admin PIN se banti hai (wahi PIN jo admin panel mein dalta hai, isi phone mein save rehta hai). Students par koi asar nahi. */
 function adminPin(){ try{ return localStorage.getItem('ak_admin_pin')||''; }catch(e){ return ''; } }
@@ -979,17 +991,17 @@ function sylFor(t){ if(!SYL||!t) return null; for(var i=0;i<SYL.items.length;i++
 function sylAbs(x){ return APP_URL+x.pdf; }
 function sylShare(x){ var link=APP_URL+'?go=syllabus&s='+x.id, txt='📄 '+x.title+' - पूरा Free Syllabus (PDF, हिंदी + English) Agrikranti App पर:';
   var fallback=function(){ if(navigator.share) return navigator.share({title:x.title,text:txt,url:link}).catch(function(){}); window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+link),'_blank','noopener'); };
-  if(navigator.canShare && window.File){ fetch(x.pdf).then(function(r){ return r.blob(); }).then(function(b){ var f=new File([b],x.id+'-syllabus.pdf',{type:'application/pdf'});
+  if(isAdminUser() && navigator.canShare && window.File){ fetch(x.pdf).then(function(r){ return r.blob(); }).then(function(b){ var f=new File([b],x.id+'-syllabus.pdf',{type:'application/pdf'});
       if(navigator.canShare({files:[f]})) return navigator.share({files:[f],title:x.title,text:txt+' '+link}).catch(function(e){ if(e&&e.name!=='AbortError') fallback(); }); fallback(); }).catch(fallback); }
   else fallback(); }
 function sylCard(x,hl){ var R={UP:'⭐ उत्तर प्रदेश',Bihar:'⭐ बिहार',Central:'🇮🇳 केंद्र / All India'};
   return '<div class="card" id="syl-'+esc(x.id)+'" style="'+(hl?'border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);':'')+'padding:12px 14px"><div class="chips" style="margin:0 0 6px"><span class="chip" style="background:var(--gold);color:#111">'+esc(R[x.region]||x.region)+'</span><span class="chip">'+esc(x.body)+'</span><span class="chip done">FREE</span></div>'
    +'<b style="font-size:16px;line-height:1.35;display:block">'+esc(x.title)+'</b><div class="muted small" style="margin:2px 0 6px">'+esc(x.hi)+'</div>'
    +'<div class="small" style="line-height:1.45">पद: '+esc(x.posts)+'<br>'+esc(x.advt)+'</div><div class="muted small" style="margin:4px 0 10px">'+x.sections.length+' भाग: '+x.sections.map(esc).join(' · ')+'</div>'
-   +'<div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn gold" data-sylv="'+esc(x.id)+'">📄 Syllabus देखें</button><a class="btn ghost" style="text-decoration:none;display:inline-grid;place-items:center" href="'+esc(x.pdf)+'" download="'+esc(x.id)+'-syllabus.pdf">⬇ Download</a><button class="btn ghost" data-syls="'+esc(x.id)+'">📤 Share</button></div></div>'; }
+   +'<div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn gold" data-sylv="'+esc(x.id)+'">📄 Syllabus देखें</button>'+(isAdminUser()?'<a class="btn ghost" style="text-decoration:none;display:inline-grid;place-items:center" href="'+esc(x.pdf)+'" download="'+esc(x.id)+'-syllabus.pdf">⬇ Download</a>':'')+'<button class="btn ghost" data-syls="'+esc(x.id)+'">📤 Share</button></div></div>'; }
 function syllabusPage(focus){
   activeTab('');
-  var h=topbar()+'<main class="page"><h2 class="sec">Free <span>Syllabus</span></h2><p class="muted small" style="margin:0">Agriculture की सरकारी भर्तियों का पूरा syllabus PDF में (हिंदी + English)। सबके लिए free - देखें, download करें, दोस्तों को share करें। Job Alert में जिस परीक्षा का syllabus यहाँ है, वहाँ "Free Syllabus" बटन भी दिखेगा।</p><input id="sylq" placeholder="परीक्षा खोजें: AGTA, गन्ना, ICAR, AFO..." style="margin-top:4px"><div id="sylList"><div class="card muted small">Syllabus लोड हो रहे हैं...</div></div></main>';
+  var h=topbar()+'<main class="page"><h2 class="sec">Free <span>Syllabus</span></h2><p class="muted small" style="margin:0">Agriculture की सरकारी भर्तियों का पूरा syllabus PDF में (हिंदी + English)। सबके लिए free - देखें और दोस्तों को link share करें। Job Alert में जिस परीक्षा का syllabus यहाँ है, वहाँ "Free Syllabus" बटन भी दिखेगा।</p><input id="sylq" placeholder="परीक्षा खोजें: AGTA, गन्ना, ICAR, AFO..." style="margin-top:4px"><div id="sylList"><div class="card muted small">Syllabus लोड हो रहे हैं...</div></div></main>';
   app.innerHTML=h; bindCommon();
   var draw=function(){ var el=document.getElementById('sylList'); if(!el) return;
     if(!SYL){ el.innerHTML='<div class="card"><b>Syllabus लोड नहीं हुआ</b><p class="muted small">इंटरनेट जाँचकर दोबारा खोलें।</p></div>'; return; }
@@ -1364,7 +1376,7 @@ function pdfLibs(){ if(window.jspdf&&window.html2canvas) return Promise.resolve(
   PDFLIB_P=Promise.all([ld('lib/jspdf.umd.min.js'),ld('lib/html2canvas.min.js')]).catch(function(e){ PDFLIB_P=null; throw e; }); return PDFLIB_P; }
 function pdfName(t,res){ return ('Agrikranti_'+t.id+'_Solution_'+(res.name||'')).replace(/[^A-Za-z0-9]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,80)+'.pdf'; }
 function paidT(t){ return !!(t&&(t.enc||t.pack)); }
-function pdfCard(t,res){ var pd=paidT(t); return '<div class="card" style="background:radial-gradient(120% 140% at 0% 0%,#123a1c 0%,var(--card) 65%);border:1px solid rgba(63,207,94,.35)"><b style="font-size:17px">📄 पूरा टेस्ट PDF में (Test PDF with Solutions)</b>'
+function pdfCard(t,res){ if(!isAdminUser()) return ''; var pd=paidT(t); return '<div class="card" style="background:radial-gradient(120% 140% at 0% 0%,#123a1c 0%,var(--card) 65%);border:1px solid rgba(63,207,94,.35)"><b style="font-size:17px">📄 पूरा टेस्ट PDF में (Test PDF with Solutions)</b>'
   +'<div class="muted small" style="margin:2px 0 10px">सभी प्रश्न, आपका उत्तर, सही उत्तर और पूरी व्याख्या एक PDF में। '+(pd?'अपने फ़ोन में Save करें या Print निकलवाएँ।':'Share करें, Save करें या Print निकलवाएँ।')+'</div>'
   +'<div class="grid2" style="grid-template-columns:'+(pd?'1fr 1fr':'1fr 1fr 1fr')+'">'+(pd?'':'<button class="btn" data-pdf="share">📤 Share</button>')+'<button class="btn gold" data-pdf="save">⬇️ Download</button><button class="btn ghost" data-pdf="print">🖨️ Print</button></div>'
   +(pd?'<div class="small muted" style="margin-top:6px">🔒 यह Paid Test है, इसलिए इसका PDF सिर्फ़ आपके अपने उपयोग के लिए है (Share बंद)।</div>':'')
@@ -1424,7 +1436,7 @@ function pdfGet(t,res,msg){ var key=res.id+'_'+t.id; if(PDF_CACHE[key]) return P
   return pdfBuild(t,res,function(a,b){ msg('PDF बन रहा है... पेज '+a+' / '+b); }).then(function(bl){ PDF_CACHE[key]=bl; hit('pdf-test'); return bl; }); }
 function b64Of(blob){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(',')[1]||''); }; r.onerror=no; r.readAsDataURL(blob); }); }
 function pdfDo(kind,t,res,btn){
-  if(kind==='share'&&paidT(t)) return;
+  if(!isAdminUser()||(kind==='share'&&paidT(t))) return;
   var box=document.getElementById('pdfmsg'), all=app.querySelectorAll('[data-pdf]');
   function msg(m){ if(box){ box.style.display=m?'block':'none'; box.textContent=m||''; } }
   all.forEach(function(b){ b.disabled=true; }); msg('PDF बन रहा है, थोड़ा रुकें...');
@@ -1661,11 +1673,17 @@ function unpinkCanvas(ctx,w,h){ try{ var d=ctx.getImageData(0,0,w,h), a=d.data, 
   var mr=255/254, mg=255/159, mb=255/199;
   for(var i=0;i<n;i+=4){ var R=a[i],G=a[i+1],B=a[i+2]; if(R>=110&&R>=G+25&&B>=G+8){ a[i]=Math.min(255,R*mr); a[i+1]=Math.min(255,G*mg); a[i+2]=Math.min(255,B*mb); } }
   ctx.putImageData(d,0,0); }catch(e){} }
+function saveAdminPdf(title,bytes){
+  if(!isAdminUser()) return;
+  var name=(String(title||'').replace(/[^A-Za-z0-9\u0900-\u097F]+/g,'_').replace(/^_|_$/g,'').slice(0,60)||'Agrikranti')+'.pdf';
+  var bl=new Blob([bytes],{type:'application/pdf'});
+  if(window.AKNative&&AKNative.shareFile){ return b64Of(bl).then(function(b){ AKNative.shareFile(b,'application/pdf',name,name); }); }
+  var a=document.createElement('a'), u=URL.createObjectURL(bl); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },60000); }
 function readerOpen(title,encUrl,keyP,wm,onBadKey){
   var unpink=/stenonotes/.test(encUrl||'');
   var p=profile()||{}; wm=wm===false?'':(wm||((p.name?p.name+' · ':'')+(p.mobile||'')));
   var ov=document.createElement('div'); ov.className='reader';
-  ov.innerHTML='<div class="rbar"><button class="iconbtn" id="rx">✕ बंद करें</button><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</b><span class="muted small" id="rp"></span><button class="iconbtn" id="rzo" title="Zoom कम करें" style="min-width:36px;font-size:18px">−</button><button class="iconbtn" id="rzi" title="Zoom बढ़ाएँ" style="min-width:36px;font-size:18px">+</button><button class="iconbtn" id="rpen" title="Pen से PDF पर लिखें">✏️</button><button class="iconbtn" id="rrot" title="Landscape / Portrait">↻</button></div><div class="rtools" id="rtools"><button class="dot on" data-pc="#e53935" style="--c:#e53935" title="लाल"></button><button class="dot" data-pc="#1e63d6" style="--c:#1e63d6" title="नीला"></button><button class="dot" data-pc="#1b9e3a" style="--c:#1b9e3a" title="हरा"></button><button class="dot" data-pc="#111111" style="--c:#111" title="काला"></button><button data-pt="hl" title="Highlighter">🖍</button><button data-pt="er" title="Eraser - मिटाएँ">🧽</button><button data-pt="sc" title="Scroll - 1 उँगली से पेज ऊपर / नीचे करें">✋</button><button data-pt="un" title="Undo">↶</button><button data-pt="cl" title="इस पेज की लिखावट साफ़ करें">🗑</button><button data-pt="dn" title="Pen बंद करें">✓ बंद</button></div><div class="rbody" id="rb"><div class="card muted" style="margin:16px">Book खुल रही है... (पहली बार थोड़ा समय लगेगा)</div></div>';
+  ov.innerHTML='<div class="rbar"><button class="iconbtn" id="rx">✕ बंद करें</button><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</b><span class="muted small" id="rp"></span><button class="iconbtn" id="rzo" title="Zoom कम करें" style="min-width:36px;font-size:18px">−</button><button class="iconbtn" id="rzi" title="Zoom बढ़ाएँ" style="min-width:36px;font-size:18px">+</button>'+(isAdminUser()?'<button class="iconbtn" id="rdl" title="PDF Download (Admin)" style="min-width:36px">⬇️</button>':'')+'<button class="iconbtn" id="rpen" title="Pen से PDF पर लिखें">✏️</button><button class="iconbtn" id="rrot" title="Landscape / Portrait">↻</button></div><div class="rtools" id="rtools"><button class="dot on" data-pc="#e53935" style="--c:#e53935" title="लाल"></button><button class="dot" data-pc="#1e63d6" style="--c:#1e63d6" title="नीला"></button><button class="dot" data-pc="#1b9e3a" style="--c:#1b9e3a" title="हरा"></button><button class="dot" data-pc="#111111" style="--c:#111" title="काला"></button><button data-pt="hl" title="Highlighter">🖍</button><button data-pt="er" title="Eraser - मिटाएँ">🧽</button><button data-pt="sc" title="Scroll - 1 उँगली से पेज ऊपर / नीचे करें">✋</button><button data-pt="un" title="Undo">↶</button><button data-pt="cl" title="इस पेज की लिखावट साफ़ करें">🗑</button><button data-pt="dn" title="Pen बंद करें">✓ बंद</button></div><div class="rbody" id="rb"><div class="card muted" style="margin:16px">Book खुल रही है... (पहली बार थोड़ा समय लगेगा)</div></div>';
   document.body.appendChild(ov); document.body.style.overflow='hidden';
   var stop=function(e){ e.preventDefault(); return false; };
   ov.addEventListener('contextmenu',stop); ov.addEventListener('dragstart',stop); ov.addEventListener('selectstart',stop);
@@ -1727,7 +1745,8 @@ function readerOpen(title,encUrl,keyP,wm,onBadKey){
   ov.addEventListener('pointerup',inkEnd); ov.addEventListener('pointercancel',inkEnd);
   Promise.all([loadPdfJs(), fetch(encUrl).then(function(r){ if(!r.ok) throw new Error('dl'); return r.arrayBuffer(); }), keyP])
   .then(function(r){ if(!r[2]) return new Uint8Array(r[1]); return AK.rawKey(r[2]).then(function(k){ return AK.aesDec(k,new Uint8Array(r[1])); }); })
-  .then(function(bytes){ return pdfjsLib.getDocument({data:bytes,disableAutoFetch:true}).promise; })
+  .then(function(bytes){ var db=ov.querySelector('#rdl'); if(db&&isAdminUser()){ var copy=bytes.slice(0); db.onclick=function(){ saveAdminPdf(title,copy); }; }
+    return pdfjsLib.getDocument({data:bytes,disableAutoFetch:true}).promise; })
   .then(function(pdf){
     var rb=ov.querySelector('#rb'); rb.innerHTML=''; ov.querySelector('#rp').textContent=pdf.numPages+' पेज';
     var W=Math.min(rb.clientWidth-16,1400), AR=1.414, obs=null;
@@ -1789,16 +1808,16 @@ function nfBooks(){ return EBOOKS.filter(function(b){ return /natural\s*farming|
 var NFTAB='notes';
 function nfSylShare(x){ var link=APP_URL+'?go=nf&t=syl', txt='📄 '+x.title+' (Free PDF) - Agrikranti App पर देखें:';
   var fb=function(){ if(navigator.share) return navigator.share({title:x.title,text:txt,url:link}).catch(function(){}); window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+link),'_blank','noopener'); };
-  if(navigator.canShare && window.File){ fetch(x.pdf).then(function(r){ return r.blob(); }).then(function(b){ var f=new File([b],x.id+'-syllabus.pdf',{type:'application/pdf'});
+  if(isAdminUser() && navigator.canShare && window.File){ fetch(x.pdf).then(function(r){ return r.blob(); }).then(function(b){ var f=new File([b],x.id+'-syllabus.pdf',{type:'application/pdf'});
       if(navigator.canShare({files:[f]})) return navigator.share({files:[f],title:x.title,text:txt+' '+link}).catch(function(e){ if(e&&e.name!=='AbortError') fb(); }); fb(); }).catch(fb); }
   else fb(); }
 function nfSylTab(){
-  var h='<p class="muted small" style="margin:4px 0 8px">B.Sc. Natural Farming का पूरा syllabus PDF में - सबके लिए free. देखें, download करें, दोस्तों को share करें।</p>';
+  var h='<p class="muted small" style="margin:4px 0 8px">B.Sc. Natural Farming का पूरा syllabus PDF में - सबके लिए free. देखें और दोस्तों को link share करें।</p>';
   if(!NFSYL.length) return h+'<div class="card empty">Syllabus जल्द जोड़ा जाएगा।</div>';
   NFSYL.forEach(function(x){ h+='<div class="card" style="padding:12px 14px"><div class="chips" style="margin:0 0 6px"><span class="chip" style="background:var(--gold);color:#111">🌿 Natural Farming</span><span class="chip">'+esc(x.body||'')+'</span><span class="chip done">FREE</span></div>'
     +'<b style="font-size:16px;line-height:1.35;display:block">'+esc(x.title)+'</b><div class="muted small" style="margin:2px 0 6px">'+esc(x.hi||'')+'</div>'
     +(x.sub?'<div class="small" style="line-height:1.45;margin-bottom:4px">'+esc(x.sub)+'</div>':'')+'<div class="muted small" style="margin:0 0 10px">'+(x.pages?x.pages+' पेज · ':'')+'Shared by Aditya Kumar (Agrikranti 1928)</div>'
-    +'<div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn gold" data-nfsv="'+esc(x.id)+'">📄 Syllabus देखें</button><a class="btn ghost" style="text-decoration:none;display:inline-grid;place-items:center" href="'+esc(x.pdf)+'" download="'+esc(x.id)+'-syllabus.pdf">⬇ Download</a><button class="btn ghost" data-nfss="'+esc(x.id)+'">📤 Share</button></div></div>'; });
+    +'<div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn gold" data-nfsv="'+esc(x.id)+'">📄 Syllabus देखें</button>'+(isAdminUser()?'<a class="btn ghost" style="text-decoration:none;display:inline-grid;place-items:center" href="'+esc(x.pdf)+'" download="'+esc(x.id)+'-syllabus.pdf">⬇ Download</a>':'')+'<button class="btn ghost" data-nfss="'+esc(x.id)+'">📤 Share</button></div></div>'; });
   return h+'<div class="muted small" style="margin:8px 2px">यह university का आधिकारिक syllabus है, छात्रों की सुविधा के लिए बिना बदलाव के दिया गया है। नवीनतम बदलाव के लिए university / college से ज़रूर मिलाएँ।</div>'; }
 function nfPage(tab){
   activeTab(''); if(tab==='syl'||tab==='notes') NFTAB=tab;
