@@ -1,6 +1,6 @@
 {
- "updated": 1798178709,
- "count": 152,
+ "updated": 1798206691,
+ "count": 153,
  "items": [
   {
    "id": "pin-bpsc-agri-2026",
@@ -494,18 +494,6 @@
    "dv": 2
   },
   {
-   "id": "b9d17ee120",
-   "title": "BPSC Agriculture Department Recruitment 2026 Begins, Check Vacancies And Eligibility",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYVVpbW1DYmU0QWRiSEhNZUVFRWpMc0psenZOYUs1WUJuYUQwS0NXcmNDNm9GVmp4cU4xR2hObUdldnNBT0h6ZDJUSGRRSWlsM3lULTNSYUtFcWFxeEdIOWhyUFo5d2RDckFDWmxBR2JiQnBJdzZZZVd1WDRQNzBWdS1MWWdnSDdqMXdBZVJkcmM3MG50cjRvdkNtbTVIbmZVZHZPN0lpQmFRa0ptMDVaOUJfOG9OQU9EZ09fQU02ZTjSAcgBQVVfeXFMTVVjX3ZqQWN4LXBScXR4UFVnd2VDeHlfWHZhdG1WclZqZXo4T1E2c2tDUUVaZ3puTFV6bXA2V0tMR1JYTUhRbkRRaFg3TG9LRUFCNWNpM3lkcFJ0S3pzbnpVZE9GRlJQNW4tMlNNYUJpa3NnaUc4dWRDODdWc1pIczNPR3NrUEptY0Zkck5YeDhsTlFOY3hEZHZVMzNlZ1M4dEhXUzVEVkg3LXloRW51X2VMdEdUZzZGWll4QVVqaXh2dVBCQ19ZTXk?oc=5",
-   "source": "NDTV",
-   "ts": 1797342964,
-   "tag": "Notification",
-   "region": "Bihar",
-   "uni": "",
-   "added": 1797383812,
-   "dtry": 3
-  },
-  {
    "id": "d3656e7986",
    "title": "BPSC Agriculture Department Recruitment 2026 Out For 147 Posts, Apply Online Starts",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNklubHM0dzhHTUJ1LWFWQnRjZXZzeUNXdjFWRTZwMjNGcWpEbGVsNF9MSlE0bzRoc3hwYnNyaVBvU0F3QzdYOHNoTUJIbWpKQVVQdmVMMkdqWEtjTWtBWmFOa1d0TlBZaEtfVmkwd2tZakQ1YjZyWkREZnNqdEphbGUyNWMtWXVXSlZhRkwweVo?oc=5",
@@ -532,6 +520,18 @@
    "dtry": 2,
    "durl": "https://www.adda247.com/exams/agriculture/bpsc-agriculture-department-recruitment-2026/",
    "dv": 2
+  },
+  {
+   "id": "b9d17ee120",
+   "title": "BPSC Agriculture Department Recruitment 2026 Begins, Check Vacancies And Eligibility",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYVVpbW1DYmU0QWRiSEhNZUVFRWpMc0psenZOYUs1WUJuYUQwS0NXcmNDNm9GVmp4cU4xR2hObUdldnNBT0h6ZDJUSGRRSWlsM3lULTNSYUtFcWFxeEdIOWhyUFo5d2RDckFDWmxBR2JiQnBJdzZZZVd1WDRQNzBWdS1MWWdnSDdqMXdBZVJkcmM3MG50cjRvdkNtbTVIbmZVZHZPN0lpQmFRa0ptMDVaOUJfOG9OQU9EZ09fQU02ZTjSAcgBQVVfeXFMTVVjX3ZqQWN4LXBScXR4UFVnd2VDeHlfWHZhdG1WclZqZXo4T1E2c2tDUUVaZ3puTFV6bXA2V0tMR1JYTUhRbkRRaFg3TG9LRUFCNWNpM3lkcFJ0S3pzbnpVZE9GRlJQNW4tMlNNYUJpa3NnaUc4dWRDODdWc1pIczNPR3NrUEptY0Zkck5YeDhsTlFOY3hEZHZVMzNlZ1M4dEhXUzVEVkg3LXloRW51X2VMdEdUZzZGWll4QVVqaXh2dVBCQ19ZTXk?oc=5",
+   "source": "NDTV",
+   "ts": 1797321600,
+   "tag": "Notification",
+   "region": "Bihar",
+   "uni": "",
+   "added": 1797383812,
+   "dtry": 3
   },
   {
    "id": "d51a2d1dce",
@@ -733,27 +733,31 @@
    "dv": 2
   },
   {
-   "id": "11b0a408b7",
-   "title": "बिहार में सरकारी नौकरी का मौका : कृषि विभाग में 147 पदों पर निकली भर्ती, BPSC ने जारी किया नोटिफिकेशन...",
-   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNSUZmNkFvOEw2Q0FIbS1DSmZMSDhKRVh2cmhCY3ZuMkp0YXQ4bmthRkl1QjFFeThuMHRYVXZ0ZmVfdlJsSHBOYXdNTHRIZm53Ymp1dU5Da0tKbmhqQmxCVGNvUVlnbzJsSEZCcDJaUkVVWXFqdXVrWVBiSW55NU10Y1RlWEVfT21EbjFzcVRwcVpzMVAzNzlkUmxUYnhYdDhxT3F0UFJuMjZ6Qm5ETmJydlVnUlhFc1JITnRmWFEwY1ZyZG9JVU5wWnVNbEV5Z05UZ0NsQ0c3enFQRm5wSDRqeXNUVzN6d1Qy?oc=5",
-   "source": "GaonJunction",
+   "id": "aef9cc1f45",
+   "title": "यूपी गन्ना पर्यवेक्षक आंसर की जारी (UPSSSC ganna paryavekshak answer key out) - लिंक, डाउनलोड प्रक्रिया",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZEh6dkFEbV8zbkRkQ1Z3c0xwTjJBNll0Ul9oX254SDRMSm5MNVFseDBoUTVlTVp0S29sZTBVU2tLdExHM2ZKb01ESUtzS3VLQm5xNnk5Z1dLanE5TFFlOHZSQTgxblB3aHBkdHc5QTVsc3pfeklyWDlROU9PbVV4S215TDFMX25l?oc=5",
+   "source": "Careers360",
    "ts": 1796112000,
-   "tag": "Notification",
-   "region": "Bihar",
+   "tag": "Result",
+   "region": "UP",
    "uni": "",
-   "added": 1796152940,
+   "added": 1796091075,
    "d": {
-    "post_name": "सहायक निदेशक व सहायक नियंत्रक",
-    "total_posts": "147",
-    "qualification": "संबंधित विषय में स्नातक की डिग्री",
-    "salary": "पे-लेवल 9",
-    "start_date": "15-12-2026",
-    "last_date": "12-01-2027",
-    "how_to_apply": "ऑनलाइन",
-    "summary": "बिहार लोक सेवा आयोग (BPSC) ने कृषि विभाग में 147 पदों पर भर्ती का नोटिफिकेशन जारी किया है। इसके तहत पाँच संवर्गों में सहायक निदेशक और सहायक नियंत्रक के पद भरे जाएंगे। योग्य अभ्यर्थी 15 दिसंबर 2026 से 12 जनवरी 2027 तक ऑनलाइन आवेदन कर सकेंगे। उम्मीदवार आधिकारिक नोटिफिकेशन देखकर आवेदन करें।"
+    "post_name": "यूपी गन्ना पर्यवेक्षक",
+    "total_posts": "42087",
+    "start_date": "07-07-2026",
+    "last_date": "28-07-2026",
+    "admit_card": "25-11-2026",
+    "exam_date": "29-11-2026",
+    "result_date": "30-11-2026",
+    "selection": "मुख्य परीक्षा और यूपी पीईटी 2025",
+    "exam_pattern": "100 प्रश्न, 100 अंक, 120 मिनट, नेगेटिव मार्किंग -0.25 अंक",
+    "how_to_apply": "ऑनलाइन आधिकारिक वेबसाइट से",
+    "official_site": "upsssc.gov.in",
+    "summary": "उत्तर प्रदेश अधीनस्थ सेवा चयन आयोग द्वारा यूपी गन्ना पर्यवेक्षक मुख्य परीक्षा की आंसर की 30 नवंबर 2026 को जारी कर दी गई है। इस परीक्षा का आयोजन 29 नवंबर 2026 को किया गया था। उम्मीदवार आधिकारिक वेबसाइट पर जाकर अपनी उत्तर कुंजी और रिस्पॉन्स शीट डाउनलोड कर सकते हैं। उम्मीदवार निर्धारित तिथि तक आंसर की पर आपत्तियां भी दर्ज करा सकते हैं।"
    },
    "dtry": 1,
-   "durl": "https://www.gaonjunction.com/khabar-junction/opportunity-for-government-jobs-in-bihar-recruitment-announced-for-147-posts-in-the-agriculture-department-b",
+   "durl": "https://competition.careers360.com/hi/articles/-ganna-paryavekshak-answer-key-out",
    "dv": 2
   },
   {
@@ -781,6 +785,30 @@
    },
    "dtry": 1,
    "durl": "https://www.jagran.com/news/job-bpsc-agriculture-recruitment-2026-for-many-post-registration-start-from-15-december-see-here-eligibility-details-40454096.html",
+   "dv": 2
+  },
+  {
+   "id": "11b0a408b7",
+   "title": "बिहार में सरकारी नौकरी का मौका : कृषि विभाग में 147 पदों पर निकली भर्ती, BPSC ने जारी किया नोटिफिकेशन...",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNSUZmNkFvOEw2Q0FIbS1DSmZMSDhKRVh2cmhCY3ZuMkp0YXQ4bmthRkl1QjFFeThuMHRYVXZ0ZmVfdlJsSHBOYXdNTHRIZm53Ymp1dU5Da0tKbmhqQmxCVGNvUVlnbzJsSEZCcDJaUkVVWXFqdXVrWVBiSW55NU10Y1RlWEVfT21EbjFzcVRwcVpzMVAzNzlkUmxUYnhYdDhxT3F0UFJuMjZ6Qm5ETmJydlVnUlhFc1JITnRmWFEwY1ZyZG9JVU5wWnVNbEV5Z05UZ0NsQ0c3enFQRm5wSDRqeXNUVzN6d1Qy?oc=5",
+   "source": "GaonJunction",
+   "ts": 1796112000,
+   "tag": "Notification",
+   "region": "Bihar",
+   "uni": "",
+   "added": 1796152940,
+   "d": {
+    "post_name": "सहायक निदेशक व सहायक नियंत्रक",
+    "total_posts": "147",
+    "qualification": "संबंधित विषय में स्नातक की डिग्री",
+    "salary": "पे-लेवल 9",
+    "start_date": "15-12-2026",
+    "last_date": "12-01-2027",
+    "how_to_apply": "ऑनलाइन",
+    "summary": "बिहार लोक सेवा आयोग (BPSC) ने कृषि विभाग में 147 पदों पर भर्ती का नोटिफिकेशन जारी किया है। इसके तहत पाँच संवर्गों में सहायक निदेशक और सहायक नियंत्रक के पद भरे जाएंगे। योग्य अभ्यर्थी 15 दिसंबर 2026 से 12 जनवरी 2027 तक ऑनलाइन आवेदन कर सकेंगे। उम्मीदवार आधिकारिक नोटिफिकेशन देखकर आवेदन करें।"
+   },
+   "dtry": 1,
+   "durl": "https://www.gaonjunction.com/khabar-junction/opportunity-for-government-jobs-in-bihar-recruitment-announced-for-147-posts-in-the-agriculture-department-b",
    "dv": 2
   },
   {
@@ -942,31 +970,26 @@
    "dv": 2
   },
   {
-   "id": "aef9cc1f45",
-   "title": "यूपी गन्ना पर्यवेक्षक आंसर की जारी (UPSSSC ganna paryavekshak answer key out) - लिंक, डाउनलोड प्रक्रिया",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZEh6dkFEbV8zbkRkQ1Z3c0xwTjJBNll0Ul9oX254SDRMSm5MNVFseDBoUTVlTVp0S29sZTBVU2tLdExHM2ZKb01ESUtzS3VLQm5xNnk5Z1dLanE5TFFlOHZSQTgxblB3aHBkdHc5QTVsc3pfeklyWDlROU9PbVV4S215TDFMX25l?oc=5",
-   "source": "Careers360",
-   "ts": 1796062380,
+   "id": "2335ada46f",
+   "title": "UPSSSC Cane Supervisor Answer Key 2026 OUT: Download Response Sheet PDF at upsssc.gov.in -Direct Link Here",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZXZDc0E2TDdtTEZRd09YQ2I1eFpyLWw3aTc0V2J2WWp3Z00tREpaaUJRSk9xcldmdUhKOTR5UkVIbEtWV2pZaEtGc083TUtHVDQ5VmlhR0FQUFZpVFpwaXNiaWlRY3hLS3Q0bXRxR3hLbFV0dVczMlhGU0JPY3RpS3BtQXpNTHBjcFRsT2RGMXVGREFMTmstVEVBSkhSd0h5SVRIVFVVOEkxNVEzSmsycVlNYXZ6WGF6NkFtY29DRjJna2dqWGxBaUZZemcwdUpFS0RXTXV3cjZvc2ZTMHF2ZEN1Tjh5QdIB7AFBVV95cUxQODBhMmpLTEluQktudU5jb2RLa2tyTmFSbWdYSE1EdVZhVkx5ZVZYM0hzdXZaNkFKdXQ5S1lkZWw3Q1VGQUxmeU54ZTBBLXMzVzBIYmZJT2tDQmE0VUxLMlNZNE9UTVdhaVh2ZlNFOThwZ1dIY1c4UlhCYnRfdzE3ai1TZ2ZBeDJWZ1h1bmlONlhIM3lJQ2pDTjJ5WkJyMHpVMDg0QkJjSHNBREtibkY0WXpjT1N1VmlmZGhPaU5nblZQV19YcEtzbnZLSXJpR1piZ3pkajZiNjcwM3pHNXBaOGdwNTRfdThEQ2x1Mw?oc=5",
+   "source": "Jagran Josh",
+   "ts": 1796025600,
    "tag": "Result",
    "region": "UP",
    "uni": "",
    "added": 1796091075,
    "d": {
-    "post_name": "यूपी गन्ना पर्यवेक्षक",
-    "total_posts": "42087",
-    "start_date": "07-07-2026",
-    "last_date": "28-07-2026",
-    "admit_card": "25-11-2026",
+    "post_name": "Cane Supervisor (गन्ना पर्यवेक्षक) Mains",
+    "total_posts": "1,182",
     "exam_date": "29-11-2026",
-    "result_date": "30-11-2026",
-    "selection": "मुख्य परीक्षा और यूपी पीईटी 2025",
-    "exam_pattern": "100 प्रश्न, 100 अंक, 120 मिनट, नेगेटिव मार्किंग -0.25 अंक",
-    "how_to_apply": "ऑनलाइन आधिकारिक वेबसाइट से",
+    "result_date": "30-11-2026 (Answer Key)",
+    "how_to_apply": "Online upsssc.gov.in",
     "official_site": "upsssc.gov.in",
-    "summary": "उत्तर प्रदेश अधीनस्थ सेवा चयन आयोग द्वारा यूपी गन्ना पर्यवेक्षक मुख्य परीक्षा की आंसर की 30 नवंबर 2026 को जारी कर दी गई है। इस परीक्षा का आयोजन 29 नवंबर 2026 को किया गया था। उम्मीदवार आधिकारिक वेबसाइट पर जाकर अपनी उत्तर कुंजी और रिस्पॉन्स शीट डाउनलोड कर सकते हैं। उम्मीदवार निर्धारित तिथि तक आंसर की पर आपत्तियां भी दर्ज करा सकते हैं।"
+    "summary": "UPSSSC ने Cane Supervisor मुख्य परीक्षा की प्रोविजनल आंसर की जारी कर दी है। परीक्षा 29-11-2026 को आयोजित हुई थी। उम्मीदवार upsssc.gov.in से रिस्पांस शीट पीडीएफ डाउनलोड कर सकते हैं। अपने उत्तर मिलाकर अंकों का अनुमान लगा लें।"
    },
    "dtry": 1,
-   "durl": "https://competition.careers360.com/hi/articles/-ganna-paryavekshak-answer-key-out",
+   "durl": "https://www.jagranjosh.com/lite/articles/upsssc-cane-supervisor-answer-key-2026-out-direct-link-to-download-response-sheet-pdf-at-upsssc-gov-in-1800019937-1",
    "dv": 2
   },
   {
@@ -990,29 +1013,6 @@
    },
    "dtry": 1,
    "durl": "https://flipit.money/flips/upsssc-cane-supervisor-2026-mains-answer-key-released-at-upssscgovin",
-   "dv": 2
-  },
-  {
-   "id": "2335ada46f",
-   "title": "UPSSSC Cane Supervisor Answer Key 2026 OUT: Download Response Sheet PDF at upsssc.gov.in -Direct Link Here",
-   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZXZDc0E2TDdtTEZRd09YQ2I1eFpyLWw3aTc0V2J2WWp3Z00tREpaaUJRSk9xcldmdUhKOTR5UkVIbEtWV2pZaEtGc083TUtHVDQ5VmlhR0FQUFZpVFpwaXNiaWlRY3hLS3Q0bXRxR3hLbFV0dVczMlhGU0JPY3RpS3BtQXpNTHBjcFRsT2RGMXVGREFMTmstVEVBSkhSd0h5SVRIVFVVOEkxNVEzSmsycVlNYXZ6WGF6NkFtY29DRjJna2dqWGxBaUZZemcwdUpFS0RXTXV3cjZvc2ZTMHF2ZEN1Tjh5QdIB7AFBVV95cUxQODBhMmpLTEluQktudU5jb2RLa2tyTmFSbWdYSE1EdVZhVkx5ZVZYM0hzdXZaNkFKdXQ5S1lkZWw3Q1VGQUxmeU54ZTBBLXMzVzBIYmZJT2tDQmE0VUxLMlNZNE9UTVdhaVh2ZlNFOThwZ1dIY1c4UlhCYnRfdzE3ai1TZ2ZBeDJWZ1h1bmlONlhIM3lJQ2pDTjJ5WkJyMHpVMDg0QkJjSHNBREtibkY0WXpjT1N1VmlmZGhPaU5nblZQV19YcEtzbnZLSXJpR1piZ3pkajZiNjcwM3pHNXBaOGdwNTRfdThEQ2x1Mw?oc=5",
-   "source": "Jagran Josh",
-   "ts": 1796025600,
-   "tag": "Result",
-   "region": "UP",
-   "uni": "",
-   "added": 1796091075,
-   "d": {
-    "post_name": "Cane Supervisor (गन्ना पर्यवेक्षक) Mains",
-    "total_posts": "1,182",
-    "exam_date": "29-11-2026",
-    "result_date": "30-11-2026 (Answer Key)",
-    "how_to_apply": "Online upsssc.gov.in",
-    "official_site": "upsssc.gov.in",
-    "summary": "UPSSSC ने Cane Supervisor मुख्य परीक्षा की प्रोविजनल आंसर की जारी कर दी है। परीक्षा 29-11-2026 को आयोजित हुई थी। उम्मीदवार upsssc.gov.in से रिस्पांस शीट पीडीएफ डाउनलोड कर सकते हैं। अपने उत्तर मिलाकर अंकों का अनुमान लगा लें।"
-   },
-   "dtry": 1,
-   "durl": "https://www.jagranjosh.com/lite/articles/upsssc-cane-supervisor-answer-key-2026-out-direct-link-to-download-response-sheet-pdf-at-upsssc-gov-in-1800019937-1",
    "dv": 2
   },
   {
@@ -1133,6 +1133,26 @@
    "region": "Bihar",
    "uni": "",
    "added": 1798138021
+  },
+  {
+   "id": "afe2535062",
+   "title": "ANDUAT Ayodhya: Tentative Interview Schedule for the different Post.pdf",
+   "link": "https://nduat.org/pdf/Interview Schedule for different posts.pdf",
+   "source": "ANDUAT Ayodhya (Official)",
+   "ts": 1797958343,
+   "tag": "Exam Date",
+   "region": "UP",
+   "uni": "ANDUAT Ayodhya",
+   "added": 1797958186,
+   "d": {
+    "post_name": "विभिन्न पद (Registrar, Librarian, Editor, etc.)",
+    "exam_date": "29-12-2026 से 03-01-2027",
+    "selection": "Interview",
+    "summary": "ACHARYA NARENDRA DEVA UNIVERSTIY OF AGRI. & TECHNOLOGY, KUMARGANJ, AYODHYA ने विभिन्न पदों के लिए टेंटेटिव इंटरव्यू शेड्यूल जारी किया है। इंटरव्यू 29-12-2026 से 03-01-2027 तक आयोजित होंगे। उम्मीदवार रिपोर्टिंग समय और तिथि के अनुसार इंटरव्यू में शामिल हों।"
+   },
+   "dtry": 3,
+   "durl": "https://nduat.org/pdf/Interview%20Schedule%20for%20different%20posts.pdf",
+   "dv": 2
   },
   {
    "id": "afe2535062",
@@ -1559,16 +1579,16 @@
    "durl": "https://www.dduguadmission.in/pdf-files/spot-bsc-ag.jpeg"
   },
   {
-   "id": "3c52c28e80",
-   "title": "NABARD Grade A Notification 2026 Out for 158 Posts, Apply Online",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBldUt0YUJUNlRLRVJSanhWc3l1alljeHFOQjhTUUZOQjlpODZUd2NjOVpIWGk5VmFtX2s1QjVoZGs2RU5JaTdWZTZwdkJsc3pjaHBmTjVkVHJGUQ?oc=5",
+   "id": "228a31548f",
+   "title": "ICAR T3 and T4 Recruitment 2026 for 1393 Technical Assistant Posts, Last Date Extended",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB1RnJsRF85U1UtVDRaUWxYNk45cEVIcDhKQm9BT0xzM0JieVBXSzgzNWRyVVEwT0VUSWxxVFJISHNLM1QtM0FwbWNqUHFyVkFhbWVXOEtJRkg1eHBOZUZBeHZWdnhvYVNSX2ctWXJLNFNpdmU4eVZvT2czYnVDUQ?oc=5",
    "source": "Career Power",
-   "ts": 1798173580,
+   "ts": 1798184953,
    "tag": "Notification",
    "region": "",
    "uni": "",
-   "added": 1798154913,
-   "dtry": 2
+   "added": 1798206691,
+   "dtry": 1
   },
   {
    "id": "14684d9ef0",
@@ -1580,7 +1600,25 @@
    "region": "",
    "uni": "",
    "added": 1798178709,
-   "dtry": 1
+   "dtry": 2,
+   "durl": "https://www.haribhoomi.com/jobs/news/uiic-assistant-recruitment-2026-400-posts-apply-online-127491",
+   "d": {
+    "post_name": "असिस्टेंट मैनेजर ग्रेड-A",
+    "total_posts": "158",
+    "qualification": "स्नातक या स्नातकोत्तर डिग्री",
+    "age_limit": "21 से 30 वर्ष",
+    "fee": "सामान्य: 850 रुपये, एससी/एसटी/दिव्यांग: 150 रुपये",
+    "salary": "62,500 रुपये बेसिक पे",
+    "start_date": "23-12-2026",
+    "last_date": "11-01-2027",
+    "exam_date": "01-02-2027",
+    "selection": "प्रारंभिक परीक्षा, मुख्य परीक्षा, साइकोमेट्रिक टेस्ट और इंटरव्यू",
+    "exam_pattern": "कुल 200 प्रश्न, 120 मिनट, 1/4 नेगेटिव मार्किंग",
+    "how_to_apply": "nabard.org पर ऑनलाइन",
+    "official_site": "nabard.org",
+    "summary": "राष्ट्रीय कृषि और ग्रामीण विकास बैंक (NABARD) ने असिस्टेंट मैनेजर ग्रेड-A के 158 पदों पर भर्ती निकाली है। ऑनलाइन आवेदन 23 दिसंबर 2026 से 11 जनवरी 2027 तक किए जा सकते हैं। इस भर्ती के लिए प्रारंभिक परीक्षा 1 फरवरी 2027 को होगी। योग्य उम्मीदवार आधिकारिक वेबसाइट पर जाकर आवेदन कर सकते हैं।"
+   },
+   "dv": 2
   },
   {
    "id": "67a888a21f",
@@ -1710,6 +1748,34 @@
    "dv": 2
   },
   {
+   "id": "061c5489ce",
+   "title": "PDKV Assistant Professor of Agricultural Engineering (Contractual) Recruitment 2026: Walk-in",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTmJib0Rqc3lqQml5czRSMnVaYlV1ZDVfUnZzaFdYbHRmTC04VXUzRXk4VmZWOFVUNmhmMmdJdDdJYkZSX0p0VlluWDYtWU9COF93ck5WRENZS3hWSHBaNGNrVzhkNzhpZGRoSmJwcndSS3JIU1RlbFRKQmEtUWFRM04zbmc5cFk2V0VXWVBMTHJxc1dLZFlhOTBmS0Jwc2l6NDVLMVhfTC1JRVZiZW5UNUhJNzQ3UQ?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1798107051,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798206691,
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/pdkv-assistant-professor-of-agricultural-engineering-recruitment-2026-3093954",
+   "d": {
+    "post_name": "Assistant Professor of Agricultural Engineering (Contractual)",
+    "total_posts": "1",
+    "qualification": "M. Tech with NET or Ph.D. in Agricultural Engineering",
+    "age_limit": "As per norms",
+    "fee": "No application fee",
+    "salary": "Fixed Rs 45000 per month",
+    "last_date": "05-01-2027",
+    "exam_date": "05-01-2027",
+    "selection": "Walk-in interview and power point presentation",
+    "how_to_apply": "Walk-in interview",
+    "official_site": "pdkv.ac.in",
+    "summary": "डॉ. पंजाबराव देशमुख कृषि विद्यापीठ, अकोला द्वारा कॉन्ट्रैक्टुअल असिस्टेंट प्रोफेसर के 1 पद के लिए भर्ती निकाली गई है। इसके लिए योग्यता एम.टेक विथ नेट या पीएचडी मांगी गई है। इंटरव्यू की तिथि 05-01-2027 तय की गई है। उम्मीदवार निर्धारित पते पर वॉक-इन इंटरव्यू के लिए उपस्थित हों।"
+   },
+   "dv": 2
+  },
+  {
    "id": "0dec358955",
    "title": "PDKV Assistant Professor of Agricultural Engineering Recruitment 2026 – Walkin",
    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTmJib0Rqc3lqQml5czRSMnVaYlV1ZDVfUnZzaFdYbHRmTC04VXUzRXk4VmZWOFVUNmhmMmdJdDdJYkZSX0p0VlluWDYtWU9COF93ck5WRENZS3hWSHBaNGNrVzhkNzhpZGRoSmJwcndSS3JIU1RlbFRKQmEtUWFRM04zbmc5cFk2V0VXWVBMTHJxc1dLZFlhOTBmS0Jwc2l6NDVLMVhfTC1JRVZiZW5UNUhJNzQ3UQ?oc=5",
@@ -1763,6 +1829,30 @@
    "dtry": 1,
    "durl": "https://www.freejobalert.com/articles/icar-iasri-recruitment-2026-young-professional-research-associate-3093952",
    "dv": 2
+  },
+  {
+   "id": "cf527ad149",
+   "title": "NABARD Grade A Notification 2026 Out, Download Official PDF and Apply Online Starts Now",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVGQ4aWxXSE5pdXZXOHRITnpyd1NHSmVLSTVhRU5tTDM0YUNYUDNlTTdzSEEwOVdVRnNYYWNzV1c4V0VFRHJ6MWVPV0oyTmV1NHBtM1hVX24zM0JIX1dmN3dTeFh4cE1yalZkU0MzVUFLRllwNjN0Z1ViRFlBNnVhN0xLSjItVzhzR3ZsSQ?oc=5",
+   "source": "Adda247",
+   "ts": 1798099200,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798020432,
+   "dtry": 3
+  },
+  {
+   "id": "3c52c28e80",
+   "title": "NABARD Grade A Notification 2026 Out for 158 Posts, Apply Online",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBldUt0YUJUNlRLRVJSanhWc3l1alljeHFOQjhTUUZOQjlpODZUd2NjOVpIWGk5VmFtX2s1QjVoZGs2RU5JaTdWZTZwdkJsc3pjaHBmTjVkVHJGUQ?oc=5",
+   "source": "Career Power",
+   "ts": 1798099200,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798154913,
+   "dtry": 3
   },
   {
    "id": "f210eda427",
@@ -2093,6 +2183,35 @@
    "dv": 2
   },
   {
+   "id": "2cb3294827",
+   "title": "ICAR T3 and T4 Recruitment 2026 – Apply Online for 1393 Posts, Last Date Extended",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQm1zTXliVER5eUdyYS1Sa0ppLWhWT2k3bS1yVDZMUTZsNld0S3Y4Q0picDkzOXlEd19nTV81ajcxZFZxbDVibEpCRlVDUjlqNFAtLTFpbGs2Mk9UZmlaR0RUdzRqVXF6UjFQZzFjQ1dhY000LXNZRVdUZjhHZzdKVmVIMGRsTm1aTC1EVERVdU9sMFdIaHlEcTRRRQ?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1798030456,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798206691,
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/asrb-recruitment-2026-apply-online-for-1393-posts-3080372",
+   "d": {
+    "post_name": "Technical Assistant (T-3) and Senior Technical Assistant (T-4)",
+    "total_posts": "1393",
+    "qualification": "Relevant Bachelor's Degree, B.E., B.Tech., Diploma, as applicable",
+    "age_limit": "21 - 30 Years",
+    "fee": "General/UR: Rs. 300/- to Rs. 600/- | OBC/EWS: Rs. 150/- to Rs. 300/- | SC/ST/Women/PwBD: N",
+    "salary": "Rs. 29,200 – Rs. 1,12,400",
+    "start_date": "18-11-2026",
+    "last_date": "06-01-2027",
+    "exam_date": "February 2027",
+    "selection": "Preliminary CBT, Main CBT, Document Verification",
+    "how_to_apply": "Online",
+    "official_site": "asrb.gov.in",
+    "summary": "ASRB ने ICAR T3 और T4 के 1393 पदों पर भर्ती के लिए आवेदन की अंतिम तिथि बढ़ा दी है। योग्य उम्मीदवार अब 06-01-2027 तक ऑनलाइन आवेदन कर सकते हैं। चयन Preliminary और Main CBT परीक्षा के आधार पर होगा। अधिक जानकारी के लिए आधिकारिक वेबसाइट देखें।"
+   },
+   "dv": 2
+  },
+  {
    "id": "7940ba6f00",
    "title": "कृषि विश्वविद्यालय में निकली बंपर भर्ती, न NET की जरूरत और न ही लिखित परीक्षा... मिलेगी लेवल-10 की सैलरी",
    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZWpPRkRVTWF3VDV5NnJBNFV0MXRNbFF4NFB6ZmttSmRTdGJaMkx2RzcxX1ZrQ3dHLWtEWWlPUEszQUNkb2FjY01zamo3Q3MtdmViQlUwWlJwV0lJdFBuVlVLZFdSWDFKR1lhMFVnLWR2cmFCMlJKN1JPX2dLLVdGOGlIN3J3dXlLUmc4SXNiVDJET2hod1JWQjgyQlZYMjTSAaQBQVVfeXFMUGFoa2JYakU4T3dlTG9mV0VUZG1Sb3NNaUNTMDl2eWJNMWMyTm1NNjc1MW1aWnZISmtiX0M1SDhWVHJCWlRER1RZM1FjS1k1TU9CUjhuZ1REdEI1WXpaRjdXUUFmSzE1VDNiaGd0Um1LWkxTS1kzbzJnd2J3cEVNNkRaUE9rakNSSm9oN241b3B1SlVKX3A1NC10eUVhdmtKMGR0LUE?oc=5",
@@ -2137,6 +2256,33 @@
    },
    "dtry": 1,
    "durl": "https://www.bhaskar.com/local/rajasthan/jaisalmer/news/rajasthan-pashupalan-bharti-jaisalmer-posting-list-veterinary-doctor-140022243.html",
+   "dv": 2
+  },
+  {
+   "id": "defc51e692",
+   "title": "DA&FW Assistant Soil Conservation Officer (NRM/RFS) Recruitment 2026: Apply Offline",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdldadGJmcFZYM3ItNzBzUFB2MWV3VHJFV2dLSUYwUVhEVnlxem1XNGhFLUw2bnYwM0pjYkVZdDVXV2p5OFI3cm53TXFlQnRKT200OTFpaTNfdDloX2lvX0U2VTQwZzlhbnduZWJpNllhd3hRQ045dldlbEdlSG14dHB0S1BNMUdBeThjQW1MRnZiSXowWHkxdHFMV3ZnRjhDYzZ5aFU4ZHM3Y0djdjlBazJR?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1798029045,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798206691,
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/da-fw-assistant-soil-conservation-officer-nrm-rfs-recruitment-2026-3093583",
+   "d": {
+    "post_name": "Assistant Soil Conservation Officer (NRM/RFS)",
+    "total_posts": "1",
+    "qualification": "Master's degree in Agronomy/Soil Science/Agricultural Chemistry/Extension/Economics/Botany",
+    "age_limit": "Not exceeding 56 years",
+    "salary": "Level-10 (Rs. 56100-177500/-)",
+    "start_date": "18-11-2026",
+    "last_date": "Within 60 days of publication",
+    "selection": "Selection Committee assessment of CV and documents",
+    "how_to_apply": "Offline through proper channel",
+    "official_site": "agriwelfare.nic.in",
+    "summary": "कृषि एवं किसान कल्याण विभाग ने Assistant Soil Conservation Officer (NRM/RFS) के 1 पद के लिए भर्ती निकाली है। इसके लिए आवेदन ऑफलाइन माध्यम से उचित माध्यम द्वारा भेजने होंगे। आवेदन भेजने की अंतिम तिथि एम्प्लॉयमेंट न्यूज़ में विज्ञापन प्रकाशन के 60 दिन के भीतर है। योग्य उम्मीदवारों को निर्धारित प्रोफॉर्मा में अपने दस्तावेज भेजने चाहिए।"
+   },
    "dv": 2
   },
   {
@@ -2377,6 +2523,18 @@
    "dv": 2
   },
   {
+   "id": "9835e040a1",
+   "title": "NABARD Recruitment 2026 : Apply for 158 vacancies",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaEstU3BDV19TN2FRMy1uVU9Gd3I0UGJPSVJlcGR4WFAydXdzNXMzRmdWa19iUGNyZElqWTN3ZVduNXZTcXdHMW1aX2Z3V2wxUXcwR2lDYjJyYkFqb0ZTT21zMWZjd0tZRzVCM2FyZ3JwSnppWjlhYUJTUmVqQ0g4RmxZWk9ITkZWNEx5akI2QnY5RUVRXzNKU2pIOGxyc2fSAZ8BQVVfeXFMT2hLLVNwQ1dfUzdhUTMtblVPRndyNFBiT0lSZXBkeFhQMnV3czVzM0ZnVmtfYlBjcmRJalkzd2VXbjV2U3F3RzFtWl9md1dsMVF3MEdpQ2IycmJBam9GU09tczFmY3dLWUc1QjNhcmdycEp6aVo5YWFCU1JlakNIOEZsWVpPSE5GVjRMeWpCNkJ2OUVFUV8zSlNqSDhscnNn?oc=5",
+   "source": "nenow.in",
+   "ts": 1798006506,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798206691,
+   "dtry": 1
+  },
+  {
    "id": "f72d3edf8b",
    "title": "DDA Consultant Level IV (Horticulture) Recruitment 2026 – Apply Online",
    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNajJOYm5UMzhubTJMTU1CcUNKaUFjX1JJd1ExR1BrSzJZUS0xYlBYd3Q3MGYxTVRXaER3a3F0MHF1TmpnNzMxS09GYVl0Q2pNV0d0SUtyMnEta2ZwVUtEMjJiZnNFdUtTcXozWWF3dC1HMzdSSHpwb2N0b21aUDNNYWhVbzdyaG9aS0JuNXBVWVRTX1JUTVpIQ2h3?oc=5",
@@ -2584,119 +2742,11 @@
    "dtry": 3
   },
   {
-   "id": "cf527ad149",
-   "title": "NABARD Grade A Notification 2026 Out, Download Official PDF and Apply Online Starts Now",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVGQ4aWxXSE5pdXZXOHRITnpyd1NHSmVLSTVhRU5tTDM0YUNYUDNlTTdzSEEwOVdVRnNYYWNzV1c4V0VFRHJ6MWVPV0oyTmV1NHBtM1hVX24zM0JIX1dmN3dTeFh4cE1yalZkU0MzVUFLRllwNjN0Z1ViRFlBNnVhN0xLSjItVzhzR3ZsSQ?oc=5",
-   "source": "Adda247",
-   "ts": 1797951116,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1798020432,
-   "dtry": 3
-  },
-  {
    "id": "ae3212714d",
    "title": "NABARD Grade A Recruitment 2026 Notification Out, Total 158 Posts, Check Apply Online Link",
    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVGQ4aWxXSE5pdXZXOHRITnpyd1NHSmVLSTVhRU5tTDM0YUNYUDNlTTdzSEEwOVdVRnNYYWNzV1c4V0VFRHJ6MWVPV0oyTmV1NHBtM1hVX24zM0JIX1dmN3dTeFh4cE1yalZkU0MzVUFLRllwNjN0Z1ViRFlBNnVhN0xLSjItVzhzR3ZsSQ?oc=5",
    "source": "Adda247",
    "ts": 1797951116,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1797958186,
-   "dtry": 3
-  },
-  {
-   "id": "7ddc781207",
-   "title": "ICAR-NBAIR Young Professional I (National Insect Museum) Recruitment 2026 – Walkin",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWVRPN0Fnd3hMdm5HZXo2M3JJQ0p2UlRMTHdlX3h2bnlyeWNsNUlYMndMQmhHenBOZ1FJM0xIdEJhQUlGYnl5d0lsUmkyd2dnUWctSWpKcnY0b0t2YllHVlIyb0s0UWVWUXpsZGE2NGJtdzdLYl80aGMtd012SmJDOF82dE9VdzJUbmJJUnJPMW9WM0NVb05RQ3lB?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1797947475,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1797958186,
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/icar-nbair-young-professional-i-recruitment-2026-3093235",
-   "d": {
-    "post_name": "Young Professional I",
-    "total_posts": "1",
-    "qualification": "BSc Agriculture / BSc Zoology / allied sciences",
-    "age_limit": "21 से 45 years",
-    "fee": "Nil",
-    "salary": "Rs. 30000/- per month",
-    "last_date": "04-01-2027",
-    "exam_date": "04-01-2027",
-    "selection": "Walk-in interview",
-    "how_to_apply": "Walk-in interview",
-    "official_site": "nbair.res.in",
-    "summary": "ICAR-NBAIR ने Young Professional I पद के लिए वॉक-इन इंटरव्यू निकाला है। कुल 1 पद है और इंटरव्यू की तारीख 04-01-2027 है। योग्य उम्मीदवार जरूरी दस्तावेजों के साथ बेंगलुरु स्थित वेन्यू पर पहुंचें।"
-   },
-   "dv": 2
-  },
-  {
-   "id": "4792921a17",
-   "title": "ICAR-CIFT Young Professional-I Recruitment 2026: Walk-in",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNS2l1MmcxZ2RpaHYxT1dyeVdUaWo1R29XZzk2c1BDWV8xcE54c3dRSXdBQzNwYk4tWlZSRmtsa1FYQUd1WDE4TXF0eF9hS09kdE82a1BoaGVqaHpyanFDSXRGZllQWGtQODlVc2xZcG9BOE9sZFlQMzgxajg1ZHlqVkJkLXp5Xy0wVjItWWx6WXRJbE9kWnhOSw?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1797944432,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1798154913,
-   "d": {
-    "post_name": "Young Professional-I",
-    "total_posts": "1",
-    "qualification": "Science graduate with Computer Applications Diploma",
-    "age_limit": "21 से 45 years",
-    "fee": "कोई शुल्क नहीं",
-    "salary": "Rs.30,000/- per month",
-    "last_date": "07-01-2027",
-    "exam_date": "07-01-2027",
-    "selection": "Walk-in interview",
-    "how_to_apply": "Walk-in",
-    "official_site": "cift.res.in",
-    "summary": "ICAR-CIFT ने Young Professional-I के 1 पद पर भर्ती के लिए वॉक-इन इंटरव्यू निकाला है। इंटरव्यू 7 जनवरी 2027 को ICAR-CIFT, कोच्चि में होगा। योग्य उम्मीदवारों को बायो-डेटा और मूल दस्तावेजों के साथ निर्धारित समय पर उपस्थित होना चाहिए।"
-   },
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/icar-cift-young-professional-i-recruitment-2026-3093209",
-   "dv": 2
-  },
-  {
-   "id": "5c64bd7df3",
-   "title": "ICAR-CIFT Young Professional I (PME Cell) Recruitment 2026 – Walkin",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNS2l1MmcxZ2RpaHYxT1dyeVdUaWo1R29XZzk2c1BDWV8xcE54c3dRSXdBQzNwYk4tWlZSRmtsa1FYQUd1WDE4TXF0eF9hS09kdE82a1BoaGVqaHpyanFDSXRGZllQWGtQODlVc2xZcG9BOE9sZFlQMzgxajg1ZHlqVkJkLXp5Xy0wVjItWWx6WXRJbE9kWnhOSw?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1797944432,
-   "tag": "Notification",
-   "region": "",
-   "uni": "",
-   "added": 1797958186,
-   "d": {
-    "post_name": "ICAR-CIFT Young Professional-I",
-    "total_posts": "1",
-    "qualification": "Science graduate with Diploma in Computer Applications",
-    "age_limit": "21 से 45 years",
-    "fee": "शुल्क नहीं",
-    "salary": "Rs.30,000/- per month",
-    "last_date": "07-01-2027",
-    "exam_date": "07-01-2027",
-    "selection": "Walk-in interview",
-    "how_to_apply": "Walk-in at ICAR-CIFT, Kochi",
-    "official_site": "cift.res.in",
-    "summary": "ICAR-CIFT ने Young Professional-I के 1 पद पर भर्ती के लिए वॉक-इन इंटरव्यू निकाला है। इसके लिए साइंस ग्रेजुएट्स और कंप्यूटर एप्लीकेशन में डिप्लोमा धारी उम्मीदवार आवेदन कर सकते हैं। इंटरव्यू की तारीख 07-01-2027 है। योग्य उम्मीदवार Kochi में निर्धारित पते पर इंटरव्यू में शामिल हों।"
-   },
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/icar-cift-young-professional-i-recruitment-2026-3093209",
-   "dv": 2
-  },
-  {
-   "id": "643d956614",
-   "title": "NABARD में असिस्टेंट मैनेजर के 158 पदों पर निकली भर्ती, 23 दिसंबर से शुरू होंगे आवेदन, जानें योग्यता और फीस",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMk9neWN1T092VUFTMkxBYXBjeXZlU3F5TzZUNkFiZjNCNk1LMHl2SWFWRWhhQlF5bDFhRkt2Uy1Hb05PUjdxOTYyZ3JYRmRIT2toY0dIQThMSWE0S1NjVTZjNUQwRzJmc0huS2NuYXk4VFc0UWJjd3h4ZEtzNVcwLWNLTTdkb3lJdU9KaGROUjVUbHdmU3VQMDNFWVEyZ3lNUGh0XzZYMU0zeVl1TllJOF8wMDQxMTZobVJsWWFBRnRKODF6?oc=5",
-   "source": "NDTV India",
-   "ts": 1797940265,
    "tag": "Notification",
    "region": "",
    "uni": "",
@@ -2738,16 +2788,16 @@
    "dtry": 3
   },
   {
-   "id": "77c93d3821",
-   "title": "यूजीसी नेट दिसंबर 2026 एग्जाम सिटी स्लिप लिंक जारी (UGC NET City Intimation Slip Link out) - डाउनलोड करें",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRHJlUHNNTFNKNUpvdFVtZ24zNG5peWkxbWNaVnRWR2pXdVl0d2RKVndaRE5qVENhMEFMdG13X1ZYOXQ5VUpRTmJjTDFPbjNpSWFUMk1XQzhrZk5BNllZQVBEZFVab08tV05pOGV4SGx0VnhpOXp6aG8za2FELTYxV0sxQnVldmN6Q2gxNG9qdHVDZTg?oc=5",
+   "id": "3547d44c88",
+   "title": "यूजीसी नेट एडमिट कार्ड 2026 जारी (UGC NET Admit Card 2026 Out) - दिसंबर सत्र प्रवेश पत्र लिंक, परीक्षा तिथि",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1HdEMyZG1rdXpydGVGNzN0Rl9QbnNoX2NubzVBdVBOVFdNWTN2Qko3U2wyTzRzaUtkN280MUtwMGtGcnF3STBIaFdhd0Y5Z3NwbWQzSEdNY1hRRXY1bnpSVVVLd3ctSWM3Ny1mZGRpSWJPZ00?oc=5",
    "source": "Careers360",
-   "ts": 1797912840,
+   "ts": 1797914820,
    "tag": "Admit Card",
    "region": "",
    "uni": "",
-   "added": 1798154913,
-   "dtry": 2
+   "added": 1798206691,
+   "dtry": 1
   },
   {
    "id": "018d7c1b2a",
@@ -2772,6 +2822,30 @@
    "uni": "",
    "added": 1798046481,
    "dtry": 3
+  },
+  {
+   "id": "96cb80b543",
+   "title": "IBPS RRB Agriculture Officer Admit Card 2026 Out at ibps.in, Download Hall Ticket PDF",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNMzdMbHRndzdoUDN2b01FQnEtS1JBNmxRVFJhb1B6aHFuSVdqcHJnOTVtRm9GSEdrb3dSbFRFaTFINWZMOUtGRWc0ZDNiVHRXanNvcGZ4MDVQZHFvWlhnX3lscE83XzMxMHh4ejZVdTJoWjBXd1p4UzJPaUZkbmIzRkFhZjBzdFVIQmc?oc=5",
+   "source": "PW",
+   "ts": 1797753600,
+   "tag": "Admit Card",
+   "region": "",
+   "uni": "",
+   "added": 1797424383,
+   "d": {
+    "post_name": "Agriculture Officer (Officer Scale 2)",
+    "admit_card": "15-12-2026",
+    "exam_date": "20-12-2026",
+    "selection": "सिंगल ऑनलाइन परीक्षा और इंटरव्यू",
+    "exam_pattern": "240 प्रश्न, 200 अंक, समय 2 घंटे 30 मिनट, Negative marking",
+    "syllabus": "Professional Knowledge | Reasoning | Financial Awareness | English or Hindi Language | Computer Knowledge | Quantitative Aptitude and Data Interpretation",
+    "official_site": "ibps.in",
+    "summary": "IBPS ने RRB Agriculture Officer (Scale 2) का एडमिट कार्ड 15-12-2026 को जारी कर दिया है। ऑनलाइन परीक्षा 20-12-2026 को आयोजित की जाएगी। अभ्यर्थी ibps.in पर जाकर अपना हॉल टिकट डाउनलोड करें और परीक्षा केंद्र पर इसका प्रिंटआउट व मूल फोटो पहचान पत्र साथ ले जाएं।"
+   },
+   "dtry": 1,
+   "durl": "https://www.pw.live/agriculture/exams/ibps-rrb-agriculture-officer-admit-card-2026",
+   "dv": 2
   },
   {
    "id": "5e344a6708",
@@ -2829,30 +2903,6 @@
    "uni": "",
    "added": 1798066759,
    "dtry": 3
-  },
-  {
-   "id": "96cb80b543",
-   "title": "IBPS RRB Agriculture Officer Admit Card 2026 Out at ibps.in, Download Hall Ticket PDF",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNMzdMbHRndzdoUDN2b01FQnEtS1JBNmxRVFJhb1B6aHFuSVdqcHJnOTVtRm9GSEdrb3dSbFRFaTFINWZMOUtGRWc0ZDNiVHRXanNvcGZ4MDVQZHFvWlhnX3lscE83XzMxMHh4ejZVdTJoWjBXd1p4UzJPaUZkbmIzRkFhZjBzdFVIQmc?oc=5",
-   "source": "PW",
-   "ts": 1797632736,
-   "tag": "Admit Card",
-   "region": "",
-   "uni": "",
-   "added": 1797424383,
-   "d": {
-    "post_name": "Agriculture Officer (Officer Scale 2)",
-    "admit_card": "15-12-2026",
-    "exam_date": "20-12-2026",
-    "selection": "सिंगल ऑनलाइन परीक्षा और इंटरव्यू",
-    "exam_pattern": "240 प्रश्न, 200 अंक, समय 2 घंटे 30 मिनट, Negative marking",
-    "syllabus": "Professional Knowledge | Reasoning | Financial Awareness | English or Hindi Language | Computer Knowledge | Quantitative Aptitude and Data Interpretation",
-    "official_site": "ibps.in",
-    "summary": "IBPS ने RRB Agriculture Officer (Scale 2) का एडमिट कार्ड 15-12-2026 को जारी कर दिया है। ऑनलाइन परीक्षा 20-12-2026 को आयोजित की जाएगी। अभ्यर्थी ibps.in पर जाकर अपना हॉल टिकट डाउनलोड करें और परीक्षा केंद्र पर इसका प्रिंटआउट व मूल फोटो पहचान पत्र साथ ले जाएं।"
-   },
-   "dtry": 1,
-   "durl": "https://www.pw.live/agriculture/exams/ibps-rrb-agriculture-officer-admit-card-2026",
-   "dv": 2
   },
   {
    "id": "6b06e982a6",
@@ -3245,28 +3295,6 @@
    },
    "dtry": 1,
    "durl": "https://www.freejobalert.com/articles/gpsc-veterinary-officer-interview-schedule-2026-3090281",
-   "dv": 2
-  },
-  {
-   "id": "38da790457",
-   "title": "GBU Written Exam Date 2026 Out - Fire Cum Security Officer, Horticulture Inspector & Other Posts List PDF",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOME1ZYXhkNVgtU2g4VkNLYXd1WkVmRGtJRlpOYWxySnNIOXIwVXdLTGJFbWVLTXZ4ekRsTnhIS3pKYmF0TDNLcXUtRnI5bDF0b1Bidnh0WG9VQjBUVERib05nUEFTa05UNWtTOUxjXzZFY2hlRTF4M2wzUEpLTTREeUJWYlBlbE9fbS10RWFrOTVvQ3R0OGFqVWZodVRMSmV6OUdGQ2xfdWhfOGNxejNUT3d6dTUyby1mbEZXcnBxR3NGeGc?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1797235200,
-   "tag": "Exam Date",
-   "region": "",
-   "uni": "",
-   "added": 1797542144,
-   "d": {
-    "post_name": "Fire Cum Security Officer, Horticulture Inspector व अन्य पद",
-    "salary": "Level-03 से Level-10",
-    "exam_date": "27-12-2026",
-    "selection": "लिखित परीक्षा (Written Exam)",
-    "official_site": "gbu.ac.in",
-    "summary": "गौतम बुद्ध यूनिवर्सिटी (GBU) ने गैर-शिक्षण पदों के लिए लिखित परीक्षा की तारीख जारी कर दी है। यह परीक्षा 27-12-2026 को GBU कैंपस में आयोजित होगी। शॉर्टलिस्ट किए गए उम्मीदवार आधिकारिक वेबसाइट gbu.ac.in पर जाकर लिस्ट में अपना नाम चेक कर सकते हैं।"
-   },
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/gbu-written-fire-security-officer-horticulture-inspector-cashier-exam-date-2026-3090393",
    "dv": 2
   }
  ],
