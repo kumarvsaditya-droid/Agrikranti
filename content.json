@@ -651,7 +651,7 @@
     "id": "CMSmy2erk9ntjua",
     "type": "mock",
     "series": "agta-2027",
-    "title": "UPSSSC AGTA 2027",
+    "title": "UPSSSC AGTA 2027 Full Mock Test",
     "desc": "",
     "subject": "",
     "lang": "both",
@@ -689,6 +689,10 @@
    {
     "t": "2026-12-25T03:05:50.201Z",
     "a": "add UPSSSC AGTA 2027 [live, paid]"
+   },
+   {
+    "t": "2026-12-25T03:22:14.157Z",
+    "a": "edit UPSSSC AGTA 2027 Full Mock Test [live, paid]"
    }
   ]
  }
