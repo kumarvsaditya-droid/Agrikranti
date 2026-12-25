@@ -1,5 +1,5 @@
 /* Agrikranti service worker - app ko offline bhi chalata hai */
-var CACHE = 'agrikranti-v273';
+var CACHE = 'agrikranti-v274';
 var CORE = ['./', 'index.html', 'tests.js', 'tests-ganna.js', 'tests-fso.js', 'tests-icar.js', 'tests-iffco.js', 'tests-iffco-mains.js', 'tests-ugcevs.js', 'tests-nrs.js', 'tests-fci.js', 'tests-ccijce.js', 'tests-agta.js', 'manifest.webmanifest', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/upi-qr.png', 'akcrypto.js', 'cms-app.js', 'skills.js', 'typing.js', 'img/aditya.jpg', 'lib/jspdf.umd.min.js', 'lib/html2canvas.min.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
@@ -72,9 +72,11 @@ function notifyPush(p) {
     return self.registration.showNotification(p.title, opt).then(function () { seen.push(p.id); return metaSet('/__push_seen', JSON.stringify(seen.slice(-50))); });
   }).catch(function () {});
 }
+/* ek ke baad ek (saath chalane par 'seen' list kharab hoti hai) */
+function notifyPushes(list) { return list.reduce(function (p, x) { return p.then(function () { return notifyPush(x); }); }, Promise.resolve()); }
 function checkSeries() {
   return fetch(CONTENT_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
-    .then(function (c) { return Promise.all([notifySeries(c && c.series, c && c.banners), notifyPush(c && c.push)]); }).catch(function () {});
+    .then(function (c) { return Promise.all([notifySeries(c && c.series, c && c.banners), notifyPushes([c && c.push, c && c.push2])]); }).catch(function () {});
 }
 self.addEventListener('periodicsync', function (e) {
   if (e.tag === 'ak-jobs') e.waitUntil(Promise.all([checkJobs(), checkSeries()]));
@@ -84,7 +86,7 @@ self.addEventListener('message', function (e) {
   if (!e.data) return;
   if (e.data.type === 'jobs-seen') e.waitUntil(metaSet('/__jobs_last', e.data.ts));
   else if (e.data.type === 'series-list') e.waitUntil(notifySeries(e.data.series, e.data.banners));
-  else if (e.data.type === 'push') e.waitUntil(notifyPush(e.data.push));
+  else if (e.data.type === 'push') e.waitUntil(notifyPushes([e.data.push].concat(e.data.more || [])));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close(); var url = (e.notification.data && e.notification.data.url) || './';

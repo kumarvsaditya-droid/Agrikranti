@@ -602,12 +602,12 @@
   }
  ],
  "push": {
-  "id": "nrs-offer-7dec",
-  "title": "⏰ Nem Raj Sunda Test Series: Offer सिर्फ 7 दिसंबर तक!",
-  "body": "45 Tests · 4000 MCQ · Hindi + English हल। ₹299 की जगह सिर्फ ₹149 (50% OFF)। Test 01 FREE। अभी खरीदें 👉",
-  "img": "img/banner-nrs-249.jpg",
-  "go": "buy:nrsts",
-  "until": "2026-12-07"
+  "id": "ny27-icar-25dec",
+  "title": "🎄 ICAR T-3 & T-4: ₹249 की Series अब सिर्फ ₹99",
+  "body": "1000+ students enroll कर चुके हैं! Christmas & New Year Offer: 10 Full Mock (20 Papers), Hindi + English। Test 01 FREE। आप भी जल्दी join करें 👉",
+  "img": "img/banner-ny27v2-icar.jpg",
+  "go": "tests:icar-t3t4",
+  "until": "2027-01-02"
  },
  "freeNumsW": "r3lH6cBBt1O0CnvxMAR1UUjMo7w7u0QIMUG1bAXc184ViqQf5o5qYkaRuDVRFBtsaGIcoK59EJWpJh4RpwVtgzp0abUaUjcmgWG0ziRBYQf9wgPhXaSw7PA3Cw==",
  "cms": {
@@ -695,5 +695,13 @@
     "a": "edit UPSSSC AGTA 2027 Full Mock Test [live, paid]"
    }
   ]
+ },
+ "push2": {
+  "id": "ny27-agta-25dec",
+  "title": "🎉 UPSSSC AGTA 2027 Pre-booking: सिर्फ ₹49",
+  "body": "500+ students join कर चुके हैं! New Year Offer: ₹199 की जगह ₹49, 20 Full Mock (Tests और Notes जल्द जुड़ेंगे)। आज ही Pre-book करें 👉",
+  "img": "img/banner-ny27v2-agta.jpg",
+  "go": "tests:agta-2027",
+  "until": "2027-01-02"
  }
 }
