@@ -17,7 +17,13 @@
         window.TEST_PACKS = window.TEST_PACKS || [];
         var p = packOf(x.series);
         if (!p) { var e = EBOOKS.filter(function (b) { return b.id === pid; })[0]; if (!e) return; p = { pack: pid, series: x.series, price: e.price, mrp: e.mrp, free: 0, total: 'Mock Test', daily: 'नए टेस्ट अपने आप जुड़ते हैं', stubs: [] }; TEST_PACKS.push(p); }
-        if (!p.stubs.some(function (s) { return s.id === x.id; })) { var st = mockBase(x); st.pack = p.pack; st.enc = x.path; st.v = x.v; st.ready = true; st.rel = x.rel || '2000-01-01'; p.stubs.push(st); }
+        if (!p.stubs.some(function (s) { return s.id === x.id; })) {
+          var st = mockBase(x); st.pack = p.pack; st.enc = x.path; st.v = x.v; st.ready = true; st.rel = x.rel || '2000-01-01';
+          /* same number ka "coming soon" placeholder ho to uski jagah yahi mock */
+          var at = -1; p.stubs.forEach(function (s, i) { if (at < 0 && !s.ready && Number(x.num) && Number(s.num) === Number(x.num)) at = i; });
+          if (at < 0) p.stubs.push(st); else p.stubs[at] = st;
+          if (/PRE-BOOKING/.test(p.daily || '')) p.daily = 'Mock Test LIVE · बाकी Mock और Notes जल्द जुड़ेंगे';
+        }
       } else {
         fetch(x.path).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
           if (testById(x.id)) return; var t = mockBase(x); t.free = true; t.questions = j.questions || j; TESTS.push(t);
