@@ -327,7 +327,16 @@
   {
    "sem": 3,
    "title": "M. Sc.  Soil science",
-   "papers": []
+   "papers": [
+    {
+     "code": "All paper",
+     "subject": "All subjects",
+     "info": "Model Paper (Previous Year Pattern) · 50 अंक",
+     "paper": "papers/MSc_Ag_3rd_Sem_Exam_Papers_2025-26_All_Subjects.pdf",
+     "solution": "papers/MSc_Ag_3rd_Sem_Exam_Papers_2025-26_All_Subjects.pdf",
+     "pages": 18
+    }
+   ]
   }
  ],
  "bookKeys": {
