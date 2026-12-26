@@ -1,6 +1,6 @@
 {
- "updated": 1798308416,
- "count": 152,
+ "updated": 1798321959,
+ "count": 153,
  "items": [
   {
    "id": "pin-bpsc-agri-2026",
@@ -1144,6 +1144,26 @@
   },
   {
    "id": "afe2535062",
+   "title": "ANDUAT Ayodhya: Tentative Interview Schedule for the different Post.pdf",
+   "link": "https://nduat.org/pdf/Interview Schedule for different posts.pdf",
+   "source": "ANDUAT Ayodhya (Official)",
+   "ts": 1797958343,
+   "tag": "Exam Date",
+   "region": "UP",
+   "uni": "ANDUAT Ayodhya",
+   "added": 1797958186,
+   "d": {
+    "post_name": "विभिन्न पद (Registrar, Librarian, Editor, etc.)",
+    "exam_date": "29-12-2026 से 03-01-2027",
+    "selection": "Interview",
+    "summary": "ACHARYA NARENDRA DEVA UNIVERSTIY OF AGRI. & TECHNOLOGY, KUMARGANJ, AYODHYA ने विभिन्न पदों के लिए टेंटेटिव इंटरव्यू शेड्यूल जारी किया है। इंटरव्यू 29-12-2026 से 03-01-2027 तक आयोजित होंगे। उम्मीदवार रिपोर्टिंग समय और तिथि के अनुसार इंटरव्यू में शामिल हों।"
+   },
+   "dtry": 3,
+   "durl": "https://nduat.org/pdf/Interview%20Schedule%20for%20different%20posts.pdf",
+   "dv": 2
+  },
+  {
+   "id": "afe2535062",
    "title": "ANDUAT Ayodhya: Download Here",
    "link": "https://nduat.org/pdf/Interview Schedule for different posts.pdf",
    "source": "ANDUAT Ayodhya (Official)",
@@ -1571,12 +1591,12 @@
    "title": "NABARD Grade A Recruitment Notification 2026 Out- 158 Assistant Manager Vacancies",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBldUt0YUJUNlRLRVJSanhWc3l1alljeHFOQjhTUUZOQjlpODZUd2NjOVpIWGk5VmFtX2s1QjVoZGs2RU5JaTdWZTZwdkJsc3pjaHBmTjVkVHJGUQ?oc=5",
    "source": "Career Power",
-   "ts": 1798303375,
+   "ts": 1798314322,
    "tag": "Notification",
    "region": "",
    "uni": "",
    "added": 1798290579,
-   "dtry": 2
+   "dtry": 3
   },
   {
    "id": "910e37d3ee",
@@ -1927,7 +1947,7 @@
    "region": "",
    "uni": "",
    "added": 1798290579,
-   "dtry": 2
+   "dtry": 3
   },
   {
    "id": "228a31548f",
@@ -1982,7 +2002,7 @@
    "region": "",
    "uni": "",
    "added": 1798308416,
-   "dtry": 1
+   "dtry": 2
   },
   {
    "id": "f210eda427",
@@ -2518,31 +2538,31 @@
    "dv": 2
   },
   {
-   "id": "4d554c6d5f",
-   "title": "NABARD Grade A Notification 2026 Out, 158 Vacancies, Apply Online",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBSTVlOc2Zwb2Z0bjFVSFVTM21nMGRJaXJYZzFBOWtqclkxX0xwcmtYM1pwSTBlOXhkR21KLXVPOGhpNG16ZExJUkUwZ1RtZjZLck5JWng5ck9KSndpYThhTnJn?oc=5",
+   "id": "11c3e82200",
+   "title": "NABARD Grade A Exam Date 2027 Out, Prelims & Mains Schedule",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBqOFpTMFlKTV84WFhxTkpKQlpva09GMEhpT3JoNmNNbUVlSzJPUlVEV0huLTRxMWM4SXRGNjdXS1VIRWZXLUFETWlpTGxfQVdDdk5mNV9LNE12UWR0d1FPVG9KemsyeW9nWm1MVnZNMA?oc=5",
    "source": "PW",
    "ts": 1798012800,
-   "tag": "Notification",
+   "tag": "Exam Date",
    "region": "",
    "uni": "",
-   "added": 1798264600,
+   "added": 1798321959,
+   "dtry": 1,
+   "durl": "https://www.pw.live/agriculture/exams/nabard-grade-a-exam-date",
    "d": {
-    "post_name": "Assistant Manager (Grade A)",
-    "total_posts": "158",
-    "qualification": "Graduate/Postgraduate/Professional/Doctoral degrees",
-    "age_limit": "21-30 years (RDBS/Rajbhasha); 25-40 years (Protocol & Security)",
-    "fee": "SC/ST/PWBD: ₹150, All Others: ₹850",
+    "post_name": "Assistant Manager Grade A",
     "start_date": "23-12-2026",
     "last_date": "11-01-2027",
-    "exam_date": "01-02-2027",
-    "selection": "Phase 1, Phase 2, Psychometric Test, Interview",
-    "how_to_apply": "Online through nabard.org",
-    "official_site": "www.nabard.org",
-    "summary": "NABARD ने Grade A Assistant Manager के 158 पदों पर भर्ती निकाली है। इसके लिए ऑनलाइन आवेदन 23 दिसंबर 2026 से 11 जनवरी 2027 तक स्वीकार किए जाएंगे। Phase 1 की परीक्षा 1 फरवरी 2027 को होगी। योग्य उम्मीदवार आधिकारिक वेबसाइट पर जाकर आवेदन कर सकते हैं।"
+    "admit_card": "To be Announced",
+    "exam_date": "Prelims: 01-02-2027, Mains: 14-03-2027",
+    "result_date": "To be Announced",
+    "selection": "Prelims, Mains, Psychometric Test और Interview",
+    "exam_pattern": "Prelims: 200 अंक, 120 मिनट | Mains: 2 पेपर, 200 अंक",
+    "syllabus": "General Awareness | Economic & Social Issues | Agriculture & Rural Development | Descriptive English",
+    "how_to_apply": "www.nabard.org पर ऑनलाइन आवेदन करें",
+    "official_site": "nabard.org",
+    "summary": "NABARD ने Grade A (Assistant Manager) भर्ती 2026-27 की परीक्षा तिथियां जारी कर दी हैं। Phase 1 (Prelims) परीक्षा 01-02-2027 को और Mains परीक्षा 14-03-2027 को होगी। ऑनलाइन आवेदन 23-12-2026 से 11-01-2027 तक भरे जा सकते हैं।"
    },
-   "dtry": 1,
-   "durl": "https://www.pw.live/agriculture/exams/nabard-grade-a",
    "dv": 2
   },
   {
@@ -2580,6 +2600,34 @@
    "uni": "",
    "added": 1798264600,
    "dtry": 3
+  },
+  {
+   "id": "4d554c6d5f",
+   "title": "NABARD Grade A Notification 2026 Out, 158 Vacancies, Apply Online",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBSTVlOc2Zwb2Z0bjFVSFVTM21nMGRJaXJYZzFBOWtqclkxX0xwcmtYM1pwSTBlOXhkR21KLXVPOGhpNG16ZExJUkUwZ1RtZjZLck5JWng5ck9KSndpYThhTnJn?oc=5",
+   "source": "PW",
+   "ts": 1798012800,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798264600,
+   "d": {
+    "post_name": "Assistant Manager (Grade A)",
+    "total_posts": "158",
+    "qualification": "Graduate/Postgraduate/Professional/Doctoral degrees",
+    "age_limit": "21-30 years (RDBS/Rajbhasha); 25-40 years (Protocol & Security)",
+    "fee": "SC/ST/PWBD: ₹150, All Others: ₹850",
+    "start_date": "23-12-2026",
+    "last_date": "11-01-2027",
+    "exam_date": "01-02-2027",
+    "selection": "Phase 1, Phase 2, Psychometric Test, Interview",
+    "how_to_apply": "Online through nabard.org",
+    "official_site": "www.nabard.org",
+    "summary": "NABARD ने Grade A Assistant Manager के 158 पदों पर भर्ती निकाली है। इसके लिए ऑनलाइन आवेदन 23 दिसंबर 2026 से 11 जनवरी 2027 तक स्वीकार किए जाएंगे। Phase 1 की परीक्षा 1 फरवरी 2027 को होगी। योग्य उम्मीदवार आधिकारिक वेबसाइट पर जाकर आवेदन कर सकते हैं।"
+   },
+   "dtry": 1,
+   "durl": "https://www.pw.live/agriculture/exams/nabard-grade-a",
+   "dv": 2
   },
   {
    "id": "adbbf789f8",
@@ -2798,6 +2846,32 @@
    },
    "dtry": 2,
    "durl": "https://www.freejobalert.com/articles/kribhco-security-naik-recruitment-2026-3093317",
+   "dv": 2
+  },
+  {
+   "id": "c8ffa8e23a",
+   "title": "KRIBHCO Recruitment 2026 – Apply Online for Chief Operator / Sr. Operator/ Operator Posts",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTVBFYjQwVTVMeTl6Ty1NVjEydkJJVjBvN3dndFg2cmhVVHZ4ZUsyUjhzNlFyazN1LU8wbmxMV1NFM0pNRUNLRkhESjhlQjFTMU5SektwUEY3WlNFbFRCLWNsREJqNV9XaDFXNkZSRUItSi1ZdFdWVGtEOGtDTzVxWVo2ejJnSjgtXzBzUlBnOTJvTkVENjBWRnhn?oc=5",
+   "source": "FreeJobAlert.Com",
+   "ts": 1797994822,
+   "tag": "Notification",
+   "region": "",
+   "uni": "",
+   "added": 1798321959,
+   "dtry": 1,
+   "durl": "https://www.freejobalert.com/articles/kribhco-recruitment-2026-operator-chief-operator-3093315",
+   "d": {
+    "post_name": "Chief Operator, Sr. Operator, Operator (Prodn)",
+    "total_posts": "3",
+    "qualification": "3-year Diploma (Chemical Engg) या B.Sc (60% अंक) + अनुभव",
+    "age_limit": "अधिकतम 38 से 46 वर्ष (30-09-2026 के अनुसार)",
+    "salary": "Rs. 38,000 - Rs. 44,000 Basic Pay + अन्य भत्ते",
+    "last_date": "12-01-2027",
+    "selection": "Personal Interview",
+    "how_to_apply": "www.kribhco.net पर Careers पेज से Online आवेदन करें",
+    "official_site": "kribhco.net",
+    "summary": "KRIBHCO, Hazira ने Chief Operator, Sr. Operator और Operator के पदों पर भर्ती निकाली है। इसके लिए Chemical Engineering में Diploma या B.Sc और निर्धारित अनुभव होना चाहिए। चयन Personal Interview से होगा। इच्छुक उम्मीदवार 12-01-2027 तक kribhco.net पर ऑनलाइन आवेदन कर सकते हैं।"
+   },
    "dv": 2
   },
   {
@@ -3055,30 +3129,28 @@
    "dtry": 3
   },
   {
-   "id": "e34825a2d1",
-   "title": "IBPS SO Mains Cut Off 2026 OUT, Check Post-Wise and Category-Wise Qualifying Marks",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5YLWxyTnhtUi01cFNka1NCOHlQUTZrU3hhaGFfRU80N096RlZmV1ZDWGdicW9CSmtsQk9HY3d5NUY4bkdlOUNYekpGUW96ajFkQnJwQk5ZczRZelJNaFUtZWg4R0RQTHVmcy1r?oc=5",
-   "source": "Bankersadda",
+   "id": "0e01bbe2fa",
+   "title": "IBPS SO Mains Cut Off 2026 Out - Check Post Wise, Category Wise and Sectional Cut Off Marks at ibps.in",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5sdm9WejVhNHNlX2xqUDgzZFkxWTBGNGZTTlpBdGRXRnhyU1gzY254bGxGV3k4eDlKN1FPaWFTYlA2WlJuOWwwQ2d5M3lpX3FaZ0NqLTZ6ZjRiMWNTNkJRTHB4REJPTzhGb0RWdDJvYS1VMmV4MkxFOTlOTWI?oc=5",
+   "source": "FreeJobAlert.Com",
    "ts": 1797408000,
    "tag": "Result",
    "region": "",
    "uni": "",
    "added": 1797424383,
    "d": {
-    "post_name": "IBPS Specialist Officer (SO)",
-    "total_posts": "6 Specialist Officer Posts",
-    "admit_card": "Released",
+    "post_name": "Specialist Officer (SO) CRP SPL-XVI",
     "exam_date": "01-11-2026",
     "result_date": "16-12-2026",
-    "selection": "Mains Exam & Interview",
-    "exam_pattern": "Negative marking for wrong answers. Objective & Descriptive tests",
-    "syllabus": "English Language | Reasoning | Quantitative Aptitude | Professional Knowledge | Descriptive Paper (English)",
-    "how_to_apply": "Online at www.ibps.in",
-    "official_site": "www.ibps.in",
-    "summary": "IBPS ने 16 December 2026 को IBPS SO Mains Cut Off 2026 जारी कर दी है। यह CRP SPL-XVI परीक्षा के अंतर्गत Specialist Officer के पदों के लिए है। उम्मीदवार आधिकारिक वेबसाइट पर जाकर पोस्ट-वाइज और कैटेगरी-वाइज मार्क्स चेक कर सकते हैं। सफल उम्मीदवार आगे के Interview चरण के लिए शॉर्टलिस्ट किए जाएंगे।"
+    "selection": "Main Exam और Interview",
+    "exam_pattern": "Objective & Descriptive Professional Knowledge, English, Reasoning, Quantitative Aptitude",
+    "syllabus": "English Language | Reasoning | Quantitative Aptitude | Professional Knowledge | Descriptive English | General Awareness (Banking)",
+    "how_to_apply": "Online at ibps.in",
+    "official_site": "ibps.in",
+    "summary": "IBPS SO Mains Cut Off 2026 जारी कर दी गई है। उम्मीदवार ibps.in पर जाकर अपने पोस्ट-वाइज और कैटेगरी-वाइज मार्क्स देख सकते हैं। मुख्य परीक्षा 01-11-2026 को आयोजित की गई थी। शॉर्टलिस्ट किए गए उम्मीदवार अब अगले चरण यानी इंटरव्यू के लिए आगे बढ़ेंगे।"
    },
-   "dtry": 1,
-   "durl": "https://www.bankersadda.com/ibps-so-mains-cut-off-2026-out/",
+   "dtry": 2,
+   "durl": "https://www.freejobalert.com/articles/ibps-so-mains-cut-off-2026-3090944",
    "dv": 2
   },
   {
@@ -3106,28 +3178,30 @@
    "dv": 2
   },
   {
-   "id": "0e01bbe2fa",
-   "title": "IBPS SO Mains Cut Off 2026 Out - Check Post Wise, Category Wise and Sectional Cut Off Marks at ibps.in",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5sdm9WejVhNHNlX2xqUDgzZFkxWTBGNGZTTlpBdGRXRnhyU1gzY254bGxGV3k4eDlKN1FPaWFTYlA2WlJuOWwwQ2d5M3lpX3FaZ0NqLTZ6ZjRiMWNTNkJRTHB4REJPTzhGb0RWdDJvYS1VMmV4MkxFOTlOTWI?oc=5",
-   "source": "FreeJobAlert.Com",
+   "id": "e34825a2d1",
+   "title": "IBPS SO Mains Cut Off 2026 OUT, Check Post-Wise and Category-Wise Qualifying Marks",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5YLWxyTnhtUi01cFNka1NCOHlQUTZrU3hhaGFfRU80N096RlZmV1ZDWGdicW9CSmtsQk9HY3d5NUY4bkdlOUNYekpGUW96ajFkQnJwQk5ZczRZelJNaFUtZWg4R0RQTHVmcy1r?oc=5",
+   "source": "Bankersadda",
    "ts": 1797408000,
    "tag": "Result",
    "region": "",
    "uni": "",
    "added": 1797424383,
    "d": {
-    "post_name": "Specialist Officer (SO) CRP SPL-XVI",
+    "post_name": "IBPS Specialist Officer (SO)",
+    "total_posts": "6 Specialist Officer Posts",
+    "admit_card": "Released",
     "exam_date": "01-11-2026",
     "result_date": "16-12-2026",
-    "selection": "Main Exam और Interview",
-    "exam_pattern": "Objective & Descriptive Professional Knowledge, English, Reasoning, Quantitative Aptitude",
-    "syllabus": "English Language | Reasoning | Quantitative Aptitude | Professional Knowledge | Descriptive English | General Awareness (Banking)",
-    "how_to_apply": "Online at ibps.in",
-    "official_site": "ibps.in",
-    "summary": "IBPS SO Mains Cut Off 2026 जारी कर दी गई है। उम्मीदवार ibps.in पर जाकर अपने पोस्ट-वाइज और कैटेगरी-वाइज मार्क्स देख सकते हैं। मुख्य परीक्षा 01-11-2026 को आयोजित की गई थी। शॉर्टलिस्ट किए गए उम्मीदवार अब अगले चरण यानी इंटरव्यू के लिए आगे बढ़ेंगे।"
+    "selection": "Mains Exam & Interview",
+    "exam_pattern": "Negative marking for wrong answers. Objective & Descriptive tests",
+    "syllabus": "English Language | Reasoning | Quantitative Aptitude | Professional Knowledge | Descriptive Paper (English)",
+    "how_to_apply": "Online at www.ibps.in",
+    "official_site": "www.ibps.in",
+    "summary": "IBPS ने 16 December 2026 को IBPS SO Mains Cut Off 2026 जारी कर दी है। यह CRP SPL-XVI परीक्षा के अंतर्गत Specialist Officer के पदों के लिए है। उम्मीदवार आधिकारिक वेबसाइट पर जाकर पोस्ट-वाइज और कैटेगरी-वाइज मार्क्स चेक कर सकते हैं। सफल उम्मीदवार आगे के Interview चरण के लिए शॉर्टलिस्ट किए जाएंगे।"
    },
-   "dtry": 2,
-   "durl": "https://www.freejobalert.com/articles/ibps-so-mains-cut-off-2026-3090944",
+   "dtry": 1,
+   "durl": "https://www.bankersadda.com/ibps-so-mains-cut-off-2026-out/",
    "dv": 2
   },
   {
@@ -3266,58 +3340,6 @@
    },
    "dtry": 1,
    "durl": "https://www.icar.org.in/en/kvk-khordha-empowers-scheduled-caste-farmwomen-through-integrated-farming-training-and-input",
-   "dv": 2
-  },
-  {
-   "id": "17b3fa2c1a",
-   "title": "GPSC Agriculture Officer Interview Call Letter 2026 Out - Download Class 2 Phase 1 Call Letter",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQnNWbGlVWW02dnlicC1QU0RrLWdrQ2FXVmZudHlGYmxZeEE0eDZkd3U5cXNXSnZZTGtEVy1mQjAxSzUxb2pHMUlmSVJKaDFxUTRaaVhFZUw5YmhwZ0hGR21VR1EzTzF1THc0QWFhQ2pHNDZ6dVpONG9rRzBCT0xBUHN6VjRnY09SX0cxbklxWFFQT0FWMElOZzRIR0Q1QQ?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1797321600,
-   "tag": "Admit Card",
-   "region": "",
-   "uni": "",
-   "added": 1797747826,
-   "d": {
-    "post_name": "Agriculture Officer, Class-2",
-    "total_posts": "90",
-    "start_date": "15-12-2026",
-    "last_date": "02-01-2027",
-    "admit_card": "Released",
-    "exam_date": "24-12-2026 से 02-01-2027",
-    "selection": "Interview",
-    "how_to_apply": "Online",
-    "official_site": "gpsc.gujarat.gov.in",
-    "summary": "जीपीएससी ने एग्रीकल्चर ऑफिसर क्लास-2 के 90 उम्मीदवारों के लिए फेज 1 इंटरव्यू कॉल लेटर 15-12-2026 को जारी कर दिया है। फेज 1 के इंटरव्यू 24-12-2026 से 02-01-2027 तक आयोजित होंगे। उम्मीदवार अपना कॉल लेटर 02-01-2027 तक ऑनलाइन डाउनलोड कर सकते हैं। इंटरव्यू के दिन कॉल लेटर, एनेक्स्चर और मूल प्रमाण पत्र ले जाना अनिवार्य है।"
-   },
-   "dtry": 2,
-   "durl": "https://www.freejobalert.com/articles/gpsc-agriculture-officer-interview-call-letter-2026-3090674",
-   "dv": 2
-  },
-  {
-   "id": "e1441adfbe",
-   "title": "GPSC Veterinary Officer Interview Schedule 2026 Out - Download Phase 5 PDF & Call Letter",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaFhKRVQ5eDg0QVNMZlFCajZWX0dzVndQUVNPTHQyYTVGS05hSnVldF9lc3RPMmV4Y2l1TmxvZjVFREdzWkJCSG10cG5rV3plX0RRODFOdkdNUGJSSUJGbnNReTFVcFc4OWtwb3FvVkxvQ0RHbDZkb3QxTmtkUWJyTm9hbFlqeUp2ZFR3Z3ZsRUxPQjRDZE1sQg?oc=5",
-   "source": "FreeJobAlert.Com",
-   "ts": 1797235200,
-   "tag": "Admit Card",
-   "region": "",
-   "uni": "",
-   "added": 1798308416,
-   "dtry": 1,
-   "durl": "https://www.freejobalert.com/articles/gpsc-veterinary-officer-interview-schedule-2026-3090281",
-   "d": {
-    "post_name": "GPSC Veterinary Officer Class-2",
-    "total_posts": "150",
-    "start_date": "14-12-2026",
-    "last_date": "02-01-2027",
-    "admit_card": "14-12-2026",
-    "exam_date": "21-12-2026 to 02-01-2027",
-    "selection": "Interview",
-    "how_to_apply": "Online",
-    "official_site": "gpsc.gujarat.gov.in",
-    "summary": "GPSC ने Veterinary Officer Class-2 Phase 5 इंटरव्यू का शेड्यूल 2026 जारी कर दिया है। इस चरण में कुल 150 उम्मीदवारों को बुलाया गया है, जिनके इंटरव्यू 21 दिसंबर 2026 से 02 जनवरी 2027 तक होंगे। उम्मीदवार gpsc-ojas.gujarat.gov.in से 02 जनवरी 2027 तक कॉल लेटर डाउनलोड कर सकते हैं।"
-   },
    "dv": 2
   }
  ],
@@ -4232,6 +4254,7 @@
    "a45e704c52",
    "a51ab11eeb",
    "a57e5acf70",
+   "a5ca21c064",
    "a6681a30b3",
    "a8a0e8acc8",
    "aa6627d5f2",
