@@ -531,7 +531,7 @@
    "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
   },
   {
-   "img": "img/banner-ny27v2-fso.jpg",
+   "img": "img/banner-fso-27dec.jpg",
    "go": "tests:bihar-fso",
    "new": true
   },
@@ -616,12 +616,12 @@
   }
  ],
  "push": {
-  "id": "ny27-icar-25dec",
-  "title": "🎄 ICAR T-3 & T-4: ₹249 की Series अब सिर्फ ₹99",
-  "body": "1000+ students enroll कर चुके हैं! Christmas & New Year Offer: 10 Full Mock (20 Papers), Hindi + English। Test 01 FREE। आप भी जल्दी join करें 👉",
-  "img": "img/banner-ny27v2-icar.jpg",
-  "go": "tests:icar-t3t4",
-  "until": "2027-01-02"
+  "id": "fso-notes-27dec",
+  "title": "🚨 Bihar FSO 2026: Complete Notes FREE, Series सिर्फ ₹99",
+  "body": "FREE: Mock 01-02 + Food Chemistry Notes। ₹99 में 10 Full Mock + 171 पेज Complete Notes FREE। Call/WhatsApp: 7903496971",
+  "img": "img/banner-fso-27dec.jpg",
+  "go": "tests:bihar-fso",
+  "until": "2027-01-05"
  },
  "freeNumsW": "r3lH6cBBt1O0CnvxMAR1UUjMo7w7u0QIMUG1bAXc184ViqQf5o5qYkaRuDVRFBtsaGIcoK59EJWpJh4RpwVtgzp0abUaUjcmgWG0ziRBYQf9wgPhXaSw7PA3Cw==",
  "cms": {
