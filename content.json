@@ -531,7 +531,7 @@
    "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
   },
   {
-   "img": "img/banner-fso-27dec.jpg",
+   "img": "img/banner-fso-cover-27dec.jpg",
    "go": "tests:bihar-fso",
    "new": true
   },
@@ -619,7 +619,7 @@
   "id": "fso-notes-27dec",
   "title": "🚨 Bihar FSO 2026: Complete Notes FREE, Series सिर्फ ₹99",
   "body": "FREE: Mock 01-02 + Food Chemistry Notes। ₹99 में 10 Full Mock + 171 पेज Complete Notes FREE। Call/WhatsApp: 7903496971",
-  "img": "img/banner-fso-27dec.jpg",
+  "img": "img/banner-fso-cover-27dec.jpg",
   "go": "tests:bihar-fso",
   "until": "2027-01-05"
  },
