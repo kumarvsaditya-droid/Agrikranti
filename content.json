@@ -732,6 +732,31 @@
      "access": "paid",
      "series": "ugc-evs"
     }
+   },
+   {
+    "id": "CMSmy7lnu4lxj18",
+    "type": "mock",
+    "series": "ugc-evs",
+    "title": "UGC NET JUNE 2027",
+    "desc": "",
+    "subject": "Environmental Science",
+    "lang": "both",
+    "access": "paid",
+    "status": "live",
+    "num": 11,
+    "order": 11,
+    "dur": 180,
+    "neg": 0,
+    "nq": 150,
+    "marks": 150,
+    "mpq": 1,
+    "path": "cms/ugc-evs/CMSmy7lnu4lxj18-my7lnu8e6w74.bin",
+    "v": 1798481875746,
+    "enc": {
+     "status": "live",
+     "access": "paid",
+     "series": "ugc-evs"
+    }
    }
   ],
   "log": [
@@ -762,6 +787,10 @@
    {
     "t": "2026-12-28T18:12:53.796Z",
     "a": "add Full Mock paper 1 and 2 [live, paid]"
+   },
+   {
+    "t": "2026-12-28T18:17:57.342Z",
+    "a": "add UGC NET JUNE 2027 [live, paid]"
    }
   ]
  },
