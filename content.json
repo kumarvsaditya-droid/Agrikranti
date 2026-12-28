@@ -741,7 +741,7 @@
     "desc": "",
     "subject": "Environmental Science",
     "lang": "both",
-    "access": "paid",
+    "access": "free",
     "status": "live",
     "num": 11,
     "order": 11,
@@ -750,13 +750,9 @@
     "nq": 150,
     "marks": 150,
     "mpq": 1,
-    "path": "cms/ugc-evs/CMSmy7lnu4lxj18-my7lnu8e6w74.bin",
-    "v": 1798481875746,
-    "enc": {
-     "status": "live",
-     "access": "paid",
-     "series": "ugc-evs"
-    }
+    "path": "cms/ugc-evs/CMSmy7lnu4lxj18-my7lpby0bgrh.json",
+    "v": 1798481937580,
+    "enc": null
    }
   ],
   "log": [
@@ -791,6 +787,10 @@
    {
     "t": "2026-12-28T18:17:57.342Z",
     "a": "add UGC NET JUNE 2027 [live, paid]"
+   },
+   {
+    "t": "2026-12-28T18:18:58.510Z",
+    "a": "acc UGC NET JUNE 2027"
    }
   ]
  },
