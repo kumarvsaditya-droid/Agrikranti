@@ -720,5 +720,17 @@
   "img": "img/banner-ny27v2-agta.jpg",
   "go": "tests:agta-2027",
   "until": "2027-01-02"
- }
+ },
+ "printAllow": [
+  "papers/BSc_Sem1_GPB101_Genetics_Notes_Part1.pdf",
+  "papers/1796966359.pdf",
+  "syllabus/bsc-natural-farming-ddugu.pdf",
+  "syllabus/upsssc-ganna-paryavekshak.pdf",
+  "syllabus/upsssc-agta.pdf",
+  "syllabus/btsc-fishery-extension-officer.pdf",
+  "syllabus/icar-technical-assistant.pdf",
+  "syllabus/ibps-afo.pdf",
+  "syllabus/nabard-grade-a.pdf",
+  "syllabus/fci-ag3-technical.pdf"
+ ]
 }
