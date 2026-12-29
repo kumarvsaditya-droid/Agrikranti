@@ -32,31 +32,8 @@
     return raw.then(AK.rawKey);
   }
   /* ---------- files ---------- */
-  function xhr(method, path, body, onp) {
-    return new Promise(function (res, rej) {
-      var r = new XMLHttpRequest(); r.open(method, 'https://api.github.com/repos/' + OWNER + '/' + REPO + path);
-      r.setRequestHeader('Authorization', 'Bearer ' + TOKEN); r.setRequestHeader('Accept', 'application/vnd.github+json');
-      if (onp) r.upload.onprogress = function (e) { if (e.lengthComputable) onp(e.loaded / e.total); };
-      r.onload = function () { if (r.status < 300) return res(); var m = 'Error ' + r.status; try { m = JSON.parse(r.responseText).message; } catch (e) {} var er = new Error(m); er.status = r.status; rej(er); };
-      r.onerror = function () { rej(new Error('network')); }; r.send(body);
-    });
-  }
   function upload(path, bytes) {
-    var content = AK.b64e(bytes);
-    return BRANCHES.reduce(function (p, br, i) {
-      return p.then(function () {
-        var tries = 0;
-        function go() {
-          return xhr('PUT', '/contents/' + path, JSON.stringify({ message: 'Admin CMS: upload', content: content, branch: br }), function (f) { toast('Upload ' + Math.round((i + f) / BRANCHES.length * 100) + '%', 60000); })
-            .catch(function (e) {
-              if (e.status === 422 && tries) return;                       /* pichhli koshish mein pahunch chuki thi */
-              if (e.message === 'network' && ++tries < 3) return new Promise(function (r) { setTimeout(r, 1500 * tries); }).then(go);
-              throw e.message === 'network' ? new Error('Internet कट गया। कुछ नहीं बदला, दोबारा कोशिश करें।') : e;
-            });
-        }
-        return go();
-      });
-    }, Promise.resolve());
+    return putBig(path, AK.b64e(bytes), 'Admin CMS: upload', function (f) { toast(f < 1 ? 'Upload ' + Math.round(f * 100) + '% (पेज बंद न करें)' : 'Publish हो रहा है...', 120000); });
   }
   function download(path) {
     return gh('/contents/' + path + '?ref=main&t=' + Date.now()).then(function (j) {
