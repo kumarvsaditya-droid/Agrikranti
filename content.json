@@ -753,6 +753,27 @@
     "path": "cms/ugc-evs/CMSmy7lnu4lxj18-my7lpby0bgrh.json",
     "v": 1798481937580,
     "enc": null
+   },
+   {
+    "id": "CMSmy8ghqqqui94",
+    "type": "note",
+    "series": "agta-2027",
+    "title": "Computer Brahmastra",
+    "desc": "",
+    "subject": "Computer",
+    "lang": "hi",
+    "access": "paid",
+    "status": "live",
+    "order": 1,
+    "cat": "Complete Notes",
+    "chapter": "",
+    "path": "cms/agta-2027/CMSmy8ghqqqui94-my8ghquc4vxg.bin",
+    "v": 1798533726083,
+    "enc": {
+     "status": "live",
+     "access": "paid",
+     "series": "agta-2027"
+    }
    }
   ],
   "log": [
@@ -791,6 +812,10 @@
    {
     "t": "2026-12-28T18:18:58.510Z",
     "a": "acc UGC NET JUNE 2027"
+   },
+   {
+    "t": "2026-12-29T08:42:06.818Z",
+    "a": "add Computer Brahmastra [live, paid]"
    }
   ]
  },
