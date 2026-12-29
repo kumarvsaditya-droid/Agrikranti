@@ -121,8 +121,20 @@ function addBlob(path,sha,msg,branch){
     .then(function(c){ return gh('/git/refs/heads/'+branch,{method:'PATCH',body:JSON.stringify({sha:need(c).sha})}).then(need); });
 }
 function putBig(path,contentB64,msg,onp){
-  return retryNet(function(){ return postBlob(contentB64,onp); },3).then(function(sha){
-    return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return addBlob(path,sha,msg,br); },4); }); },Promise.resolve());
+  var used=String(TOKEN||'').slice(-4);
+  function dead(){ ls('ak_admin_token',null); TOKEN=null; loginView('GitHub ने token (आखिरी अक्षर: '+used+') reject कर दिया। नया token डालकर दोबारा Login करें।');
+    return new Error('Token (…'+used+') GitHub पर काम नहीं कर रहा। नया token डालकर Login करें।'); }
+  /* 1) पहले token की जाँच, ताकि बड़ी file बेकार upload न हो */
+  return gh('?t='+Date.now()).catch(function(e){ if(/Bad credentials/i.test(e.message)) throw dead(); throw e; }).then(function(){
+    return retryNet(function(){ return postBlob(contentB64,onp); },3).then(function(sha){
+      return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return addBlob(path,sha,msg,br); },4); }); },Promise.resolve());
+    }).catch(function(e){
+      if(e.message==='network') throw e;
+      /* 2) नया तरीका fail हो तो पुराना तरीका (हर branch में अलग upload) */
+      toast('दूसरे तरीके से upload हो रहा है... पेज बंद न करें',300000);
+      return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return putOne(path,contentB64,msg,br); },3); }); },Promise.resolve())
+        .catch(function(e2){ if(/Bad credentials/i.test(e2.message)) throw dead(); throw new Error(e2.message+' | पहली गलती: '+e.message); });
+    });
   }).catch(function(e){ if(e.message==='network'||/Failed to fetch|Load failed|NetworkError/i.test(e.message)) throw new Error('Internet कट गया। Publish नहीं हुआ, दोबारा कोशिश करें।'); throw e; });
 }
 function putFile(path,contentB64,msg){
