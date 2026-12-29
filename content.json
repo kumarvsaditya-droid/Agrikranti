@@ -774,6 +774,27 @@
      "access": "paid",
      "series": "agta-2027"
     }
+   },
+   {
+    "id": "CMSmy8l1x3vjhhq",
+    "type": "note",
+    "series": "agta-2027",
+    "title": "Brahmastra Computer",
+    "desc": "",
+    "subject": "Computer",
+    "lang": "en",
+    "access": "paid",
+    "status": "live",
+    "order": 2,
+    "cat": "Complete Notes",
+    "chapter": "",
+    "path": "cms/agta-2027/CMSmy8l1x3vjhhq-my8l1x8hoa7g.bin",
+    "v": 1798541430654,
+    "enc": {
+     "status": "live",
+     "access": "paid",
+     "series": "agta-2027"
+    }
    }
   ],
   "log": [
@@ -816,6 +837,10 @@
    {
     "t": "2026-12-29T08:42:06.818Z",
     "a": "add Computer Brahmastra [live, paid]"
+   },
+   {
+    "t": "2026-12-29T10:50:31.488Z",
+    "a": "add Brahmastra Computer [live, paid]"
    }
   ]
  },
