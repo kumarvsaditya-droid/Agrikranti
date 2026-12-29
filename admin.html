@@ -63,10 +63,10 @@ ol{padding-left:20px;margin:6px 0}
 <main id="main"></main>
 <div class="toast" id="toast"></div>
 
-<script src="akcrypto.js"></script>
+<script src="akcrypto.js?v=2"></script>
 <script src="admin-skills.js?v=1"></script>
 <script src="cms-core.js?v=1"></script>
-<script src="cms-admin.js?v=2"></script>
+<script src="cms-admin.js?v=3"></script>
 <script>
 var OWNER='kumarvsaditya-droid', REPO='Agrikranti', BRANCHES=['main','gh-pages'];
 var STATS_NS='agrikranti1928-app', STATS_API='https://abacus.jasoncameron.dev';
@@ -112,39 +112,52 @@ function postBlob(contentB64,onp){
     r.onerror=function(){ rej(new Error('network')); }; r.send(JSON.stringify({content:contentB64,encoding:'base64'}));
   });
 }
-function addBlob(path,sha,msg,branch){
+/* list = [{path,sha}] : saari files ek hi commit mein */
+function addBlobs(list,msg,branch){
   function need(x){ if(!x) throw new Error('Token में "Contents: Read and write" permission नहीं है (नया token बनाएं)'); return x; }
   var head;
   return gh('/git/ref/heads/'+branch+'?t='+Date.now()).then(function(ref){ head=need(ref).object.sha; return gh('/git/commits/'+head); })
-    .then(function(c){ return gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:need(c).tree.sha,tree:[{path:path,mode:'100644',type:'blob',sha:sha}]})}); })
+    .then(function(c){ return gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:need(c).tree.sha,tree:list.map(function(f){ return {path:f.path,mode:'100644',type:'blob',sha:f.sha}; })})}); })
     .then(function(t){ return gh('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:need(t).sha,parents:[head]})}); })
     .then(function(c){ return gh('/git/refs/heads/'+branch,{method:'PATCH',body:JSON.stringify({sha:need(c).sha})}).then(need); });
 }
-function putBig(path,contentB64,msg,onp){
+var PART=1048576; /* 1 MB ke tukde */
+/* Ek chhota tukda: GitHub ya network ek baar mana kare to 5 baar tak dobara */
+function sendPart(b64part,tries){
+  return postBlob(b64part).catch(function(e){ if(tries<=1) throw e; return new Promise(function(r){ setTimeout(r,(6-tries)*2000); }).then(function(){ return sendPart(b64part,tries-1); }); });
+}
+function putBig(path,contentB64,msg){
   var used=String(TOKEN||'').slice(-4);
   function dead(){ ls('ak_admin_token',null); TOKEN=null; loginView('GitHub ने token (आखिरी अक्षर: '+used+') reject कर दिया। नया token डालकर दोबारा Login करें।');
     return new Error('Token (…'+used+') GitHub पर काम नहीं कर रहा। नया token डालकर Login करें।'); }
-  /* 1) पहले token की जाँच, ताकि बड़ी file बेकार upload न हो */
-  return gh('?t='+Date.now()).catch(function(e){ if(/Bad credentials/i.test(e.message)) throw dead(); throw e; }).then(function(){
-    return retryNet(function(){ return postBlob(contentB64,onp); },3).then(function(sha){
-      return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return addBlob(path,sha,msg,br); },4); }); },Promise.resolve());
-    }).catch(function(e){
-      if(e.message==='network') throw e;
-      /* 2) नया तरीका fail हो तो पुराना तरीका (हर branch में अलग upload) */
-      toast('दूसरे तरीके से upload हो रहा है... पेज बंद न करें',300000);
-      return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return putOne(path,contentB64,msg,br); },3); }); },Promise.resolve())
-        .catch(function(e2){
-          var mb=(contentB64.length*0.75/1048576).toFixed(1), info=' (file '+mb+' MB, पहली गलती: '+e.message+', दूसरी: '+e2.message+')';
-          if(!/Bad credentials/i.test(e2.message)) throw new Error('Upload नहीं हुआ।'+info);
-          /* token दोबारा जाँचो: चल रहा है तो logout मत करो */
-          return gh('?t='+Date.now()).then(function(){ throw new Error('Token ठीक है, पर GitHub ने यह file upload नहीं होने दी। PDF छोटी (compress) करके दोबारा डालें।'+info); },
-            function(e3){ if(/Bad credentials/i.test(e3.message)) throw dead(); throw e3; });
-        });
-    });
-  }).catch(function(e){ if(e.message==='network'||/Failed to fetch|Load failed|NetworkError/i.test(e.message)) throw new Error('Internet कट गया। Publish नहीं हुआ, दोबारा कोशिश करें।'); throw e; });
+  var mb=(contentB64.length*0.75/1048576).toFixed(1), files=[];
+  /* locked (.bin) file tukdon mein jati hai; free PDF / image seedha (unhe browser sidha kholta hai) */
+  var split=/\.bin$/.test(path)&&contentB64.length>PART*4/3;
+  var CH=Math.floor(PART/3)*4, chunks=[];
+  if(split) for(var i=0;i<contentB64.length;i+=CH) chunks.push(contentB64.substr(i,CH)); else chunks=[contentB64];
+  var stamp=Date.now().toString(36), names=chunks.map(function(c,i){ return split?path+'.'+stamp+'.p'+i:path; }), n=chunks.length, at=0;
+  function next(){
+    if(at>=n) return Promise.resolve();
+    toast('Upload '+Math.round(at/n*100)+'% (भाग '+(at+1)+'/'+n+') - पेज बंद न करें',600000);
+    return sendPart(chunks[at],5).then(function(sha){ files.push({path:names[at],sha:sha}); at++; return next(); });
+  }
+  return gh('?t='+Date.now()).then(next).then(function(){
+    if(!split) return;
+    var pad=/=*$/.exec(contentB64)[0].length, man='AKPARTS1\n'+JSON.stringify({parts:names,size:contentB64.length/4*3-pad});
+    return sendPart(btoa(man),5).then(function(sha){ files.push({path:path,sha:sha}); });
+  }).then(function(){
+    toast('Publish हो रहा है...',120000);
+    return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return addBlobs(files,msg,br); },4); }); },Promise.resolve());
+  }).catch(function(e){
+    var info=' (file '+mb+' MB, भाग '+Math.min(at+1,n)+'/'+n+', गलती: '+e.message+')';
+    if(e.message==='network'||/Failed to fetch|Load failed|NetworkError/i.test(e.message)) throw new Error('Internet कट गया। Publish नहीं हुआ, दोबारा कोशिश करें।'+info);
+    if(!/Bad credentials/i.test(e.message)) throw new Error('Publish नहीं हुआ।'+info);
+    return gh('?t='+Date.now()).then(function(){ throw new Error('Token ठीक है, पर GitHub ने upload रोक दिया।'+info); },
+      function(e3){ if(/Bad credentials/i.test(e3.message)) throw dead(); throw e3; });
+  });
 }
 function putFile(path,contentB64,msg){
-  if(contentB64.length>700000) return putBig(path,contentB64,msg,function(f){ toast('Upload '+Math.round(f*100)+'%',60000); });
+  if(contentB64.length>700000) return putBig(path,contentB64,msg);
   return BRANCHES.reduce(function(p,br){ return p.then(function(){ return putOne(path,contentB64,msg,br); }); },Promise.resolve());
 }
 function saveContent(msg,quiet){

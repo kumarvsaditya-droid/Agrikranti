@@ -14,7 +14,21 @@
     var iv = C.getRandomValues(new Uint8Array(12));
     return C.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, u8).then(function (ct) { var o = new Uint8Array(12 + ct.byteLength); o.set(iv); o.set(new Uint8Array(ct), 12); return o; });
   }
-  function aesDec(key, u8) { return C.subtle.decrypt({ name: 'AES-GCM', iv: u8.subarray(0, 12) }, key, u8.subarray(12)).then(function (b) { return new Uint8Array(b); }); }
+  /* Badi locked file tukdon (parts) mein upload hoti hai: us file mein 'AKPARTS1' + parts ki list hoti hai. Yahan sab jod dete hain. */
+  function joined(u8) {
+    if (!(u8.length > 9 && u8.length < 65536 && String.fromCharCode.apply(null, u8.subarray(0, 9)) === 'AKPARTS1\n')) return Promise.resolve(u8);
+    var m = JSON.parse(new TextDecoder().decode(u8.subarray(9))), got = new Array(m.parts.length), next = 0;
+    function one() {
+      if (next >= m.parts.length) return Promise.resolve();
+      var i = next++;
+      return fetch(m.parts[i]).then(function (r) { if (!r.ok) throw new Error('part ' + r.status); return r.arrayBuffer(); }).then(function (b) { got[i] = new Uint8Array(b); return one(); });
+    }
+    return Promise.all([one(), one(), one(), one()]).then(function () {
+      var o = new Uint8Array(m.size), at = 0; got.forEach(function (p) { o.set(p, at); at += p.length; }); if (at !== m.size) throw new Error('part size'); return o;
+    });
+  }
+  function aesDec(key, u8) { return joined(u8).then(function (x) { return dec(key, x); }); }
+  function dec(key, u8) { return C.subtle.decrypt({ name: 'AES-GCM', iv: u8.subarray(0, 12) }, key, u8.subarray(12)).then(function (b) { return new Uint8Array(b); }); }
   function sha(t) { return C.subtle.digest('SHA-256', enc.encode(t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
   function norm(m, c) { return [String(m).replace(/\D/g, '').slice(-10), String(c).toUpperCase().replace(/[^A-Z0-9]/g, '')]; }
   var AK = {
