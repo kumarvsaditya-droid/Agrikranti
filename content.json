@@ -170,7 +170,7 @@
   {
    "id": "ugcevs",
    "kind": "tests",
-   "title": "UGC NET Environmental Science (089) - Paper I + Paper II Test Series (Dec 2026)",
+   "title": "UGC NET Environmental Science (089) - Paper I + Paper II Test Series (June 2027)",
    "sub": "Paper I के 10 + Paper II के 10 टेस्ट · 1500 Unique प्रश्न · Hindi + English · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
    "price": 99,
@@ -486,7 +486,7 @@
   },
   {
    "id": "ugc-evs",
-   "name": "UGC NET Environmental Science (089) - Dec 2026"
+   "name": "UGC NET Environmental Science (089) - June 2027"
   },
   {
    "id": "iffco-agt",
@@ -554,7 +554,7 @@
    "new": true
   },
   {
-   "img": "img/banner-ny27v2-ugc.jpg",
+   "img": "img/banner-ugc-june2027.jpg",
    "go": "tests:ugc-evs",
    "new": true
   },
