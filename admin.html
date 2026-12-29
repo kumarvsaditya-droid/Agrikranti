@@ -133,7 +133,13 @@ function putBig(path,contentB64,msg,onp){
       /* 2) नया तरीका fail हो तो पुराना तरीका (हर branch में अलग upload) */
       toast('दूसरे तरीके से upload हो रहा है... पेज बंद न करें',300000);
       return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return putOne(path,contentB64,msg,br); },3); }); },Promise.resolve())
-        .catch(function(e2){ if(/Bad credentials/i.test(e2.message)) throw dead(); throw new Error(e2.message+' | पहली गलती: '+e.message); });
+        .catch(function(e2){
+          var mb=(contentB64.length*0.75/1048576).toFixed(1), info=' (file '+mb+' MB, पहली गलती: '+e.message+', दूसरी: '+e2.message+')';
+          if(!/Bad credentials/i.test(e2.message)) throw new Error('Upload नहीं हुआ।'+info);
+          /* token दोबारा जाँचो: चल रहा है तो logout मत करो */
+          return gh('?t='+Date.now()).then(function(){ throw new Error('Token ठीक है, पर GitHub ने यह file upload नहीं होने दी। PDF छोटी (compress) करके दोबारा डालें।'+info); },
+            function(e3){ if(/Bad credentials/i.test(e3.message)) throw dead(); throw e3; });
+        });
     });
   }).catch(function(e){ if(e.message==='network'||/Failed to fetch|Load failed|NetworkError/i.test(e.message)) throw new Error('Internet कट गया। Publish नहीं हुआ, दोबारा कोशिश करें।'); throw e; });
 }
