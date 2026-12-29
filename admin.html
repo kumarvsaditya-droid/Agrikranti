@@ -66,7 +66,7 @@ ol{padding-left:20px;margin:6px 0}
 <script src="akcrypto.js"></script>
 <script src="admin-skills.js?v=1"></script>
 <script src="cms-core.js?v=1"></script>
-<script src="cms-admin.js?v=1"></script>
+<script src="cms-admin.js?v=2"></script>
 <script>
 var OWNER='kumarvsaditya-droid', REPO='Agrikranti', BRANCHES=['main','gh-pages'];
 var STATS_NS='agrikranti1928-app', STATS_API='https://abacus.jasoncameron.dev';
@@ -94,7 +94,39 @@ function putOne(path,contentB64,msg,branch){
     return gh('/contents/'+path,{method:'PUT',body:JSON.stringify(body)}).then(function(r){ if(!r) throw new Error('Token में "Contents: Read and write" permission नहीं है (नया token बनाएं)'); return r; });
   }).catch(function(e){ if(/not accessible|permission|403|Resource/i.test(e.message)) throw new Error('Token में "Contents: Read and write" permission नहीं है - GitHub में token edit करके Contents को Read and write करें'); throw e; });
 }
+/* Badi file (PDF / locked notes): data GitHub par sirf EK baar jata hai, phir usi ko dono branch mein jod dete hain.
+   Pehle 2 baar upload hoti thi - doosri baar fail hone par item publish hi nahi hota tha. */
+function retryNet(fn,tries){
+  return fn().catch(function(e){
+    if(tries>1&&/network|Failed to fetch|Load failed|NetworkError|fast.forward|Server Error|timeout|Error 5\d\d/i.test(e.message))
+      return new Promise(function(r){ setTimeout(r,2000); }).then(function(){ return retryNet(fn,tries-1); });
+    throw e;
+  });
+}
+function postBlob(contentB64,onp){
+  return new Promise(function(res,rej){
+    var r=new XMLHttpRequest(); r.open('POST','https://api.github.com/repos/'+OWNER+'/'+REPO+'/git/blobs');
+    r.setRequestHeader('Authorization','Bearer '+TOKEN); r.setRequestHeader('Accept','application/vnd.github+json');
+    if(onp) r.upload.onprogress=function(e){ if(e.lengthComputable) onp(e.loaded/e.total); };
+    r.onload=function(){ var j={}; try{ j=JSON.parse(r.responseText); }catch(e){} if(r.status<300&&j.sha) return res(j.sha); rej(new Error((j.message||'')+' (Error '+r.status+')')); };
+    r.onerror=function(){ rej(new Error('network')); }; r.send(JSON.stringify({content:contentB64,encoding:'base64'}));
+  });
+}
+function addBlob(path,sha,msg,branch){
+  function need(x){ if(!x) throw new Error('Token में "Contents: Read and write" permission नहीं है (नया token बनाएं)'); return x; }
+  var head;
+  return gh('/git/ref/heads/'+branch+'?t='+Date.now()).then(function(ref){ head=need(ref).object.sha; return gh('/git/commits/'+head); })
+    .then(function(c){ return gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:need(c).tree.sha,tree:[{path:path,mode:'100644',type:'blob',sha:sha}]})}); })
+    .then(function(t){ return gh('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:need(t).sha,parents:[head]})}); })
+    .then(function(c){ return gh('/git/refs/heads/'+branch,{method:'PATCH',body:JSON.stringify({sha:need(c).sha})}).then(need); });
+}
+function putBig(path,contentB64,msg,onp){
+  return retryNet(function(){ return postBlob(contentB64,onp); },3).then(function(sha){
+    return BRANCHES.reduce(function(p,br){ return p.then(function(){ return retryNet(function(){ return addBlob(path,sha,msg,br); },4); }); },Promise.resolve());
+  }).catch(function(e){ if(e.message==='network'||/Failed to fetch|Load failed|NetworkError/i.test(e.message)) throw new Error('Internet कट गया। Publish नहीं हुआ, दोबारा कोशिश करें।'); throw e; });
+}
 function putFile(path,contentB64,msg){
+  if(contentB64.length>700000) return putBig(path,contentB64,msg,function(f){ toast('Upload '+Math.round(f*100)+'%',60000); });
   return BRANCHES.reduce(function(p,br){ return p.then(function(){ return putOne(path,contentB64,msg,br); }); },Promise.resolve());
 }
 function saveContent(msg,quiet){
