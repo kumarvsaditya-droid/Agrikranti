@@ -32,9 +32,7 @@
     return raw.then(AK.rawKey);
   }
   /* ---------- files ---------- */
-  function upload(path, bytes) {
-    return putBig(path, AK.b64e(bytes), 'Admin CMS: upload', function (f) { toast(f < 1 ? 'Upload ' + Math.round(f * 100) + '% (पेज बंद न करें)' : 'Publish हो रहा है...', 120000); });
-  }
+  function upload(path, bytes) { return putBig(path, AK.b64e(bytes), 'Admin CMS: upload'); }
   function download(path) {
     return gh('/contents/' + path + '?ref=main&t=' + Date.now()).then(function (j) {
       if (!j) throw new Error('File नहीं मिली: ' + path);
