@@ -837,6 +837,27 @@
      "access": "paid",
      "series": "agta-2027"
     }
+   },
+   {
+    "id": "CMSmyaf4u5025ln",
+    "type": "note",
+    "series": "agta-2027",
+    "title": "UPSSSC GK GS",
+    "desc": "",
+    "subject": "Brahmastra UP GK/GS",
+    "lang": "en",
+    "access": "paid",
+    "status": "live",
+    "order": 5,
+    "cat": "Complete Notes",
+    "chapter": "",
+    "path": "cms/agta-2027/CMSmyaf4u5025ln-myaf4u7ugree.bin",
+    "v": 1798652358419,
+    "enc": {
+     "status": "live",
+     "access": "paid",
+     "series": "agta-2027"
+    }
    }
   ],
   "log": [
@@ -891,6 +912,10 @@
    {
     "t": "2026-12-30T17:36:59.722Z",
     "a": "add GK/GS [live, paid]"
+   },
+   {
+    "t": "2026-12-30T17:39:19.725Z",
+    "a": "add UPSSSC GK GS [live, paid]"
    }
   ]
  },
