@@ -800,7 +800,7 @@
     "id": "CMSmy9k7b3z26n8",
     "type": "note",
     "series": "agta-2027",
-    "title": "UPSSSC GK GS",
+    "title": "Barahmastra UPSSSC GK GS",
     "desc": "",
     "subject": "Gk/Gs",
     "lang": "en",
@@ -916,6 +916,10 @@
    {
     "t": "2026-12-30T17:39:19.725Z",
     "a": "add UPSSSC GK GS [live, paid]"
+   },
+   {
+    "t": "2026-12-30T17:42:07.434Z",
+    "a": "edit Barahmastra UPSSSC GK GS [live, paid]"
    }
   ]
  },
