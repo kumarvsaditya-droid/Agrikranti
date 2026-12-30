@@ -837,27 +837,6 @@
      "access": "paid",
      "series": "agta-2027"
     }
-   },
-   {
-    "id": "CMSmyaf4u5025ln",
-    "type": "note",
-    "series": "agta-2027",
-    "title": "Brahmastra UPSSSC GK GS",
-    "desc": "",
-    "subject": "Brahmastra UP GK/GS",
-    "lang": "en",
-    "access": "paid",
-    "status": "live",
-    "order": 5,
-    "cat": "Complete Notes",
-    "chapter": "",
-    "path": "cms/agta-2027/CMSmyaf4u5025ln-myaf4u7ugree.bin",
-    "v": 1798652358419,
-    "enc": {
-     "status": "live",
-     "access": "paid",
-     "series": "agta-2027"
-    }
    }
   ],
   "log": [
@@ -928,6 +907,10 @@
    {
     "t": "2026-12-30T17:43:48.421Z",
     "a": "edit Brahmastra UPSSSC GK GS [live, paid]"
+   },
+   {
+    "t": "2026-12-30T17:44:41.428Z",
+    "a": "delete Brahmastra UPSSSC GK GS"
    }
   ]
  },
