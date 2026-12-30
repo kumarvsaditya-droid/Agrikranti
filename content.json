@@ -795,6 +795,27 @@
      "access": "paid",
      "series": "agta-2027"
     }
+   },
+   {
+    "id": "CMSmy9k7b3z26n8",
+    "type": "note",
+    "series": "agta-2027",
+    "title": "UPSSSC GK GS",
+    "desc": "",
+    "subject": "Gk/Gs",
+    "lang": "en",
+    "access": "paid",
+    "status": "live",
+    "order": 3,
+    "cat": "Complete Notes",
+    "chapter": "",
+    "path": "cms/agta-2027/CMSmy9k7b3z26n8-my9k7b7ip1zq.bin",
+    "v": 1798600376967,
+    "enc": {
+     "status": "live",
+     "access": "paid",
+     "series": "agta-2027"
+    }
    }
   ],
   "log": [
@@ -841,6 +862,10 @@
    {
     "t": "2026-12-29T10:50:31.488Z",
     "a": "add Brahmastra Computer [live, paid]"
+   },
+   {
+    "t": "2026-12-30T03:12:57.704Z",
+    "a": "add UPSSSC GK GS [live, paid]"
    }
   ]
  },
