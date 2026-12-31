@@ -29,6 +29,7 @@
     + '.reader{--akb:#151d17;--akf:#eef4ee;--akl:#3a4a3e;--aks:#26362b}@media (prefers-color-scheme:light){.reader{--akb:#ffffff;--akf:#17211a;--akl:#d5ddd7;--aks:#e8f4ea}}'
     + '@media (max-height:500px){.akbar{width:380px;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:72px;max-width:calc(100% - 84px);max-height:calc(100% - 80px)}.akg{grid-template-columns:repeat(10,1fr);margin-bottom:2px}.akbar .akz{grid-template-columns:repeat(5,1fr)}.akbar button{height:34px}.akbar hr{margin:3px 0}}'
     + '.rpage canvas.rlive{position:absolute;left:0;top:0;pointer-events:none}'
+    + '.aksel{position:absolute;border:1.5px dashed #1e63d6;touch-action:none;cursor:move;z-index:3}.aksel b{position:absolute;width:34px;height:34px;margin:-17px;display:grid;place-items:center;touch-action:none}.aksel b:after{content:"";width:13px;height:13px;border-radius:50%;background:#fff;border:2.5px solid #1e63d6;box-shadow:0 1px 4px rgba(0,0,0,.4)}'
     + '.akask{position:absolute;inset:0;z-index:12;background:rgba(0,0,0,.45);display:grid;place-items:center}.akask div{background:var(--akb);color:var(--akf);border:1px solid var(--akl);border-radius:16px;padding:16px;width:min(280px,86%);display:grid;gap:8px}'
     + '.akask button{height:42px;border-radius:10px;border:1px solid var(--akl);background:var(--aks);color:inherit;font:inherit;cursor:pointer}';
 
@@ -98,7 +99,75 @@
     var setPage = function (n, arr) { if (arr.length) INK[n] = arr; else delete INK[n]; paint(layer(n)); };
     /* one history entry = list of {n, prev, next}, so "clear all pages" undoes in one tap */
     var record = function (changes) { UNDO.push(changes); if (UNDO.length > 100) UNDO.shift(); REDO = []; save(); mark(); };
-    var step = function (from, to, k) { var h = from.pop(); if (!h) return; h.forEach(function (c) { setPage(c.n, c[k].slice()); }); to.push(h); save(); mark(); };
+    var step = function (from, to, k) { deselect(); var h = from.pop(); if (!h) return; h.forEach(function (c) { setPage(c.n, c[k].slice()); }); to.push(h); save(); mark(); };
+
+    /* ---------- select: move and resize ---------- */
+    var SEL = null;
+    var bounds = function (s) { var p = s.p, x0 = p[0], y0 = p[1], x1 = x0, y1 = y0; for (var i = 2; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); } return [x0, y0, x1, y1]; };
+    var isLine = function (s) { return s.t === 'line' || s.t === 'arrow'; };
+    var clone = function (s) { var c = JSON.parse(JSON.stringify(s)); return c; };
+    function deselect() { if (SEL) { if (SEL.drag) { SEL.drag.live.remove(); ov.classList.remove('inkbusy'); paint(SEL.ic); } SEL.el.remove(); SEL = null; } }
+    function place() {
+      var s = SEL.drag ? SEL.drag.s : SEL.s, W = SEL.ic.getBoundingClientRect().width, el = SEL.el, b = bounds(s), pad = isLine(s) ? 12 : 6;
+      var l = b[0] * W - pad, t = b[1] * W - pad, w = (b[2] - b[0]) * W + 2 * pad, h = (b[3] - b[1]) * W + 2 * pad;
+      el.style.cssText = 'left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + h + 'px';
+      var at = isLine(s) ? [[s.p[0] * W - l, s.p[1] * W - t], [s.p[2] * W - l, s.p[3] * W - t]] : [[pad, pad], [w - pad, pad], [pad, h - pad], [w - pad, h - pad]];
+      for (var i = 0; i < el.children.length; i++) { el.children[i].style.left = at[i][0] - 1.5 + 'px'; el.children[i].style.top = at[i][1] - 1.5 + 'px'; }
+    }
+    /* new geometry from the starting stroke: move, drag a line end, or scale from the opposite corner */
+    function reshape(g, dx, dy) {
+      var s = clone(g.from), p = s.p, b = bounds(g.from), i;
+      if (g.h === null) {   /* move; keep the middle on the page */
+        var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, maxY = SEL.ic.height / SEL.ic.width;
+        dx = Math.max(-cx, Math.min(1 - cx, dx)); dy = Math.max(-cy, Math.min(maxY - cy, dy));
+        for (i = 0; i < p.length; i += 2) { p[i] += dx; p[i + 1] += dy; }
+      } else if (isLine(s)) { p[2 * g.h] += dx; p[2 * g.h + 1] += dy; }
+      else {
+        var W = g.W, min = 14 / W, ax = g.h % 2 ? b[0] : b[2], ay = g.h > 1 ? b[1] : b[3], w = b[2] - b[0], h = b[3] - b[1];
+        var sx = g.h % 2 ? 1 : -1, sy = g.h > 1 ? 1 : -1;
+        var nw = Math.max(min, w + sx * dx), nh = Math.max(min, h + sy * dy);
+        var even = !s.t || (Math.abs(w - h) * W < 1.5);      /* square, circle and handwriting keep their proportion */
+        var kx = w ? nw / w : 1, ky = h ? nh / h : 1;
+        if (even) { var k = Math.abs(kx - 1) > Math.abs(ky - 1) ? kx : ky; k = Math.max(k, min / Math.max(w, h, 1e-6)); kx = ky = k; }
+        for (i = 0; i < p.length; i += 2) { p[i] = ax + (p[i] - ax) * kx; p[i + 1] = ay + (p[i + 1] - ay) * ky; }
+      }
+      for (i = 0; i < p.length; i++) p[i] = Math.round(p[i] * 1e5) / 1e5;
+      return s;
+    }
+    function grab(e, h) {
+      var ic = SEL.ic, live = document.createElement('canvas'); live.className = 'rlive'; live.width = ic.width; live.height = ic.height; live.style.width = ic.style.width; live.style.height = ic.style.height;
+      SEL.drag = { id: e.pointerId, h: h, x: e.clientX, y: e.clientY, W: ic.getBoundingClientRect().width, from: SEL.s, s: SEL.s, live: live, moved: false };
+      var x = ic.getContext('2d'); x.clearRect(0, 0, ic.width, ic.height); (INK[SEL.n] || []).forEach(function (s) { if (s !== SEL.s) paintStroke(x, s, ic.width); });
+      paintStroke(live.getContext('2d'), SEL.s, live.width); ic.parentNode.insertBefore(live, SEL.el);
+      ov.classList.add('inkbusy');
+    }
+    function drag(e) {
+      var g = SEL && SEL.drag; if (!g || g.id !== e.pointerId) return; e.preventDefault();
+      var dx = e.clientX - g.x, dy = e.clientY - g.y; if (!g.moved && Math.hypot(dx, dy) < 3) return; g.moved = true;
+      g.s = reshape(g, dx / g.W, dy / g.W);
+      var x = g.live.getContext('2d'); x.clearRect(0, 0, g.live.width, g.live.height); paintStroke(x, g.s, g.live.width); place();
+    }
+    function release(e) {
+      var g = SEL && SEL.drag; if (!g || g.id !== e.pointerId) return;
+      g.live.remove(); SEL.drag = null; ov.classList.remove('inkbusy');
+      var arr = INK[SEL.n] || [], i = arr.indexOf(SEL.s);
+      if (g.moved && i >= 0 && e.type === 'pointerup') { var prev = arr.slice(), next = arr.slice(); next[i] = g.s; INK[SEL.n] = next; SEL.s = g.s; record([{ n: SEL.n, prev: prev, next: next.slice() }]); }
+      paint(SEL.ic); place();
+    }
+    function select(ic, s) {
+      deselect();
+      var el = document.createElement('div'); el.className = 'aksel'; el.innerHTML = isLine(s) ? '<b data-h="0"></b><b data-h="1"></b>' : '<b data-h="0"></b><b data-h="1"></b><b data-h="2"></b><b data-h="3"></b>';
+      SEL = { ic: ic, n: ic.dataset.p, s: s, el: el, drag: null }; ic.parentNode.appendChild(el); place();
+      el.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); if (!SEL || SEL.drag || e.button > 0) return; var h = e.target.getAttribute('data-h');
+        try { el.setPointerCapture(e.pointerId); } catch (_) {} grab(e, h === null ? null : +h); });
+      el.addEventListener('pointermove', drag); el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+    }
+    function hit(ic, q, W) {
+      var arr = INK[ic.dataset.p] || [], i;
+      for (i = arr.length - 1; i >= 0; i--) if (near(arr[i], q, 14 / W)) return arr[i];
+      for (i = arr.length - 1; i >= 0; i--) { var s = arr[i]; if (s.t !== 'rect' && s.t !== 'ellipse') continue; var b = bounds(s); if (q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3]) return s; }
+      return null;
+    }
 
     /* ---------- toolbar ---------- */
     var dot = document.createElement('button'); dot.className = 'akdot'; dot.setAttribute('aria-label', 'Smart board tools'); dot.innerHTML = '<i></i>';
@@ -108,7 +177,7 @@
       + '<div class="akg">' + COLORS.map(function (c) { return btn('data-c', c[0], c[1], '<i style="--c:' + c[0] + '"></i>', 'akc'); }).join('') + '</div>'
       + '<div class="akg akz">' + SIZES.map(function (z, i) { return btn('data-z', i, z[0], '<i style="--s:' + (4 + i * 5) + 'px"></i>', 'akw'); }).join('') + '</div><hr>'
       + '<div class="akg">' + btn('data-a', 'undo', 'Undo', svg('<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/>')) + btn('data-a', 'redo', 'Redo', svg('<path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/>'))
-      + btn('data-a', 'clear', 'Clear All', svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')) + '<span></span>' + btn('data-a', 'close', 'Close', svg('<path d="M6 6l12 12M18 6L6 18"/>')) + '</div>';
+      + btn('data-a', 'clear', 'Clear All', svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')) + btn('data-t', 'sel', 'Select - move / resize', svg('<path d="M5 3l6 17 2.500-7 7-2.500z"/>')) + btn('data-a', 'close', 'Close', svg('<path d="M6 6l12 12M18 6L6 18"/>')) + '</div>';
     ov.appendChild(bar); ov.appendChild(dot);
     function mark() {
       bar.querySelectorAll('[data-t]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === S.tool); });
@@ -118,7 +187,7 @@
       dot.classList.toggle('on', S.on); dot.style.setProperty('--dc', S.on ? colour() : '#3fcf5e');
       ov.classList.toggle('inkon', S.on); ov.classList.toggle('inkscroll', S.tool === 'sc');
     }
-    dot.onclick = function () { S.on = !S.on; mark(); };
+    dot.onclick = function () { deselect(); S.on = !S.on; mark(); };
     function curPage() { var r = rb(), mid = r.scrollTop + r.clientHeight / 2, k = r.children; for (var i = 0; i < k.length; i++) if (k[i].offsetTop + k[i].offsetHeight >= mid) return k[i].dataset.p || '1'; return '1'; }
     function askClear() {
       var n = curPage(), m = document.createElement('div'); m.className = 'akask';
@@ -130,8 +199,8 @@
       ov.appendChild(m);
     }
     bar.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b) return; var t = b.getAttribute('data-t'), c = b.getAttribute('data-c'), z = b.getAttribute('data-z'), a = b.getAttribute('data-a');
-      if (t) { S.tool = t; if (t === 'sc') toast('Scroll चालू - 1 उँगली से पेज ऊपर / नीचे करें'); }
+      var b = e.target.closest('button'); if (!b) return; deselect(); var t = b.getAttribute('data-t'), c = b.getAttribute('data-c'), z = b.getAttribute('data-z'), a = b.getAttribute('data-a');
+      if (t) { S.tool = t; if (t === 'sel') toast('किसी shape पर tap करें - खींचकर हटाएँ, कोने के गोले से छोटा-बड़ा करें'); if (t === 'sc') toast('Scroll चालू - 1 उँगली से पेज ऊपर / नीचे करें'); }
       if (c) { if (S.tool === 'hl') S.hc = c; else S.c = c; if (S.tool === 'er' || S.tool === 'sc') S.tool = 'pen'; }
       if (z !== null) S.size = +z;
       if (a === 'undo') step(UNDO, REDO, 'prev'); if (a === 'redo') step(REDO, UNDO, 'next');
@@ -179,6 +248,13 @@
       if (e.pointerType === 'touch' && Object.keys(ptrs).length >= 2) { drop(); pan = true; return; }   /* two fingers = scroll */
       if (pan) return;
       if (A) drop();
+      deselect();
+      if (S.tool === 'sel') {
+        delete ptrs[e.pointerId];
+        var bx = ic.getBoundingClientRect(), found = hit(ic, [(e.clientX - bx.left) / bx.width, (e.clientY - bx.top) / bx.width], bx.width);
+        if (found) { select(ic, found); try { SEL.el.setPointerCapture(e.pointerId); } catch (_) {} grab(e, null); }
+        return;
+      }
       try { ic.setPointerCapture(e.pointerId); } catch (_) {}
       A = { id: e.pointerId, type: e.pointerType, ic: ic, box: ic.getBoundingClientRect(), done: 1 };
       ov.classList.add('inkbusy');
@@ -207,7 +283,7 @@
         else if (e.type !== 'pointercancel' || s.p.length > 4) {
           if (!s.t && e.type === 'pointerup') { var q = pos(e); s.p.push(q[0], q[1]); if (s.pr) s.pr.push(s.pr[s.pr.length - 1]); }   /* end exactly where the finger lifted */
           var tiny = s.t && (s.p.length < 4 || Math.hypot(s.p[2] - s.p[0], s.p[3] - s.p[1]) * A.box.width < 6);
-          if (!tiny) { var prev = (INK[n] || []).slice(); (INK[n] = INK[n] || []).push(s); paintStroke(A.ic.getContext('2d'), s, A.ic.width); record([{ n: n, prev: prev, next: INK[n].slice() }]); }
+          if (!tiny) { var prev = (INK[n] || []).slice(); (INK[n] = INK[n] || []).push(s); paintStroke(A.ic.getContext('2d'), s, A.ic.width); record([{ n: n, prev: prev, next: INK[n].slice() }]); if (s.t) select(A.ic, s); }
         }
         drop();
       }
@@ -218,6 +294,7 @@
     return {
       add: function (n, box, cw, ch) {
         if (A && A.ic.dataset.p === String(n)) drop();
+        if (SEL && SEL.n === String(n)) deselect();
         var r = Math.min(window.devicePixelRatio || 1, 2.5, 4096 / cw, 4096 / ch), ic = document.createElement('canvas');
         ic.className = 'rink'; ic.width = Math.round(cw * r); ic.height = Math.round(ch * r); ic.style.width = cw + 'px'; ic.style.height = ch + 'px'; ic.dataset.p = n;
         box.appendChild(ic); paint(ic);
