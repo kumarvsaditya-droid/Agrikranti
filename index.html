@@ -326,6 +326,8 @@ body.ntam{background:#f2f4f7}
 .nta .vin{margin-left:auto;font-size:12px;color:#444;font-weight:600;display:flex;align-items:center;gap:4px}
 .nta .vin select{font-size:13px;padding:3px 4px;border:1px solid #9bb7d4;border-radius:3px;background:#fff;color:#111}
 @media(min-width:880px){.nta .wrap{flex-direction:row;align-items:flex-start}.nta .main{flex:1;min-width:0}.nta .side{width:330px;position:sticky;top:120px}}
+.banner .dots2{position:static;justify-content:center;padding:6px 0}
+.banner .slide.imgs .newb{left:auto;right:3px;top:3px;transform:none}
 </style>
 </head>
 <body>
@@ -695,7 +697,11 @@ function bannerSlides(){
 function startBanner(){
   var el=document.getElementById('slides'), dots=document.querySelectorAll('#dots2 b'); if(!el) return;
   var n=dots.length, k=0;
-  el.onscroll=function(){ k=Math.round(el.scrollLeft/el.clientWidth); dots.forEach(function(d,i){ d.classList.toggle('on',i===k); }); };
+  /* har slide ki apni height, taaki image banner ke upar-neeche khali jagah na rahe */
+  el.style.alignItems='flex-start';
+  function fit(){ var s=el.children[k]; if(s&&s.offsetHeight) el.style.height=s.offsetHeight+'px'; }
+  el.querySelectorAll('img').forEach(function(im){ im.addEventListener('load',fit); }); fit();
+  el.onscroll=function(){ k=Math.round(el.scrollLeft/el.clientWidth); dots.forEach(function(d,i){ d.classList.toggle('on',i===k); }); fit(); };
   clearInterval(window.__bn); window.__bn=setInterval(function(){ if(!document.body.contains(el)){ clearInterval(window.__bn); return; } k=(k+1)%n; el.scrollTo({left:k*el.clientWidth,behavior:'smooth'}); },4000);
 }
 function home(){
