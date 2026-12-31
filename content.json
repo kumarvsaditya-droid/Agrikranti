@@ -28,7 +28,7 @@
    "id": "agta27",
    "kind": "tests",
    "title": "UPSSSC AGTA 2027 - 20 Full Mock Test Series (Pre-booking)",
-   "sub": "PRE-BOOKING: Tests और Notes जल्द जुड़ेंगे · 20 Mock × 100 प्रश्न · Hindi + English · साथ में FREE: Agriculture, Computer, UP GK Notes, One Liner Notes, Brahmastra Series Book · Powered by Aditya Kumar (Gold Medalist)",
+   "sub": "PRE-BOOKING चालू · Mock 01 LIVE · Computer + UP GK Notes LIVE, बाकी जल्द · 20 Mock × 100 प्रश्न · Hindi + English · साथ में FREE: Agriculture, Computer, UP GK Notes, One Liner Notes, Brahmastra Series Book · Powered by Aditya Kumar (Gold Medalist)",
    "pages": 0,
    "price": 49,
    "cover": "AGTA<br>2027",
@@ -515,95 +515,64 @@
  ],
  "banners": [
   {
-   "img": "img/banner-ny27v2-agta.jpg",
-   "go": "tests:agta-2027",
-   "new": true
+   "img": "img/banner-ny27v3-agta.jpg",
+   "go": "tests:agta-2027"
   },
   {
-   "img": "img/banner-ny27v2-icar.jpg",
-   "go": "tests:icar-t3t4",
-   "new": true
+   "img": "img/banner-ny27v3-fso.jpg",
+   "go": "tests:bihar-fso"
   },
   {
-   "img": "img/banner-ny27v2-nrs.jpg",
-   "go": "buy:nrsts",
-   "new": true
+   "img": "img/banner-ny27v3-icar.jpg",
+   "go": "tests:icar-t3t4"
   },
   {
-   "img": "img/banners/b1796529215491.jpg",
-   "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
+   "img": "img/banner-ny27v3-nrs.jpg",
+   "go": "buy:nrsts"
   },
   {
-   "img": "img/banner-fso-cover-27dec.jpg",
-   "go": "tests:bihar-fso",
-   "new": true
+   "img": "img/banner-ny27v3-fci.jpg",
+   "go": "tests:fci-ag3"
   },
   {
-   "img": "img/banner-steno-49.jpg",
-   "go": "skills",
-   "new": true
+   "img": "img/banner-ny27v3-cci.jpg",
+   "go": "tests:cci-jce"
   },
   {
-   "img": "img/banner-ny27v2-fci.jpg",
-   "go": "tests:fci-ag3",
-   "new": true
+   "img": "img/banner-ny27v3-ugc.jpg",
+   "go": "tests:ugc-evs"
   },
   {
-   "img": "img/banner-ny27v2-cci.jpg",
-   "go": "tests:cci-jce",
-   "new": true
+   "img": "img/banner-ny27v3-iffcomains.jpg",
+   "go": "tests:iffco-mains"
   },
   {
-   "img": "img/banner-ugc-june2027.jpg",
-   "go": "tests:ugc-evs",
-   "new": true
+   "img": "img/banner-ny27v3-iffcoshift.jpg",
+   "go": "tests:iffco-agt"
   },
   {
-   "img": "img/banner-fast-revision-3pdf.jpg",
-   "go": "book:bookmwq5t74e",
-   "new": true
+   "img": "img/banner-ny27v3-ganna10.jpg",
+   "go": "tests:ganna10"
   },
   {
-   "img": "img/banner-fast-revision-update.jpg",
-   "go": "book:bookmwq5t74e",
-   "new": true
+   "img": "img/banner-ny27v3-sugarcane.jpg",
+   "go": "tests:sugarcane"
   },
   {
-   "img": "img/banner-free-ebooks.jpg",
-   "go": "ebooks",
-   "new": true
+   "img": "img/banner-ny27v3-steno.jpg",
+   "go": "skills"
   },
   {
-   "img": "img/banner-ganna-book.jpg",
+   "img": "img/banner-ny27v3-fastrev.jpg",
    "go": "book:bookmwq5t74e"
   },
   {
-   "img": "img/banner-ny27v2-iffcomains.jpg",
-   "go": "tests:iffco-mains",
-   "new": true
+   "img": "img/banner-ny27v3-ebooks.jpg",
+   "go": "ebooks"
   },
   {
-   "img": "img/banner-ny27v2-iffcoshift.jpg",
-   "go": "tests:iffco-agt",
-   "new": true
-  },
-  {
-   "img": "img/banner-ny27v2-ganna10.jpg",
-   "go": "tests:ganna10",
-   "new": true
-  },
-  {
-   "img": "img/banner-ny27v2-sugarcane.jpg",
-   "go": "tests:sugarcane",
-   "new": true
-  },
-  {
-   "img": "img/banner-diwali.jpg",
-   "link": "https://youtube.com/@agrikranti1928?si=Qw-0KZ0QuNSLlvgG"
-  },
-  {
-   "img": "img/banner-chhath.jpg",
-   "link": "https://youtube.com/@agrikranti1928?si=Qw-0KZ0QuNSLlvgG"
+   "img": "img/banner-ny27v3-thesis.jpg",
+   "link": "https://docs.google.com/forms/d/1v4000eg6dnxq5IIDVnWxRibsZZeTuTWRI2SregN1bxU/edit?chromeless=1"
   }
  ],
  "payMasterW": "ikd5dtLFVd2KlDksuwWu6QhVLkGSZLFC+Kl74iw2hhOwLoGiVztnEfwEiG55BhQwRm6udBMNqpGRlntEh9OR71HPSxNZ0s8h",
@@ -619,10 +588,10 @@
   }
  ],
  "push": {
-  "id": "fso-notes-27dec",
-  "title": "🚨 Bihar FSO 2026: Complete Notes FREE, Series सिर्फ ₹99",
+  "id": "ny27-fso-1jan",
+  "title": "🎉 Bihar FSO: 800+ students enrolled, Series सिर्फ ₹99",
   "body": "FREE: Mock 01-02 + Food Chemistry Notes। ₹99 में 10 Full Mock + 171 पेज Complete Notes FREE। Call/WhatsApp: 7903496971",
-  "img": "img/banner-fso-cover-27dec.jpg",
+  "img": "img/banner-ny27v3-fso.jpg",
   "go": "tests:bihar-fso",
   "until": "2027-01-05"
  },
@@ -915,12 +884,12 @@
   ]
  },
  "push2": {
-  "id": "ny27-agta-25dec",
+  "id": "ny27-agta-1jan",
   "title": "🎉 UPSSSC AGTA 2027 Pre-booking: सिर्फ ₹49",
-  "body": "500+ students join कर चुके हैं! New Year Offer: ₹199 की जगह ₹49, 20 Full Mock + Notes। Mock Test LIVE, बाकी जल्द। अभी Pre-book करें 👉",
-  "img": "img/banner-ny27v2-agta.jpg",
+  "body": "1000+ students Pre-booking कर Notes से पढ़ रहे हैं! New Year Offer: ₹199 की जगह ₹49, 20 Full Mock + Notes। Mock Test LIVE, बाकी जल्द। अभी Pre-book करें 👉",
+  "img": "img/banner-ny27v3-agta.jpg",
   "go": "tests:agta-2027",
-  "until": "2027-01-02"
+  "until": "2027-01-05"
  },
  "printAllow": [
   "papers/BSc_Sem1_GPB101_Genetics_Notes_Part1.pdf",
