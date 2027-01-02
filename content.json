@@ -573,12 +573,12 @@
    "go": "tests:iffco-mains"
   },
   {
-   "img": "img/banner-ny27v3-iffcoshift.jpg",
-   "go": "tests:iffco-agt"
-  },
-  {
    "img": "img/banners/b1798870045427.jpg",
    "link": "https://kumarvsaditya-droid.github.io/Agrikranti/?go=book&b=bookmydy2wsq"
+  },
+  {
+   "img": "img/banner-ny27v3-iffcoshift.jpg",
+   "go": "tests:iffco-agt"
   },
   {
    "img": "img/banner-ny27v3-ganna10.jpg",
