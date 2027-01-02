@@ -561,12 +561,12 @@
    "go": "tests:fci-ag3"
   },
   {
-   "img": "img/banner-ny27v3-cci.jpg",
-   "go": "tests:cci-jce"
-  },
-  {
    "img": "img/banners/b1798870045427.jpg",
    "link": "https://kumarvsaditya-droid.github.io/Agrikranti/?go=book&b=bookmydy2wsq"
+  },
+  {
+   "img": "img/banner-ny27v3-cci.jpg",
+   "go": "tests:cci-jce"
   },
   {
    "img": "img/banner-ny27v3-ugc.jpg",
