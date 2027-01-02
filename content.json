@@ -593,12 +593,12 @@
    "go": "book:bookmwq5t74e"
   },
   {
-   "img": "img/banner-ny27v3-ebooks.jpg",
-   "go": "ebooks"
-  },
-  {
    "img": "img/banners/b1798870045427.jpg",
    "link": "https://kumarvsaditya-droid.github.io/Agrikranti/?go=book&b=bookmydy2wsq"
+  },
+  {
+   "img": "img/banner-ny27v3-ebooks.jpg",
+   "go": "ebooks"
   },
   {
    "img": "img/banner-ny27v3-thesis.jpg",
