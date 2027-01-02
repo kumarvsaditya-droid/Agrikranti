@@ -309,7 +309,14 @@
    "price": 25,
    "cover": "Computer<br>Premium Series",
    "mrp": 99,
-   "enc": "ebooks/enc/bookmydy2wsq.bin"
+   "enc": "ebooks/enc/bookmydy2wsq.bin",
+   "parts": [
+    {
+     "title": "UPSSSC MAINS SPECIAL SERIES ★  COMPUTER",
+     "pages": 165,
+     "enc": "ebooks/enc/bookmydy2wsq-xmydyiibl.bin"
+    }
+   ]
   }
  ],
  "semester": [
